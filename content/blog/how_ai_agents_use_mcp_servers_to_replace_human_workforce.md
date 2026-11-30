@@ -51,7 +51,7 @@ AI agents powered by MCP servers are handling complex support tickets that would
 - Resolve intricate issues while maintaining conversation context
 - Handle thousands of simultaneous conversations
 
-**Impact**: Companies report 80% reduction in response times and 60% decrease in customer service costs.
+**Impact**: Companies report 80% reduction in response times and 60% decrease in customer service costs. Teams don't have to rebuild their stack to get there: {{< link href="https://www.eesel.ai/" >}}AI for your helpdesk{{< /link >}} like eesel AI plugs into Zendesk, Freshdesk or Gorgias, and its CLI returns JSON so a coding agent such as Claude Code or Cursor can run the whole setup from the terminal.
 
 ### Data Analysis Transformation
 Where human analysts once spent hours gathering information from disparate sources, MCP enabled AI agents now work at unprecedented speed. They can:
