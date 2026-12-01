@@ -2,7 +2,7 @@
 title: "Pinggy CLI"
 description: "Robust HTTP, TCP, UDP, or TLS tunnels to localhost for sharing your apps, websites, and games. Manage tunnels from the command line with a background daemon, lifecycle commands, and saved configs."
 date: 2026-04-29T00:00:00+05:30
-lastmod: 2026-11-01T12:28:00+05:30
+lastmod: 2026-11-29T12:28:00+05:30
 draft: false
 ---
 
@@ -299,14 +299,12 @@ Tunnels can be referenced by name (exact match) or by `configId` prefix (partial
 
 ## Daemon control
 
-The daemon starts automatically when needed, so most users never touch these commands. They exist for explicit control, scripting, and boot-time service install. Both `pinggy daemon` and the alias `pinggy d` work.
+The daemon starts automatically when needed, so most users never touch these commands. They exist for explicit control and scripting. Both `pinggy daemon` and the alias `pinggy d` work. To start pinggy at boot, see [Start on boot](#start-on-boot).
 
 ```bash
 pinggy daemon start                # start the daemon (lists which configs will auto-start)
 pinggy daemon status               # show PID, port, start time, and uptime
 pinggy daemon stop                 # stop every tunnel and shut the daemon down cleanly
-pinggy daemon service-install      # start the daemon at boot (systemd, launchd, Task Scheduler)
-pinggy daemon service-uninstall    # remove that system service
 ```
 
 ## Pinggy Devices
@@ -335,6 +333,18 @@ pinggy device remove                    # forget the saved token (the device sta
 `--token` here is the device token. It is not the tunnel token that `--token` sets when you start a tunnel. The agent runs in the daemon and keeps running after the terminal closes. Before `login` and `connect` exit, they print the commands that manage the device. With `--foreground`, the agent runs until you press `Ctrl+C`. Stopping the agent leaves running tunnels alone.
 
 1 command runs per invocation: `pinggy device connect start my-tunnel` connects the device and ignores `start my-tunnel`. Run tunnel commands separately.
+
+### Start on boot
+
+```bash
+pinggy autostart on       # bring this device online each time this computer starts
+pinggy autostart off      # stop that (the device stays online until the next restart)
+pinggy autostart status   # show whether it is on
+```
+
+`pinggy autostart on` registers the daemon as a systemd user service on Linux, a launchd agent on macOS, or a scheduled task on Windows. On Linux it also turns on lingering for your user, so the device comes online at boot with nobody signed in. If that needs a password, the CLI prints the `loginctl enable-linger <user>` command to run yourself. On macOS and Windows the device comes online when you sign in.
+
+It needs a device signed in with `pinggy device login`, and the binary from the [install command](#install-command-recommended), not the npm package. If the agent does not run in the background, `on` asks before it starts it. The install command offers to turn autostart on once the device connects, and `pinggy device remove` turns it off.
 
 ## Remote management
 

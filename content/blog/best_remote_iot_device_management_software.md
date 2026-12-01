@@ -2,7 +2,7 @@
 title: "Best Remote IoT Device Management Software in 2026: 6 Platforms Compared"
 description: "A technical comparison of remote IoT device management software in 2026: Pinggy Devices, balenaCloud, AWS IoT Device Management, SocketXP, RemoteIoT and Dataplicity. Real pricing, agent architecture, NAT traversal, OTA updates and what each one gets wrong."
 date: 2026-08-13T07:30:00+05:30
-lastmod: 2026-11-11T07:30:00+05:30
+lastmod: 2026-11-29T07:30:00+05:30
 draft: false
 tags: ["IoT", "device management", "remote access", "Raspberry Pi", "edge computing", "OTA updates", "balenaCloud", "AWS IoT", "SocketXP", "RemoteIoT", "Dataplicity", "comparison"]
 categories: ["IoT", "Remote Access", "Comparison"]
@@ -138,7 +138,7 @@ curl -fsSL https://pinggy.io/install.sh | DEVICE_AGENT_TOKEN=<TOKEN> sh
 
 It asks for no email, no code and no keyboard, so it works in a script, a CI job or a `docker run` without `-t`. The token reaches the CLI in an environment variable, never on a command line, and the CLI removes the variable before it starts anything else. One machine holds one device credential, and the dashboard refuses a second agent using the same one, so a fleet means one device entry and one token per unit. The docs describe no bulk enrolment and no per-device certificates, which matters if you provision thousands of units on a production line.
 
-Surviving a reboot is a seperate step. Since CLI 0.6.5 (November 10, 2026), `pinggy daemon service-install` registers the Pinggy daemon as a systemd user service on Linux, a launchd agent on macOS or a scheduled task on Windows, and the device agent starts with the daemon. On Linux it also runs `loginctl enable-linger` for your user, so the service starts at boot with nobody logged in, which is how most headless Pis run. If that call needs a password it can't ask for, the CLI prints the `loginctl enable-linger <user>` command to run yourself. Without the service, the agent stops at a reboot and `pinggy device connect` brings it back.
+Surviving a reboot is a seperate step. `pinggy autostart on` registers the Pinggy daemon as a systemd user service on Linux, a launchd agent on macOS or a scheduled task on Windows, and the device agent starts with the daemon. On Linux it also runs `loginctl enable-linger` for your user, so the service starts at boot with nobody logged in, which is how most headless Pis run. If that call needs a password it can't ask for, the CLI prints the `loginctl enable-linger <user>` command to run yourself. `pinggy autostart status` shows whether it's on. Without it, the agent stops at a reboot and `pinggy device connect` brings it back.
 
 The Linux builds are glibc binaries for x64 and arm64, and the installer stops with "unsupported CPU" on anything else. That covers a Pi 3, 4, 5 or Zero 2 W running 64-bit Raspberry Pi OS and most ARM64 gateways on a glibc distro, but not 32-bit Raspberry Pi OS or an original Pi Zero. On Alpine and other musl images, install it with `npm install -g pinggy` instead.
 
@@ -165,7 +165,7 @@ What it does not do matters as much. There are **no OTA updates and no rollback*
 - **OTA:** none
 - **Remote access:** browser terminal, plus Pinggy tunnels started, stopped and edited from the dashboard
 - **Monitoring:** live CPU, memory, load and uptime; activity log with source IPs
-- **Provisioning:** email sign-in, or a per-device token with no keyboard; start at boot with `pinggy daemon service-install`
+- **Provisioning:** email sign-in, or a per-device token with no keyboard; start at boot with `pinggy autostart on`
 - **Pricing:** free for 1 device; $2.50 per seat/month billed annually ($3.00 monthly), 25 devices per seat
 - **Weak spot:** no OTA or fleet-wide jobs, no 32-bit ARM builds, and a young product
 
