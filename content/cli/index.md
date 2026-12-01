@@ -3,7 +3,7 @@ title: "Pinggy CLI"
 description: "Pinggy CLI runs robust, auto-reconnecting tunnels for HTTP(S), TCP, UDP and TLS, opens a remote terminal on the machine from your browser, and starts tunnels on boot. Install in one command on macOS, Linux and Windows, or with npm."
 layout: landing
 date: 2024-04-14T01:15:25+05:30
-lastmod: 2026-11-04T12:02:00+05:30
+lastmod: 2026-11-29T12:02:00+05:30
 draft: false
 # Also emit /cli/version.json (latest CLI version) via the cliversion format.
 outputs: ["HTML", "cliversion"]
@@ -64,10 +64,10 @@ pinggy -l https://localhost:8000 --b
 pinggy ps
 pinggy stop my-tunnel
 pinggy attach my-tunnel</pre>
-      <p class="cli-example__label" id="cliExBootLabel">Keep tunnels running across reboots with a system service:</p>
+      <p class="cli-example__label" id="cliExBootLabel">Keep tunnels running across reboots on a device signed in with <code>pinggy device login</code>:</p>
       <div class="cmd">
-        <input class="cmd__text" id="cliExBoot" type="text" readonly value="pinggy daemon service-install" aria-labelledby="cliExBootLabel" />
-        <button class="cmd__copy" type="button" aria-label="Copy the service install command to clipboard" onclick="copytoclipboard(this,'#cliExBoot')"><i class="bi bi-clipboard"></i></button>
+        <input class="cmd__text" id="cliExBoot" type="text" readonly value="pinggy autostart on" aria-labelledby="cliExBootLabel" />
+        <button class="cmd__copy" type="button" aria-label="Copy the autostart command to clipboard" onclick="copytoclipboard(this,'#cliExBoot')"><i class="bi bi-clipboard"></i></button>
       </div>
     </article>
     <div class="cli-docs">
