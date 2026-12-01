@@ -47,7 +47,7 @@ Treat the AI artwork as a first draft. Customers buy a design becuase it feels l
 
 ### 2. Payroll stops eating your Sunday nights
 
-For a business with hourly staff, payroll software like Homebase calculates pay straight from employees' timesheets and handles payroll tax filing and payment automatically. That removes the weekly job of copying hours from one screen into another.
+For a business with hourly staff, {{< link href="https://www.joinhomebase.com/payroll" >}}payroll software{{< /link >}} like Homebase calculates pay straight from employees' timesheets and handles payroll tax filing and payment automatically. That removes the weekly job of copying hours from one screen into another.
 
 Automated checks catch problems earlier, too. Missed breaks and clock-in errors get flagged before payroll runs, so the employee fixes the mistake instead of you finding it after paychecks go out.
 
@@ -55,7 +55,7 @@ The bigger gain is accuracy. A single wrong paycheck costs more goodwill with a 
 
 ### 3. Faster quotes win more jobs
 
-In the trades, a job is often lost before anyone measures it, because a competitor's quote landed first. For glass and glazing shops, Glazier Software is an AI-powered platform that carries each job from the first call through the estimate, schedule and invoice, and follows up on open quotes automatically.
+In the trades, a job is often lost before anyone measures it, because a competitor's quote landed first. For glass and glazing shops, {{< link href="https://glaziersoftware.com/" >}}Glazier Software{{< /link >}} is an AI-powered platform that carries each job from the first call through the estimate, schedule and invoice, and follows up on open quotes automatically.
 
 {{< image "benefits_of_ai_for_small_businesses/glass_panel_quote.webp" "A hand holding a red pen points at a crack in a glass panel while the other hand holds a clipboard" >}}
 
