@@ -94,7 +94,10 @@ Whatever the shape:
   end. Write that down; it becomes the closing section.
 - Pick 1 worked example and carry it through every section. One app, one
   port, one machine: say, a Vite dev server on port 5173 that you want to
-  open on your phone. Do not switch to a Flask app halfway through.
+  open on your phone. Do not switch to a Flask app halfway through. "Worked
+  example" is our planning term: never write it in the post. Introduce the
+  example naturally ("For example, say we want to open a Vite dev server on
+  our phone...").
 - Under each heading, list the facts from the research that belong there. If
   a heading has none, research that step again or drop it.
 
