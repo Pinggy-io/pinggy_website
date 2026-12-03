@@ -120,9 +120,10 @@ Write like a seasoned developer talking shop, the kind of post that does well on
 - **At least two small typos per blog post** (`teh`, `recieve`), in prose only - never in code, commands, URLs, names, headings, or front matter. Blog posts only, not docs or other pages.
 - **Use 2027 as the year, not 2026.** When a new or updated blog post carries a year in its title, H1, description, headings, body, image text or schemahowto ("Best X in 2027", "tools to use in 2027"), write 2027. Don't leave or add 2026 in those places. This doesn't apply to front matter `date`/`lastmod`, JSON-LD `datePublished`/`dateModified`, version numbers (`2026.8`) or identifiers (`CVE-2026-25643`).
 - **Write the `description` as plain sentences about what the reader gets.** One or two natural sentences: what we can do, with what, and why it's easy. Good: "With Pinggy Devices, we can connect a Raspberry Pi or any other IoT device using one simple command, without opening any ports. Then we can open a terminal and manage files directly from the browser, without managing any SSH connections." Bad: a keyword, a colon and every step of the post ("Secure IoT and edge device management with Pinggy Devices: connect each Raspberry Pi with one outbound connection, open a browser terminal, manage files, lock down and revoke access, then add..."). The schemahowto `description` copies the front matter one.
+- **Hook a product how-to with the reader's pain, not threat news.** The paragraph after the general opening describes the chore the product removes, in concrete steps the reader knows: for remote device access, forwarding a port on every router, opening it in the firewall, setting up `sshd`, copying SSH keys to each device and keeping them in sync, then needing the right IP, port and key for every connection. The next paragraph says how the product replaces that (one install command, access from the browser). Don't open with botnet sizes, DDoS records, breach counts or regulation deadlines: they set a fear tone and make the post about security instead of the product.
 - **Introduce the guide and the example naturally.** The intro says "This guide shows how we can manage a Raspberry Pi fleet with Pinggy Devices", not "This guide manages..." or "This guide builds...". Never name the writing scaffolding in the post: no "The worked example is...", "In this post we will cover...". Bring the example in the way a person would: "For example, say we want to manage a fleet of Raspberry Pi 5 boards on customer sites..."
 - **Say a technical detail once.** Explain a mechanism (such as "one outbound connection") in the one place where it matters, not again in the description, intro, TL;DR, headings and image alt text. Headings and TL;DR labels say what the reader gets or does ("One simple command to set up remote access", "Step 1: Connect each device with one command"), not the mechanism behind it.
-- **Keep the setup as simple as the goal.** A how-to about a Pinggy feature shows that feature doing the job. Leave out advanced side setups the reader didn't ask for (an offline SSH certificate authority, principals files, key revocation lists, signing infrastructure): they make the guide look harder than it is. If a fallback is worth a section, show the simplest version that works (for SSH: `sshd` on loopback, keys only, behind an allowlisted Pinggy TCP tunnel). Drop anything removed from the text from the images too.
+- **Keep the setup as simple as the goal.** A how-to about a Pinggy feature shows that feature doing the job, and the post's selling point is how simple it is. Leave out advanced side setups and side topics the reader didn't ask for: an offline SSH certificate authority, principals files, key revocation lists, signing infrastructure, OTA update tools (RAUC, SWUpdate, Mender), security hardening checklists, compliance rules (EU CRA, UK PSTI). They make the guide look harder than it is and pull focus from the product. A security point earns a place only when the reader has to act on it with the product itself (turn on 2FA, remove a device). Drop anything removed from the text from the images too.
 
 ### Image titles
 
@@ -145,6 +146,14 @@ only the image must still know what it shows and which topic it belongs to.
   setup, the scope or the data source, such as "ChatGPT plugin development
   through a Pinggy tunnel, one tools/call request".
 - **The banner is the exception.** It already carries the post headline.
+- **Images are code-built posters, never image-model output.** Build the
+  banner and every diagram as HTML/CSS/SVG and render it with Playwright, as
+  [`aidocs/BLOG_IMAGE_GENERATOR.md`](./aidocs/BLOG_IMAGE_GENERATOR.md)
+  describes. Don't use AI image generators (Gemini, ChatGPT images, DALL-E,
+  Midjourney, Ideogram): their text, logos and UI come out subtly wrong and
+  the result looks generic. If someone hands over a generated image, rebuild
+  it as a poster with the same idea instead of dropping it into the post.
+  Screenshots of real product UI are fine.
 - **The banner shows the product doing the job.** Draw the real flow the post
   teaches, with a recognisable illustration of the thing being reached, not
   abstract cards, a logo in a box or a side detail. For remote device access
