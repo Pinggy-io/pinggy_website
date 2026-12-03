@@ -119,7 +119,7 @@ Save your settings, and your router will apply the changes.
 
 ### 6. Find Your Public IP Address
 
-Now you need to find your public IP address to share with friends. Simply visit {{< link href="https://www.whatismyip.com/" >}}whatismyip.com{{< /link >}} or search "what is my IP" in Google.
+Now you need to find your public IP address to share with friends. Simply visit {{< link href="https://www.whatismyip.com/" >}}whatismyip.com{{< /link >}} or search "what is my IP" in Google. When setting up a publicly accessible Minecraft server, it's also worth taking a moment to {{< link href="https://trustanalytica.org/blog/ip-checker-the-best-platform-to-monitor-your-ip-reputation/" >}}check your IP reputation{{< /link >}} to identify any potential issues that could affect your server's connectivity or security.
 
 
 {{< image "minecraft_port_forwarding/what_is_my_ip.webp" "Find Your Public IP Address" >}}

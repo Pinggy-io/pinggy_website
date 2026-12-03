@@ -42,7 +42,7 @@ This command creates a secure tunnel that forwards traffic from a public URL to 
 - **Demo your application** from anywhere in the world
 - **Access CI/CD tools** remotely for development and testing
 
-The tunnel provides a public URL that you can share, making your localhost:8080 web server accessible from any device with internet access.
+The tunnel provides a public URL that you can share, making your localhost:8080 web server accessible from any device with internet access. When making local applications accessible over the internet, it is equally important to consider the security implications, as explained in this {{< link href="https://trustanalytica.org/blog/a-practical-guide-to-red-team-testing/" >}}practical guide to red team testing{{< /link >}}.
 
 ---
 
