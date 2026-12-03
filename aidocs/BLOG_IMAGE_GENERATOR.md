@@ -5,6 +5,10 @@ Run this on 1 post. The input is a post path, for example
 placeholder replaced by a real WebP image in `assets/images/<slug>/`, the
 post taken out of draft, and a clean build.
 
+Every image is built as code (HTML, CSS, SVG, or a matplotlib or WebGL
+script) and rendered to WebP. Never use an AI image generator for a banner
+or a diagram, and never ship one somebody hands you: rebuild it as a poster.
+
 The writer already decided what each image shows (see
 [BLOG_WRITING.md](BLOG_WRITING.md), Image placeholders). This run decides how
 it looks and builds it. It does not add, drop or reorder images, and it does
