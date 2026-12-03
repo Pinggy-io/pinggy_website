@@ -76,7 +76,7 @@ According to research from IBM Security, the global {{< link href="https://newsr
 
 There's a counterweight, though. Organizations that used AI and automation extensively in their defenses saved an average of $1.9 million compared to peers that didn't. Automation helps scammers, but it works just as well against them.
 
-Organizations need layered defenses that examine behavior, authentication, domains, links, and unusual application activity rather than relying on one obvious indicator. AI-based and automated security tooling helps a lot here.
+Organizations need layered defenses that examine behavior, authentication, domains, links, and unusual application activity rather than relying on one obvious indicator. An {{< link href="https://zerothreat.ai/ai-penetration-testing" >}}AI pentesting tool helps validate these layers continuously{{< /link >}} before attackers exploit them.
 
 ## FAQs
 
