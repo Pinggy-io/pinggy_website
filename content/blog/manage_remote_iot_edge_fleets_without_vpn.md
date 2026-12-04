@@ -2,7 +2,7 @@
 title: "How to Manage Remote IoT and Edge Fleets Without a VPN"
 description: "With Pinggy Devices, we can manage a fleet of Raspberry Pis and other edge devices without setting up a VPN. Each device connects with one command, and then we open a terminal, edit files and reach its web UI from the browser."
 date: 2026-12-02T10:00:00+05:30
-lastmod: 2026-12-02T10:00:00+05:30
+lastmod: 2026-12-03T10:00:00+05:30
 draft: false
 tags: ["iot", "raspberry pi", "remote access", "VPN"]
 eyebrow: "IoT"
@@ -78,6 +78,15 @@ curl -fsSL https://pinggy.io/install.sh | DEVICE_AGENT_TOKEN='<TOKEN>' sh
 The first line installs the CLI into `~/.pinggy/bin/pinggy` without `sudo` and connects the device in the background. It asks for no email and no code, so it runs fine from a provisioning script.
 
 The second line matters for a fleet. When the install runs with no terminal, it skips the "start at boot" question, so without this line a gateway drops off the list after its first power cut. On Linux it sets up a systemd user service; if it prints a `loginctl enable-linger` command, run that with `sudo` so the agent starts before anyone logs in. From CLI 0.7.0 the same step is called `pinggy autostart on`, and the old name only prints the new one, so check `pinggy --version` before you bake it into an image.
+
+If the Pinggy CLI is already installed on the device, we can skip the install and connect it with the same token:
+
+```bash
+pinggy device connect --token '<TOKEN>'
+pinggy daemon service-install
+```
+
+The first connect saves the token on the device, so later runs need only `pinggy device connect`.
 
 A few things to know before rolling it out to 30 devices:
 
