@@ -25,7 +25,13 @@ This guide shows how we can manage a fleet without any VPN, using {{< link href=
 
 {{% tldr %}}
 1. **No VPN server and no VPN client.** Each device runs the Pinggy CLI as an agent, installed with one command and no `sudo`. Nothing is opened on the device or its router.
-2. **One command per device at provisioning.** A device token from the dashboard connects a device with no keyboard, and `pinggy daemon service-install` brings it back after a power cut.
+2. **One command per device at provisioning.** A device token from the dashboard connects a device with no keyboard, and the second line brings it back after a power cut:
+
+    ```bash
+    curl -fsSL https://pinggy.io/install.sh | DEVICE_AGENT_TOKEN='<TOKEN>' sh
+    ~/.pinggy/bin/pinggy daemon service-install
+    ```
+
 3. **The whole fleet in one browser tab.** Every device gets a terminal, a Files tab, live CPU and memory, and a Tunnels tab for its web UI.
 4. **Access is removed in one place.** Delete a device or rotate its token in the dashboard, and turn on 2-factor authentication for the account.
 {{% /tldr %}}
