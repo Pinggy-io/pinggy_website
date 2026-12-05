@@ -651,9 +651,9 @@ add_link_dir_to_rc_file() {
     say "In this terminal, run: source $(shown "$rc_file")"
 }
 
-# The service file `pinggy daemon service-install` writes. Its paths live in src/daemon/lifecycle/serviceInstaller.ts.
+# The boot entry `pinggy autostart on` writes. Its paths live in src/daemon/lifecycle/serviceInstaller.ts.
 # The service counts only when it runs the binary this script installs. A service left by a pinggy elsewhere gets the
-# question, and service-install replaces it.
+# question, and `pinggy autostart on` replaces it.
 login_service_installed() {
     case "$os" in
         macos) service_file="$HOME/Library/LaunchAgents/$LAUNCHD_LABEL.plist" ;;
@@ -671,7 +671,8 @@ login_service_supported() {
 }
 
 # Asks once the device connects, so the agent starts again after a restart. Leaves an installed service as it is.
-# `pinggy daemon service-install` runs only from this script's binary, so another copy skips the question.
+# `pinggy autostart on` writes the boot entry only from this script's binary, so another copy skips the
+# question. After `device login -b` the agent is saved, so `on` asks nothing more with no terminal.
 offer_login_service() {
     if [ "${skip_login_service:-0}" = 1 ]; then
         return 0
@@ -680,17 +681,17 @@ offer_login_service() {
         return 0
     fi
     if ! has_terminal; then
-        say "To start pinggy when this computer starts, run: pinggy daemon service-install"
+        say "To start pinggy when this computer starts, run: pinggy autostart on"
         return 0
     fi
 
     say ""
     if ! confirm "Start pinggy automatically when this computer starts? [Y/n] "; then
-        say "To start pinggy when this computer starts, run: pinggy daemon service-install"
+        say "To start pinggy when this computer starts, run: pinggy autostart on"
         return 0
     fi
-    if ! "$INSTALL_PATH" daemon service-install </dev/null; then
-        say "Could not set up the login service. To try again, run: pinggy daemon service-install"
+    if ! "$INSTALL_PATH" autostart on </dev/null; then
+        say "Could not turn on autostart. To try again, run: pinggy autostart on"
     fi
 }
 

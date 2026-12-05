@@ -53,7 +53,7 @@ function Install-Pinggy {
     $npmPackage = 'pinggy'
     # The file a running daemon writes. Its path lives in src/utils/configDir.ts.
     $daemonInfoPath = Join-Path $env:APPDATA 'pinggy\daemon.json'
-    # The task `pinggy daemon service-install` registers. Its name lives in src/daemon/lifecycle/serviceInstaller.ts.
+    # The task `pinggy autostart on` registers. Its name lives in src/daemon/lifecycle/serviceInstaller.ts.
     $loginTaskName = 'PinggyDaemon'
     $cpuArchitectureX64 = 9
     $cpuArchitectureArm64 = 12
@@ -390,8 +390,8 @@ function Install-Pinggy {
     }
 
     # The task counts only when it runs the binary this script installs. A task left by a pinggy elsewhere gets the
-    # question, and service-install replaces it. Get-ScheduledTask, because schtasks prints field names in the
-    # language of Windows.
+    # question, and `pinggy autostart on` replaces it. Get-ScheduledTask, because schtasks prints field names
+    # in the language of Windows.
     function Test-LoginTask {
         try {
             $task = Get-ScheduledTask -TaskName $loginTaskName -ErrorAction Stop
@@ -402,22 +402,23 @@ function Install-Pinggy {
     }
 
     # Asks once the device connects, so the agent starts again after a restart. Leaves a registered task as it is.
-    # `pinggy daemon service-install` runs only from this script's binary, so another copy skips the question.
+    # `pinggy autostart on` writes the task only from this script's binary, so another copy skips the
+    # question. After `device login -b` the agent is saved, so `on` asks nothing more.
     function Invoke-LoginServiceOffer {
         if ($skipLoginService) { return }
         if (Test-LoginTask) { return }
         if (-not (Test-Interactive)) {
-            Write-Host 'To start pinggy when this computer starts, run: pinggy daemon service-install'
+            Write-Host 'To start pinggy when this computer starts, run: pinggy autostart on'
             return
         }
         Write-Host ''
         if (-not (Confirm-Question 'Start pinggy automatically when this computer starts? [Y/n]')) {
-            Write-Host 'To start pinggy when this computer starts, run: pinggy daemon service-install'
+            Write-Host 'To start pinggy when this computer starts, run: pinggy autostart on'
             return
         }
-        & $installPath daemon service-install
+        & $installPath autostart on
         if ($LASTEXITCODE -ne 0) {
-            Write-Host 'Could not set up the login service. To try again, run: pinggy daemon service-install'
+            Write-Host 'Could not turn on autostart. To try again, run: pinggy autostart on'
         }
     }
 
