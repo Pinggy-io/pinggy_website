@@ -53,7 +53,7 @@ Traditional VPNs were designed in an era when most corporate resources resided w
 
 ### Security Concerns
 
-Traditional VPNs typically provide an "all-or-nothing" approach to network access. Once connected, users often gain broad access to the entire network segment, creating a large attack surface. This approach contradicts the principle of least privilege, which suggests users should only have access to the specific resources they need to perform their jobs.
+Traditional VPNs typically provide an "all-or-nothing" approach to network access. That broad access is one of the first things auditors check, and companies preparing for ISO 27001 often use {{< link href="https://cybri.com/penetration-testing-services/iso-27001-penetration-testing-services/" >}}ISO 27001 penetration testing services{{< /link >}} to find where their VPN gives people more access than they need. Once connected, users often gain broad access to the entire network segment, creating a large attack surface. This approach contradicts the principle of least privilege, which suggests users should only have access to the specific resources they need to perform their jobs.
 
 Additionally, VPNs can be vulnerable to various attacks, including:
 
