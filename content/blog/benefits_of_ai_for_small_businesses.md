@@ -77,7 +77,7 @@ Most small teams have gaps nobody can fill: no copywriter, no one who reads cont
 
 {{< image "benefits_of_ai_for_small_businesses/baker_with_laptop.webp" "A smiling baker in a white chef's hat leans on a counter of fresh bread loaves beside an open laptop" >}}
 
-AI covers a surprising share of that ground. An OECD survey of more than 5,000 SMEs in seven countries, run in late 2024, found that among SMEs using generative AI that had faced a skill gap, 39% said the technology helped make up for it.
+AI covers a surprising share of that ground. An OECD survey of more than 5,000 SMEs in seven countries, run in late 2024, found that among SMEs using generative AI that had faced a skill gap, 39% said the technology helped make up for it. For owners and employees looking to build these capabilities, enrolling in a {{< link href="https://www.mygreatlearning.com/iit-bombay-certificate-generative-ai" >}}gen AI course{{< /link >}} can help them understand how to use AI tools effectively in everyday business operations.
 
 Use it for the work you'd otherwise skip or do badly, such as product copy, supplier emails in another language, or a first pass at a training checklist. Keep paying specialists for tax filings and legal agreements, where a confident wrong answer gets expensive.
 
