@@ -1,24 +1,24 @@
 ---
 title: "What Is a Webhook? A Developer's Complete Guide to Real-Time HTTP Event Callbacks"
-description: "A technical deep-dive into webhooks: what they are, how they work, how to build a secure receiver with HMAC signature validation, handle retries idempotently, and test locally during development."
+description: "A webhook is an HTTP POST that another service sends to your server the moment something happens. This guide shows how webhooks work, how we can build a receiver in Python or Node.js that checks signatures and handles retries safely, and how to test it on localhost with Pinggy."
 date: 2026-06-29T14:00:00+05:30
-lastmod: 2026-06-30T14:00:00+05:30
+lastmod: 2026-12-07T14:00:00+05:30
 draft: false
 tags: ["webhooks", "API", "http", "Node.js", "Python", "security"]
 categories: ["Development", "APIs", "Backend"]
 og_image: "images/webhooks_explained/webhooks_explained_banner.webp"
-schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJIb3dUbyIsCiAgIm5hbWUiOiAiSG93IHRvIFNldCBVcCBhbmQgU2VjdXJlIGEgV2ViaG9vayBFbmRwb2ludCIsCiAgImRlc2NyaXB0aW9uIjogIlN0ZXAtYnktc3RlcCBndWlkZSB0byBidWlsZGluZyBhIHdlYmhvb2sgcmVjZWl2ZXIsIGluY2x1ZGluZyByZWdpc3RlcmluZyB5b3VyIGVuZHBvaW50LCB2YWxpZGF0aW5nIEhNQUMgc2lnbmF0dXJlcywgaGFuZGxpbmcgcmV0cmllcywgYW5kIGVuc3VyaW5nIGlkZW1wb3RlbnQgZXZlbnQgcHJvY2Vzc2luZy4iLAogICJzdGVwIjogWwogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiUmVnaXN0ZXIgWW91ciBXZWJob29rIEVuZHBvaW50IiwKICAgICAgInRleHQiOiAiRXhwb3NlIGEgcHVibGljIEhUVFBTIFVSTCB0aGUgd2ViaG9vayBwcm92aWRlciBjYW4gcmVhY2guIER1cmluZyBsb2NhbCBkZXZlbG9wbWVudCwgdXNlIGEgdHVubmVsIHRvb2wgbGlrZSBQaW5nZ3kgb3Igbmdyb2sgdG8gZm9yd2FyZCB0cmFmZmljIHRvIHlvdXIgbG9jYWxob3N0IHNlcnZlci4gUmVnaXN0ZXIgdGhpcyBVUkwgaW4gdGhlIHByb3ZpZGVyJ3MgZGFzaGJvYXJkIGFuZCBzZWxlY3QgdGhlIGV2ZW50cyB5b3Ugd2FudCB0byByZWNlaXZlLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJQYXJzZSB0aGUgSW5jb21pbmcgSFRUUCBQT1NUIFJlcXVlc3QiLAogICAgICAidGV4dCI6ICJSZWFkIHRoZSByYXcgcmVxdWVzdCBib2R5IGJlZm9yZSBwYXJzaW5nIEpTT04sIGJlY2F1c2UgeW91IG5lZWQgdGhlIHJhdyBieXRlcyB0byB2YWxpZGF0ZSB0aGUgc2lnbmF0dXJlLiBQYXJzZSB0aGUgSlNPTiBwYXlsb2FkIGFuZCBleHRyYWN0IHRoZSBldmVudCB0eXBlIGZyb20gZWl0aGVyIHRoZSBib2R5IChTdHJpcGUncyB0eXBlIGZpZWxkKSBvciBhIGhlYWRlciAoR2l0SHViJ3MgWC1HaXRIdWItRXZlbnQpLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJWYWxpZGF0ZSB0aGUgSE1BQy1TSEEyNTYgU2lnbmF0dXJlIiwKICAgICAgInRleHQiOiAiQ29tcHV0ZSBhbiBITUFDLVNIQTI1NiBkaWdlc3Qgb2YgdGhlIHJhdyByZXF1ZXN0IGJvZHkgdXNpbmcgeW91ciBzaGFyZWQgc2VjcmV0IGtleS4gQ29tcGFyZSBpdCBhZ2FpbnN0IHRoZSBzaWduYXR1cmUgdmFsdWUgaW4gdGhlIHByb3ZpZGVyJ3MgaGVhZGVyIChlLmcuIFgtSHViLVNpZ25hdHVyZS0yNTYgb3IgU3RyaXBlLVNpZ25hdHVyZSkgdXNpbmcgYSB0aW1pbmctc2FmZSBjb21wYXJpc29uLiBSZWplY3QgYW55IHJlcXVlc3Qgd2hlcmUgdGhlIHNpZ25hdHVyZXMgZG8gbm90IG1hdGNoLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJSZXR1cm4gMjAwIE9LIEltbWVkaWF0ZWx5IiwKICAgICAgInRleHQiOiAiUmVzcG9uZCB3aXRoIEhUVFAgMjAwIHdpdGhpbiB0aGUgcHJvdmlkZXIncyB0aW1lb3V0IHdpbmRvdywgdHlwaWNhbGx5IDUgdG8gMzAgc2Vjb25kcy4gTmV2ZXIgYmxvY2sgb24gaGVhdnkgcHJvY2Vzc2luZyBpbiB0aGUgcmVxdWVzdCBoYW5kbGVyLiBFbnF1ZXVlIHRoZSBldmVudCBpbiBhIGJhY2tncm91bmQgam9iIHF1ZXVlIChzdWNoIGFzIENlbGVyeSwgU2lkZWtpcSwgb3IgQnVsbE1RKSBhbmQgcHJvY2VzcyBpdCBhc3luY2hyb25vdXNseS4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiSGFuZGxlIEV2ZW50cyBJZGVtcG90ZW50bHkiLAogICAgICAidGV4dCI6ICJFeHRyYWN0IHRoZSB1bmlxdWUgZXZlbnQgSUQgZnJvbSB0aGUgcGF5bG9hZCBvciBkZWxpdmVyeSBoZWFkZXIuIEJlZm9yZSBwcm9jZXNzaW5nLCBjaGVjayB3aGV0aGVyIHRoaXMgSUQgaGFzIGFscmVhZHkgYmVlbiBoYW5kbGVkIHVzaW5nIGEgZGF0YWJhc2UgdW5pcXVlIGNvbnN0cmFpbnQgb3IgYSBSZWRpcyBrZXkuIElmIHRoZSBJRCBleGlzdHMsIHJldHVybiAyMDAgd2l0aG91dCByZXByb2Nlc3NpbmcuIFN0b3JlIHRoZSBJRCBvbmNlIHByb2Nlc3NpbmcgY29tcGxldGVzLiIKICAgIH0KICBdCn0KPC9zY3JpcHQ+Cg=="
+schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJIb3dUbyIsCiAgIm5hbWUiOiAiSG93IHRvIFNldCBVcCBhbmQgU2VjdXJlIGEgV2ViaG9vayBFbmRwb2ludCIsCiAgImRlc2NyaXB0aW9uIjogIkEgd2ViaG9vayBpcyBhbiBIVFRQIFBPU1QgdGhhdCBhbm90aGVyIHNlcnZpY2Ugc2VuZHMgdG8geW91ciBzZXJ2ZXIgdGhlIG1vbWVudCBzb21ldGhpbmcgaGFwcGVucy4gVGhpcyBndWlkZSBzaG93cyBob3cgd2ViaG9va3Mgd29yaywgaG93IHdlIGNhbiBidWlsZCBhIHJlY2VpdmVyIGluIFB5dGhvbiBvciBOb2RlLmpzIHRoYXQgY2hlY2tzIHNpZ25hdHVyZXMgYW5kIGhhbmRsZXMgcmV0cmllcyBzYWZlbHksIGFuZCBob3cgdG8gdGVzdCBpdCBvbiBsb2NhbGhvc3Qgd2l0aCBQaW5nZ3kuIiwKICAic3RlcCI6IFsKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIlJlZ2lzdGVyIFlvdXIgV2ViaG9vayBFbmRwb2ludCIsCiAgICAgICJ0ZXh0IjogIkV4cG9zZSBhIHB1YmxpYyBIVFRQUyBVUkwgdGhlIHdlYmhvb2sgcHJvdmlkZXIgY2FuIHJlYWNoLiBEdXJpbmcgbG9jYWwgZGV2ZWxvcG1lbnQsIHVzZSBhIHR1bm5lbCBzdWNoIGFzIFBpbmdneSB0byBmb3J3YXJkIHRyYWZmaWMgdG8geW91ciBsb2NhbGhvc3Qgc2VydmVyLiBSZWdpc3RlciB0aGlzIFVSTCBpbiB0aGUgcHJvdmlkZXIncyBkYXNoYm9hcmQgYW5kIHNlbGVjdCB0aGUgZXZlbnRzIHlvdSB3YW50IHRvIHJlY2VpdmUuIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIlBhcnNlIHRoZSBJbmNvbWluZyBIVFRQIFBPU1QgUmVxdWVzdCIsCiAgICAgICJ0ZXh0IjogIlJlYWQgdGhlIHJhdyByZXF1ZXN0IGJvZHkgYmVmb3JlIHBhcnNpbmcgSlNPTiwgYmVjYXVzZSB5b3UgbmVlZCB0aGUgcmF3IGJ5dGVzIHRvIHZhbGlkYXRlIHRoZSBzaWduYXR1cmUuIFBhcnNlIHRoZSBKU09OIHBheWxvYWQgYW5kIGV4dHJhY3QgdGhlIGV2ZW50IHR5cGUgZnJvbSBlaXRoZXIgdGhlIGJvZHkgKFN0cmlwZSdzIHR5cGUgZmllbGQpIG9yIGEgaGVhZGVyIChHaXRIdWIncyBYLUdpdEh1Yi1FdmVudCkuIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIlZhbGlkYXRlIHRoZSBITUFDLVNIQTI1NiBTaWduYXR1cmUiLAogICAgICAidGV4dCI6ICJDb21wdXRlIGFuIEhNQUMtU0hBMjU2IGRpZ2VzdCBvZiB0aGUgcmF3IHJlcXVlc3QgYm9keSB1c2luZyB5b3VyIHNoYXJlZCBzZWNyZXQga2V5LiBDb21wYXJlIGl0IGFnYWluc3QgdGhlIHNpZ25hdHVyZSBpbiB0aGUgcHJvdmlkZXIncyBoZWFkZXIgKGZvciBleGFtcGxlIFgtSHViLVNpZ25hdHVyZS0yNTYgb3IgU3RyaXBlLVNpZ25hdHVyZSkgdXNpbmcgYSB0aW1pbmctc2FmZSBjb21wYXJpc29uLiBSZWplY3QgYW55IHJlcXVlc3Qgd2hlcmUgdGhlIHNpZ25hdHVyZXMgZG8gbm90IG1hdGNoLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJSZXR1cm4gMjAwIE9LIEltbWVkaWF0ZWx5IiwKICAgICAgInRleHQiOiAiUmVzcG9uZCB3aXRoIEhUVFAgMjAwIGJlZm9yZSB0aGUgcHJvdmlkZXIncyB0aW1lb3V0LCB3aGljaCBpcyAxMCBzZWNvbmRzIG9uIEdpdEh1YiBhbmQgMyBzZWNvbmRzIG9uIFNsYWNrLiBOZXZlciBibG9jayBvbiBoZWF2eSBwcm9jZXNzaW5nIGluIHRoZSByZXF1ZXN0IGhhbmRsZXIuIEVucXVldWUgdGhlIGV2ZW50IGluIGEgYmFja2dyb3VuZCBqb2IgcXVldWUgKHN1Y2ggYXMgQ2VsZXJ5LCBTaWRla2lxLCBvciBCdWxsTVEpIGFuZCBwcm9jZXNzIGl0IGFzeW5jaHJvbm91c2x5LiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJIYW5kbGUgRXZlbnRzIElkZW1wb3RlbnRseSIsCiAgICAgICJ0ZXh0IjogIkV4dHJhY3QgdGhlIHVuaXF1ZSBldmVudCBJRCBmcm9tIHRoZSBwYXlsb2FkIG9yIGRlbGl2ZXJ5IGhlYWRlci4gSW5zZXJ0IGl0IGludG8gYSB0YWJsZSB3aXRoIGEgdW5pcXVlIGNvbnN0cmFpbnQgaW4gdGhlIHNhbWUgZGF0YWJhc2UgdHJhbnNhY3Rpb24gYXMgeW91ciBwcm9jZXNzaW5nLiBJZiB0aGUgaW5zZXJ0IGZhaWxzIGJlY2F1c2UgdGhlIElEIGV4aXN0cywgcmV0dXJuIDIwMCB3aXRob3V0IHJlcHJvY2Vzc2luZy4iCiAgICB9CiAgXQp9Cjwvc2NyaXB0Pgo="
 outputs:
   - HTML
   - AMP
 ---
 
 {{< image "webhooks_explained/webhooks_explained_banner.webp" "What Is a Webhook? A Developer's Complete Guide to Real-Time HTTP Event Callbacks" >}}
-A webhook is an HTTP POST request that one server sends to another as soon as something happens. The term was coined by Jeff Lindsay in 2007, and the pattern has become one of the most common primitives in modern software integration. If you have ever configured GitHub to trigger a CI build when you push code, or watched a Stripe payment update your database the moment a charge succeeds, you have been on the receiving end of a webhook.
+A webhook is an HTTP POST request that one server sends to another as soon as something happens. Jeff Lindsay coined the term, and the pattern now sits behind most SaaS integrations. If you have ever had GitHub start a CI build when you push code, or watched a Stripe payment update your database the moment a charge succeeds, you have been on the receiving end of a webhook.
 
-The idea is simple: instead of your application periodically asking another service "did anything happen?", the other service calls your application the instant something does. That shift from polling to push changes everything about how you design integrations - latency drops from minutes to milliseconds, server load shrinks dramatically, and your code reflects what actually happened rather than what you managed to detect.
+Instead of your application asking another service "did anything happen?" every few seconds, the other service calls your application when something does. You get the news sooner, you stop sending requests that return nothing, and your code reacts to real events. The catch is on your side: you need a public HTTPS endpoint, and it has to cope with retries, duplicate deliveries and forged requests.
 
-This guide covers how webhooks work at the HTTP layer, how to build a receiver that is both correct and secure, and how to handle the production concerns that trip up most implementations.
+This guide shows how webhooks work at the HTTP layer, how we can build a receiver that checks signatures and handles retries safely, and how to test it on localhost before deploying.
 
 {{% tldr %}}
 
@@ -26,14 +26,14 @@ This guide covers how webhooks work at the HTTP layer, how to build a receiver t
 
 **Key concepts:**
 - Webhooks are push-based. The provider calls you; you do not poll them.
-- Your endpoint must respond with `2xx` within the provider's timeout (typically 5-30 seconds). Anything outside that window is treated as a failure and retried.
-- Validate the HMAC-SHA256 signature on every request before processing. Ignore this and anyone can spoof events to your endpoint.
+- Your endpoint must respond with `2xx` quickly: GitHub waits 10 seconds, Slack only 3. A slow or failed response counts as a failed delivery, and most providers retry it.
+- Validate the HMAC-SHA256 signature on every request before processing. Skip this and anyone can send fake events to your endpoint.
 - Process events idempotently. Providers retry on failure, so the same event will arrive more than once. Check the event ID before acting.
 
 **Useful tools for webhook development:**
 - <a href="https://webhook.site" target="_blank">webhook.site</a> - inspect incoming payloads instantly without writing any code
 - <a href="https://devtoollab.com/tools/webhook-receiver" target="_blank">DevToolLab Webhook Receiver</a> - another HTTPS endpoint for receiving and inspecting webhook requests without setting up a server
-- <a href="https://pinggy.io" target="_blank">Pinggy</a> - expose your localhost server to the internet over a secure SSH tunnel for end-to-end local testing
+- [Pinggy](https://pinggy.io) - give your localhost server a public HTTPS URL with one SSH command for end-to-end local testing
 - <a href="https://hookdeck.com" target="_blank">Hookdeck</a> - event gateway with filtering, replay, and fanout for production webhook infrastructure
 - <a href="https://docs.github.com/en/webhooks" target="_blank">GitHub Webhooks</a> - the reference implementation, well-documented with clear payload schemas
 
@@ -51,13 +51,13 @@ The tradeoff is that you now need a publicly reachable HTTPS endpoint. You are o
 
 ## How a Webhook Works: The Full Lifecycle
 
-{{< image "webhooks_explained/webhooks_full_lifecycle.webp" "Webhook Works: The Full Lifecycle" >}}
+{{< image "webhooks_explained/webhooks_full_lifecycle.webp" "Sequence diagram of one webhook delivery: the provider posts a signed event, the endpoint checks the signature, queues the event and returns 200 OK, a worker processes it once, and a failed delivery is retried with the same event ID" >}}
 
 When you register a webhook with a provider - say, GitHub - you give them two things: a URL (your endpoint) and a list of event types you care about (push events, pull request events, etc.). The provider stores this registration.
 
 When the triggering event occurs, the provider's backend constructs an HTTP POST request with a JSON body describing the event, signs it with an HMAC-SHA256 digest using a shared secret, and sends it to your URL. Your server receives the request, validates the signature, enqueues the payload for background processing, and returns `HTTP 200 OK`.
 
-The provider observes the `2xx` response and marks the delivery as successful. If your server responds slowly, crashes, or returns a non-`2xx` status code, the provider marks the delivery as failed and schedules a retry - typically with exponential backoff. Most providers retry for 24 to 72 hours before giving up and flagging the endpoint as unreachable.
+The provider sees the `2xx` response and marks the delivery as successful. If your server responds slowly, crashes, or returns a non-`2xx` status code, the delivery fails, and what happens next depends on the provider. Stripe retries with exponential backoff for up to three days, Slack retries three times within about five minutes, and GitHub doesn't retry at all: you redeliver failed deliveries yourself.
 
 That handshake - POST, validate, acknowledge, process async - is the entire model. The complexity comes from getting each step right under failure conditions.
 
@@ -78,7 +78,7 @@ X-GitHub-Delivery: 72d3162e-cc78-11e3-81ab-4c9367dc0958
 X-Hub-Signature-256: sha256=6f27acee78b4e87a93e06eed7b7697bffec3745d0f06d12db0eda8b75d86b8ce
 ```
 
-`X-GitHub-Event` tells you what happened. `X-GitHub-Delivery` is a UUID that uniquely identifies this specific delivery attempt - use it as your idempotency key. `X-Hub-Signature-256` is the HMAC-SHA256 digest of the raw request body, prefixed with `sha256=`.
+`X-GitHub-Event` tells you what happened. `X-GitHub-Delivery` is a unique ID (GUID) for the event, and a redelivery keeps the same value, so use it as your idempotency key. `X-Hub-Signature-256` is the HMAC-SHA256 digest of the raw request body, prefixed with `sha256=`.
 
 Stripe follows a different convention but the same principle:
 
@@ -87,7 +87,7 @@ Content-Type: application/json
 Stripe-Signature: t=1714123456,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a05bd539a34e0c2c545c1b4
 ```
 
-Stripe's signature header encodes both a timestamp and the HMAC digest together. The timestamp is part of the signed content, which lets you detect replay attacks - if the timestamp is more than a few minutes old, the request is stale and should be rejected regardless of whether the signature is valid.
+Stripe's signature header encodes both a timestamp and the HMAC digest together. The timestamp is part of the signed content, which lets you detect replay attacks - if the timestamp is more than a few minutes old, the request is stale and should be rejected regardless of whether the signature is valid. Check only the `v1` entries: the header can carry several of them while you roll a secret, and sandbox events add a fake `v0` signature you must ignore.
 
 Slack uses a similar approach:
 
@@ -98,6 +98,8 @@ X-Slack-Request-Timestamp: 1531420618
 ```
 
 The version prefix `v0=` indicates the signing scheme. Slack includes the timestamp separately in `X-Slack-Request-Timestamp` and signs `v0:{timestamp}:{body}` as the message, giving you the same replay-attack protection as Stripe.
+
+Every provider inventing its own headers is annoying, so there is now an open spec for this, <a href="https://www.standardwebhooks.com/" target="_blank">Standard Webhooks</a>. It fixes the header names as `webhook-id`, `webhook-timestamp` and `webhook-signature` and signs `{id}.{timestamp}.{body}`, so one verification library works for every provider that follows it.
 
 ### The Payload Body
 
@@ -122,7 +124,7 @@ The body is almost always `application/json`. The shape varies entirely by provi
 }
 ```
 
-The `type` field tells you what to do with the payload. The `id` field is your idempotency key. The `data.object` is the resource that changed.
+The `type` field tells you what to do with the payload. The `id` field is your idempotency key. The `data.object` is the resource that changed. This is what Stripe calls a snapshot event. For new integrations Stripe now recommends thin events, which carry only the event type and the ID of the related object, and your code fetches the current object from the API.
 
 **Event type in the header** (GitHub):
 
@@ -162,11 +164,12 @@ The receiver pattern is the same regardless of language or framework: read the r
 import hmac
 import hashlib
 import json
+import os
 from flask import Flask, request, abort
 
 app = Flask(__name__)
 
-WEBHOOK_SECRET = b"your_webhook_secret_here"
+WEBHOOK_SECRET = os.environ["WEBHOOK_SECRET"].encode()
 
 @app.route("/webhook", methods=["POST"])
 def webhook():
@@ -175,7 +178,7 @@ def webhook():
     signature_header = request.headers.get("X-Hub-Signature-256", "")
     expected = "sha256=" + hmac.new(WEBHOOK_SECRET, raw_body, hashlib.sha256).hexdigest()
 
-    if not hmac.compare_digest(signature_header, expected):
+    if not hmac.compare_digest(signature_header.encode(), expected.encode()):
         abort(403)
 
     payload = json.loads(raw_body)
@@ -204,20 +207,20 @@ const express = require("express");
 const crypto = require("crypto");
 
 const app = express();
-const WEBHOOK_SECRET = "your_webhook_secret_here";
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
 
 // Parse as raw buffer so we have the original bytes for HMAC validation
 app.use("/webhook", express.raw({ type: "application/json" }));
 
 app.post("/webhook", (req, res) => {
-  const signature = req.headers["x-hub-signature-256"] || "";
+  const signature = Buffer.from(req.headers["x-hub-signature-256"] || "");
   const hmac = crypto.createHmac("sha256", WEBHOOK_SECRET);
-  const digest = "sha256=" + hmac.update(req.body).digest("hex");
+  const digest = Buffer.from("sha256=" + hmac.update(req.body).digest("hex"));
 
-  // timingSafeEqual requires identical buffer lengths
+  // timingSafeEqual throws if the buffers differ in length
   if (
     signature.length !== digest.length ||
-    !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(digest))
+    !crypto.timingSafeEqual(signature, digest)
   ) {
     return res.status(403).send("Invalid signature");
   }
@@ -240,7 +243,7 @@ function processEvent(event, deliveryId, payload) {
 app.listen(3000, () => console.log("Listening on :3000"));
 ```
 
-The `express.raw()` middleware mounted only on `/webhook` ensures the body arrives as a `Buffer` rather than a parsed object. If you mount `express.json()` globally and later add a webhook route, the signature validation will fail because the body has already been consumed and re-encoded.
+Both versions read the secret from a `WEBHOOK_SECRET` environment variable, so it never ends up in your repo. The `express.raw()` middleware mounted only on `/webhook` ensures the body arrives as a `Buffer` rather than a parsed object. If you mount `express.json()` globally and later add a webhook route, the signature validation will fail because the body has already been consumed and re-encoded.
 
 ## Securing Webhooks with HMAC Signatures
 
@@ -254,17 +257,21 @@ The first is using a timing-safe comparison. Standard string equality (`===` in 
 
 The second is reading the raw body before any parsing. JSON parsers can normalize whitespace, reorder keys, or alter number representation in ways that change the byte sequence. Since the provider signed specific bytes, you must validate those exact bytes. Never validate a signature against a re-serialized JSON object.
 
-For Stripe specifically, the timestamp embedded in `Stripe-Signature` adds replay-attack protection. Stripe signs `{timestamp}.{raw_body}` as the message, not just `{raw_body}`. If you check that the timestamp is within a 300-second window of the current time (Stripe's recommended tolerance), then capturing and replaying a valid webhook request more than 5 minutes later will fail validation even though the HMAC is correct.
+For Stripe specifically, the timestamp embedded in `Stripe-Signature` adds replay-attack protection. Stripe signs `{timestamp}.{raw_body}` as the message, not just `{raw_body}`. Stripe's libraries reject a timestamp more than 300 seconds from the current time by default, so a captured request replayed more than 5 minutes later fails validation even though the HMAC is correct.
 
 ## The Retry Problem and Idempotency
 
-Every provider retries failed deliveries. A delivery is considered failed if your endpoint returns a non-`2xx` status code or does not respond within the timeout window - typically 5 to 30 seconds depending on the provider. Stripe retries up to 36 times over 72 hours with exponential backoff. GitHub retries a handful of times but eventually gives up and marks the webhook delivery as failed in its dashboard.
+A delivery is considered failed if your endpoint returns a non-`2xx` status code or does not respond in time. The time limits are short: Slack waits 3 seconds and GitHub 10. Providers then handle the failure differently:
 
-This creates a fundamental problem: if your server crashes halfway through processing an event, the provider sees a failure (or no response) and retries the delivery. When the retry arrives, your server may try to process the same event again and produce a duplicate outcome - two emails sent, two orders created, two charges attempted.
+- **Stripe** retries with exponential backoff for up to three days in live mode, and three times over a few hours in a sandbox.
+- **Slack** retries three times: almost at once, after 1 minute and after 5 minutes, with an `x-slack-retry-num` header on each attempt.
+- **GitHub** doesn't retry automatically. Failed deliveries stay in the webhook's log, and you can redeliver them by hand or through the REST API for 3 days.
+
+Retries create a real problem: if your server crashes halfway through processing an event, the provider sees a failure (or no response) and sends the event again. When the retry arrives, your server may try to process the same event again and produce a duplicate outcome - two emails sent, two orders created, two charges attempted. Stripe also says endpoints can occasionally recieve the same event twice even when nothing failed.
 
 The solution is idempotent event handling. An operation is idempotent if running it once produces the same result as running it ten times. For webhook handlers, idempotency means: check whether you have already processed this event, and if so, return success without doing any work.
 
-The implementation is straightforward. Each event has a unique identifier - `X-GitHub-Delivery` on GitHub, `evt_...` in Stripe's payload body. Before processing the event, look up that ID in a `processed_events` table or a Redis key:
+The implementation is straightforward. Each event has a unique identifier - `X-GitHub-Delivery` on GitHub, `evt_...` in Stripe's payload body, `webhook-id` under Standard Webhooks. Record that ID in a table, and let a unique constraint reject the second copy:
 
 ```sql
 CREATE TABLE processed_webhook_events (
@@ -278,29 +285,31 @@ In Python:
 ```python
 from psycopg2.errors import UniqueViolation
 
-def handle_event(event_id, payload):
+def handle_event(conn, event_id, payload):
     try:
-        with db.cursor() as cur:
-            cur.execute(
-                "INSERT INTO processed_webhook_events (event_id) VALUES (%s)",
-                (event_id,)
-            )
-        # INSERT succeeded - this is the first time we've seen this event
-        process_payload(payload)
+        # One transaction: commits on success, rolls back on any error
+        with conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "INSERT INTO processed_webhook_events (event_id) VALUES (%s)",
+                    (event_id,),
+                )
+                # First time we've seen this event
+                process_payload(cur, payload)
     except UniqueViolation:
         # Already processed - safe to acknowledge without reprocessing
         pass
 ```
 
-The database `PRIMARY KEY` constraint makes the deduplication atomic and crash-safe. If your server crashes after inserting the `event_id` but before `process_payload` completes, you have a gap - but that is a harder problem (exactly-once processing) that requires saga patterns or transactional outboxes. For most applications, at-least-once delivery with idempotent handlers is the right balance.
+The `PRIMARY KEY` constraint makes the check atomic, and the transaction makes it crash-safe: if `process_payload` fails, the insert rolls back too, so the next retry processes the event again instead of skipping it. Side effects outside the database, such as sending an email or calling another API, can still happen twice; for those you need the other API's own idempotency key or a transactional outbox. For most applications, at-least-once delivery with idempotent handlers is the right balance.
 
-One important detail on TTL: set your idempotency record retention to exceed the provider's retry window. If Stripe retries for 72 hours, keep your `processed_events` records for at least 72 hours. Otherwise, late retries will slip through your deduplication check and be treated as fresh events.
+One important detail on retention: keep the stored IDs for longer than the provider's retry window. Stripe retries for up to three days, and a GitHub redelivery can come up to 3 days later, so keep the records for at least that long. Otherwise, late retries will slip through your deduplication check and be treated as fresh events.
 
 ## Event Ordering Is Not Guaranteed
 
-Webhook providers send events in the order they occur, but network conditions mean they may arrive out of order. A `payment_intent.payment_failed` event can arrive before the `payment_intent.created` event it logically follows. A `customer.updated` event can arrive before `customer.created`.
+Most providers don't promise any delivery order, and retries make it worse: an event whose first delivery failed arrives after newer ones. Stripe says plainly that it doesn't guarantee events arrive in the order they were generated. A `payment_intent.payment_failed` event can arrive before the `payment_intent.created` event it logically follows. A `customer.updated` event can arrive before `customer.created`. Don't sort by the `created` field either: Stripe records it in whole seconds, so two events can share a timestamp.
 
-The robust pattern is to treat each webhook as a trigger to fetch fresh data, not as the authoritative source of that data. When you receive a `payment_intent.succeeded` event, call Stripe's API to retrieve the current state of the PaymentIntent rather than trusting the snapshot in the webhook payload. This makes your handler correct regardless of delivery order, because you are always acting on the current state.
+The robust pattern is to treat each webhook as a trigger to fetch fresh data, not as the authoritative source of that data. When you receive a `payment_intent.succeeded` event, call Stripe's API to retrieve the current state of the PaymentIntent rather than trusting the snapshot in the webhook payload. This makes your handler correct regardless of delivery order, because you are always acting on the current state. Stripe's thin events are built around this pattern.
 
 This matters most for events with sequential state machines (order status, payment status, subscription lifecycle). For events that carry self-contained facts that do not transition through states (new comment posted, file uploaded), the ordering concern is usually less significant.
 
@@ -322,7 +331,9 @@ If your webhook server is running on port `5000`:
 "{\"cli\":{\"windows\":{\"ps\":\"./pinggy.exe -p 443 -R0:localhost:5000 free.pinggy.io\",\"cmd\":\"./pinggy.exe -p 443 -R0:localhost:5000 free.pinggy.io\"},\"linux\":{\"ps\":\"./pinggy -p 443 -R0:localhost:5000 free.pinggy.io\",\"cmd\":\"./pinggy -p 443 -R0:localhost:5000 free.pinggy.io\"}},\"ssh\":{\"windows\":{\"ps\":\"ssh -p 443 -R0:localhost:5000 free.pinggy.io\",\"cmd\":\"ssh -p 443 -R0:localhost:5000 free.pinggy.io\"},\"linux\":{\"ps\":\"ssh -p 443 -R0:localhost:5000 free.pinggy.io\",\"cmd\":\"ssh -p 443 -R0:localhost:5000 free.pinggy.io\"}}}"
 {{</ ssh_command >}}
 
-Pinggy prints a public HTTPS URL like `https://abc123.a.pinggy.link`. Paste that URL into GitHub's webhook settings or Stripe's dashboard, and all events will be forwarded to your local server. You can test signature validation, retry behavior, and idempotency logic end-to-end without deploying to a staging environment. For more detail, see our guide on {{< link href="/blog/receive_and_test_webhooks_in_localhost/" >}}receiving and testing webhooks on localhost{{< /link >}}.
+Pinggy prints a public HTTPS URL like `https://abcd-12-34-56-78.run.pinggy-free.link`. Add your route to it (`/webhook`), paste the result into GitHub's webhook settings or Stripe's dashboard, and all events will be forwarded to your local server. You can test signature validation, retry behavior, and idempotency logic end-to-end without deploying to a staging environment. To see each request's headers and body as it arrives, add `-L4300:localhost:4300` to the command and open `http://localhost:4300`.
+
+A free tunnel lasts 60 minutes and gets a new URL each time it starts, so update the webhook URL after a restart, or use a {{< link href="/docs/persistent_subdomain/" newtab=false >}}persistent subdomain{{< /link >}} on Pinggy Pro. For more detail, see our guide on {{< link href="/blog/receive_and_test_webhooks_in_localhost/" >}}receiving and testing webhooks on localhost{{< /link >}}.
 
 For Node.js servers running on port 3000, swap `5000` for `3000` in the command above.
 
@@ -349,6 +360,4 @@ For a deeper comparison, our guide on {{< link href="/blog/webhook_vs_api_differ
 
 ## Conclusion
 
-Webhooks are simple at the HTTP level - a POST request with a JSON body and a signature header. Get the operational details right - raw body validation, timing-safe comparison, a background queue, and idempotency by event ID - and you have covered most production failure modes.
-
-Start a new integration by pointing a <a href="https://webhook.site" target="_blank">webhook.site</a> URL at it, then test your real handler with {{< link href="https://pinggy.io" >}}Pinggy{{< /link >}} before deploying.
+Webhooks are simple at the HTTP level: a POST request with a JSON body and a signature header. Get teh details right - raw body validation, timing-safe comparison, a fast `200` with a background queue, and deduplication by event ID - and you have covered most production failure modes. Inspect a new provider's payloads with <a href="https://webhook.site" target="_blank">webhook.site</a> first, then test your real handler on localhost with {{< link href="https://pinggy.io" >}}Pinggy{{< /link >}} before deploying.
