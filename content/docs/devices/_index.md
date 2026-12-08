@@ -1,8 +1,8 @@
 ---
 title: "Pinggy Devices - remote terminal, files, and tunnels for your machines"
-description: "Connect a machine to the Pinggy dashboard with 1 install command. Open a terminal, manage its files, see its CPU and memory, and start or stop its tunnels from your browser. Works behind NAT and firewalls."
+description: "Connect a machine to the Pinggy dashboard with 1 install command. Open a terminal, manage, download, and upload its files, see its CPU and memory, and start or stop its tunnels from your browser. Works behind NAT and firewalls."
 date: 2026-11-01T12:00:00+05:30
-lastmod: 2026-11-26T12:00:00+05:30
+lastmod: 2026-12-07T12:00:00+05:30
 draft: false
 ---
 
@@ -12,6 +12,7 @@ Pinggy Devices connects a machine to the {{< link href="https://dashboard.pinggy
 
 - Open a terminal on it from your browser.
 - Browse its files, make folders, and rename, copy, move, or delete files and folders.
+- Download files and folders from it, and upload files and folders to it.
 - See its hostname, OS, CPU, and memory, with live CPU, load, and memory usage.
 - List its tunnels and saved tunnel configs, and start, stop, restart, or edit them.
 - See an activity log of what happened on the device, with source IP addresses.
@@ -135,31 +136,50 @@ Open the device in the dashboard and go to the **Files** tab. It opens in the ho
 - Browse the machine's folders, sort them, and show hidden files.
 - See an item's size, permissions, owner, and dates.
 - Make folders, and rename, copy, move, or delete files and folders.
+- Download and upload files and folders. See [Download and upload files](#download-and-upload-files).
 
 {{< figure src="/doc_img/pinggy_devices/files_tab.webp" alt="Files tab of a Pinggy device in the dashboard, with a folder list and the details of the selected folder" >}}
 
 Select items with their checkboxes, then pick an action from the selection bar or from the `...` menu on a row.
 
-{{< figure src="/doc_img/pinggy_devices/files_actions_menu.webp" alt="Actions menu in the Pinggy Devices Files tab, with Rename, Copy to, Move to, Copy path, and Delete" >}}
+{{< figure src="/doc_img/pinggy_devices/files_actions_menu.webp" alt="Actions menu in the Pinggy Devices Files tab, with Rename, Copy to, Move to, Download, Copy path, and Delete" >}}
 
 - **Changes run as the user who ran `pinggy`**, with that user's permissions, as the terminal does.
 - **Delete has no trash.** Deleting a folder asks you to type its name first.
 - **If a name is already taken** in the destination, the dashboard asks whether to skip the item, keep both, or replace the existing one.
 - **Progress shows in a tray on the tab**, with each item that failed and why. Keep the device page open until a change finishes. Leaving the page stops the items not started yet.
 - **Pinggy does not delete or move** system folders, home folders, the Pinggy CLI's own files, or a mounted disk.
-- **The Files tab does not upload or download files.** It works on the machine's own disks.
 
 {{< figure src="/doc_img/pinggy_devices/files_changes_tray.webp" alt="Changes tray in the Pinggy Devices Files tab, showing a folder moving to another disk" >}}
 
 If the Files tab is greyed out, the CLI on that machine is older than 0.6.11. Run the install command again to update it.
+
+### Download and upload files
+
+The Files tab also moves files between your computer and the machine:
+
+- **Download:** select items, then click **Download** in the selection bar or in a row's `...` menu.
+- **Upload:** click the upload button in the toolbar, then pick **Upload files...** or **Upload a folder...**. You can also drag files and folders from your computer onto the list. A drop on a folder row uploads into that folder.
+
+{{< figure src="/doc_img/pinggy_devices/files_upload_drop.webp" alt="3 files dragged onto the Documents folder in the Pinggy Devices Files tab, with the row marked Drop to upload here" >}}
+
+- **A download is always 1 zip**, even for 1 file. `report.pdf` downloads as `report.pdf.zip`. Several items download as 1 zip named after their folder.
+- **Large downloads work best in Chrome or Edge.** Firefox and Safari limit a download to the storage they give the site.
+- **An upload never replaces anything.** If the name is taken, the item goes in as `name (1).ext`, and the tray says so.
+- **The tray shows each transfer's progress and speed**, with **Cancel** while it runs and **Retry** when it stopped with items left. Up to 3 transfers run at once on a device, and the rest wait their turn.
+- **Keep the device page open until transfers finish.** Leaving the page stops them.
+
+{{< figure src="/doc_img/pinggy_devices/files_transfer_tray.webp" alt="Downloads and uploads tray in the Pinggy Devices Files tab, with 3 files uploading to Documents, their progress and speed, and a Cancel button" >}}
+
+If Download and Upload are greyed out, the CLI on that machine is older than 0.7.1. Run the install command again to update it.
 
 ### Turn file access on or off
 
 The person on the machine decides whether the dashboard can reach its files. `pinggy device login` and `pinggy device connect` ask once, before the agent starts:
 
 ```
-Allow file access from the Pinggy dashboard? Your account can browse, copy, move
-and delete this machine's files from the browser. [Y/n]
+Allow file access from the Pinggy dashboard? Your account can browse, download,
+upload, copy, move and delete this machine's files from the browser. [Y/n]
 ```
 
 To change the answer later, run 1 of these on the machine:
@@ -171,7 +191,7 @@ pinggy device connect --files on    # turn it back on
 
 - **Without a terminal**, as with the token install in a CI job, nothing asks and file access is on.
 - **`pinggy device status`** shows whether file access is on.
-- **File access covers the Files tab only.** A shell in the Terminal tab can still reach the same files.
+- **File access covers the Files tab only**, downloads and uploads included. A shell in the Terminal tab can still reach the same files.
 
 ## Plans
 
@@ -181,7 +201,7 @@ pinggy device connect --files on    # turn it back on
 | Pro | 25 per seat | 10 | 25 per seat |
 | Enterprise | 25 per seat | 10 | 25 per seat |
 
-A Pro plan with 3 seats allows 75 devices and 75 open shells, with at most 10 on any 1 device. Every plan gets the Files tab on every device. See [pricing](/#prices) for the plans.
+A Pro plan with 3 seats allows 75 devices and 75 open shells, with at most 10 on any 1 device. Every plan gets the Files tab on every device, downloads and uploads included. See [pricing](/#prices) for the plans.
 
 ## Commands
 
@@ -209,10 +229,11 @@ A Pro plan with 3 seats allows 75 devices and 75 open shells, with at most 10 on
 - **The device token is saved in `device.json`** in the CLI's config directory: `~/.config/pinggy/` on macOS and Linux, where only your user can read it, and `%APPDATA%\pinggy\` on Windows.
 - **The agent never logs what you type in a shell.** The copy of a shell's screen that redraws a reopened tab is kept in memory only, and it is gone when the shell ends.
 - **The Activity tab** lists the device's events, with source IP addresses. File changes from the Files tab do not show in it.
+- **Downloads and uploads do not pass through the dashboard.** They go over an encrypted WebRTC connection between your browser and the machine.
 - **The person on the machine can turn file access off** with `pinggy device connect --files off`. See [Turn file access on or off](#turn-file-access-on-or-off).
 - **To revoke a device, delete it or rotate its token in the dashboard.** `pinggy device remove` only deletes the token from the machine. A machine without its token cannot authenticate a delete.
 
-Anyone signed in to your Pinggy account can open a shell on your devices and change their files. Turn on 2-factor authentication for your account.
+Anyone signed in to your Pinggy account can open a shell on your devices, change their files, and download them. Turn on 2-factor authentication for your account.
 
 ## Pinggy Devices and remote management
 
@@ -231,3 +252,8 @@ Anyone signed in to your Pinggy account can open a shell on your devices and cha
 | Terminal tab greyed out | Update the CLI: run the install command again |
 | Files tab greyed out | Update the CLI to 0.6.11 or later: run the install command again |
 | `File access is off on this device` | On the machine, run `pinggy device connect --files on` |
+| Download and Upload greyed out: `Update the Pinggy CLI on this device to download and upload files.` | Update the CLI to 0.7.1 or later: run the install command again |
+| `This browser cannot connect to the device directly, so it cannot download or upload.` | Use a current Chrome, Edge, Firefox, or Safari, with WebRTC not blocked by an extension |
+| `Could not reach the device directly. A firewall on either network may block it.` | The machine's network must allow outgoing UDP. Try again from another network |
+| `This download needs ... and this browser lets the site store ...` | Download in Chrome or Edge, which save a download of any size to disk |
+| `The upload needs ... free while it unpacks` | Free space on the machine's disk, or upload to another disk |
