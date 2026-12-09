@@ -78,7 +78,7 @@ Start with the 5 questions you hear most. Record yourself answering each one, ha
 
 Running a small business means looking up things you never planned to become an expert in: a new tax requirement, a business license renewal, the documents a bank needs from you. A simple question can turn into an afternoon of reading.
 
-Keep a running document of the questions you've already researched and teh sources behind each answer. The next time one comes up, have AI summarize the relevant part instead of starting from scratch, then check the original source for anything that may have changed.
+Keep a running document of the questions you've already researched and teh sources behind each answer. The next time one comes up, have AI summarize the relevant part instead of starting from scratch, then check the original source for anything that may have changed. Business owners who want to become more confident using these tools can also consider an {{< link href="https://www.mygreatlearning.com/pg-program-artificial-intelligence-course" >}}AI course{{< /link >}} to develop practical AI skills and learn how to apply them to everyday business decisions.
 
 ### 6. Connect the apps that keep asking you for updates
 
