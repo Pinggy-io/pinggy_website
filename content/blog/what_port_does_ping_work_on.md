@@ -202,6 +202,8 @@ While `ping` sends ICMP requests, whereas `traceroute` sends UDP packets with lo
 
 Traceroute works by manipulating the TTL (Time To Live) value in outgoing packets and observing how routers respond. By default, `traceroute` sends **UDP packets** to high-numbered ports (typically starting at 33434 and incrementing for each probe), which are unlikely to match any listening service on the target host. As each packet's TTL expires at a different router along the way, those routers reply with **ICMP "Time Exceeded" messages**, allowing `traceroute` to reveal each hop. When the packet finally reaches the destination, the host usually responds with an ICMP "Port Unreachable" message, confirming the end of the route.
 
+Traceroute only gives you an IP address (and sometimes a reverse DNS name) for each hop. To see which city, country or ISP a hop belongs to, look the address up with an {{< link href="https://www.abstractapi.com/api/ip-geolocation-api" >}}IP geolocation API{{< /link >}}. It's a quick way to spot a route that takes a detour through another country before reaching the target.
+
 
 ## Conclusion
 
