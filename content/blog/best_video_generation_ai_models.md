@@ -1,12 +1,12 @@
 ---
 title: "Best Video Generation AI Models in 2026"
-description: "The best AI video generation models in October 2026: Wan 3.0, Seedance 2.5, Gemini Omni Flash and Veo 3.1, Kling, HappyHorse, Runway, Luma Ray3.2, and open weights from MiniMax H3, LTX-2.5, HunyuanVideo and Wan 2.2."
+description: "The best AI video generation models: Wan 3.0, Seedance 2.5, Gemini Omni Flash and Veo 3.1, Kling, HappyHorse, Runway, Luma Ray3.2, open weights from MiniMax H3, LTX-2.5, HunyuanVideo and Wan 2.2, and Higgsfield to use the top models in one app."
 date: 2026-01-21T10:00:00+05:30
-lastmod: 2026-10-11T14:15:25+05:30
+lastmod: 2026-12-10T14:15:25+05:30
 draft: false
 og_image: "images/best_video_generation_ai_models/ai_video_generation_banner.webp"
 tags: ["AI video generation", "generative AI", "open source", "AI tools"]
-schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJIb3dUbyIsCiAgIm5hbWUiOiAiQ2hvb3NlIHRoZSBCZXN0IEFJIFZpZGVvIEdlbmVyYXRpb24gTW9kZWwgZm9yIFlvdXIgUHJvamVjdCIsCiAgImRlc2NyaXB0aW9uIjogIkhvdyB0byBldmFsdWF0ZSBhbmQgY2hvb3NlIGFuIEFJIHZpZGVvIGdlbmVyYXRpb24gbW9kZWwgaW4gMjAyNiwgZnJvbSBob3N0ZWQgbW9kZWxzIGxpa2UgV2FuIDMuMCwgU2VlZGFuY2UgMi41LCBHZW1pbmkgT21uaSBGbGFzaCwgVmVvIDMuMSwgS2xpbmcsIFJ1bndheSBhbmQgTHVtYSBSYXkzLjIgdG8gb3Blbi13ZWlnaHQgb3B0aW9ucyBsaWtlIE1pbmlNYXggSDMsIExUWC0yLjUsIEh1bnl1YW5WaWRlbyAxLjUgYW5kIFdhbiAyLjIuIiwKICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2Jlc3RfdmlkZW9fZ2VuZXJhdGlvbl9haV9tb2RlbHMvYWlfdmlkZW9fZ2VuZXJhdGlvbl9iYW5uZXIud2VicCIsCiAgImRhdGVQdWJsaXNoZWQiOiAiMjAyNi0wMS0yMVQxMDowMDowMCswNTozMCIsCiAgImRhdGVNb2RpZmllZCI6ICIyMDI2LTEwLTExVDE0OjE1OjI1KzA1OjMwIiwKICAic3RlcCI6IFsKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIkRlZmluZSBZb3VyIFZpZGVvIEdlbmVyYXRpb24gTmVlZHMiLAogICAgICAidGV4dCI6ICJEZWNpZGUgd2hhdCB5b3UgbmVlZDogc2hvcnQgc29jaWFsIGNsaXBzLCAyMC0zMCBzZWNvbmQgc2luZ2xlIHRha2VzLCBzcG9rZW4gZGlhbG9ndWUsIEhEUiBmb3IgY29sb3IgZ3JhZGluZywgZWRpdGluZyBvZiBleGlzdGluZyBmb290YWdlLCBvciBzZWxmLWhvc3RlZCBnZW5lcmF0aW9uLiBOb3RlIHRoZSByZXNvbHV0aW9uLCBkdXJhdGlvbiwgYW5kIGF1ZGlvIHJlcXVpcmVtZW50cy4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiQ29tcGFyZSBIb3N0ZWQgYW5kIE9wZW4tV2VpZ2h0IE9wdGlvbnMiLAogICAgICAidGV4dCI6ICJIb3N0ZWQgbW9kZWxzIHN1Y2ggYXMgV2FuIDMuMCwgU2VlZGFuY2UgMi41LCBHZW1pbmkgT21uaSBGbGFzaCwgVmVvIDMuMSwgS2xpbmcsIFJ1bndheSBHZW4tNC41IGFuZCBMdW1hIFJheTMuMiBsZWFkIG9uIHF1YWxpdHkgYW5kIGNvbnZlbmllbmNlLiBPcGVuLXdlaWdodCBtb2RlbHMgc3VjaCBhcyBNaW5pTWF4IEgzLCBMVFgtMi41LCBIdW55dWFuVmlkZW8gMS41IGFuZCBXYW4gMi4yIHJ1biBvbiB5b3VyIG93biBoYXJkd2FyZS4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiQ2hlY2sgdGhlIExpY2Vuc2UgQmVmb3JlIEJ1aWxkaW5nIiwKICAgICAgInRleHQiOiAiT3BlbiB2aWRlbyB3ZWlnaHRzIGNhcnJ5IHJlYWwgY29uZGl0aW9uczogV2FuIDIuMiBhbmQgTUFHSS0yIGFyZSBBcGFjaGUgMi4wLCBMVFgtMi41IGlzIGZyZWUgb25seSB1bmRlciAkMTBNIGFubnVhbCByZXZlbnVlLCBIdW55dWFuVmlkZW8gMS41IGV4Y2x1ZGVzIHRoZSBFVSwgVUsgYW5kIFNvdXRoIEtvcmVhLCBhbmQgTWluaU1heCBIMyBleGNsdWRlcyB0aGUgVVMsIEVVLCBVSyBhbmQgU291dGggS29yZWEuIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIlRlc3Qgd2l0aCBGcmVlIFRpZXJzIGFuZCBQZXItU2Vjb25kIEFQSXMiLAogICAgICAidGV4dCI6ICJSdW4geW91ciByZWFsIHByb21wdHMgb24gdGhyZWUgb3IgZm91ciBtb2RlbHMgdXNpbmcgZnJlZSB0aWVycyBvciBwZXItc2Vjb25kIEFQSXMsIGFuZCBqdWRnZSBtb3Rpb24gcXVhbGl0eSwgcHJvbXB0IGFkaGVyZW5jZSwgYXVkaW8sIGFuZCBjb25zaXN0ZW5jeSBiZWZvcmUgY29tbWl0dGluZyB0byBhIHBsYW4uIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIlBsYW4gQXVkaW8sIExlbmd0aCBhbmQgTWlncmF0aW9uIiwKICAgICAgInRleHQiOiAiTW9zdCBsZWFkaW5nIG1vZGVscyBub3cgZ2VuZXJhdGUgc3luY2hyb25pemVkIGRpYWxvZ3VlOyBXYW4gMy4wIGFuZCBTZWVkYW5jZSAyLjUgcmVhY2ggMzAgc2Vjb25kcyBwZXIgZ2VuZXJhdGlvbi4gSWYgeW91IHVzZWQgT3BlbkFJIFNvcmEgMiwgbWlncmF0ZTogaXRzIEFQSSBzaHV0IGRvd24gb24gU2VwdGVtYmVyIDI0LCAyMDI2LiIKICAgIH0KICBdCn0KPC9zY3JpcHQ+Cg=="
+schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJIb3dUbyIsCiAgIm5hbWUiOiAiQ2hvb3NlIHRoZSBCZXN0IEFJIFZpZGVvIEdlbmVyYXRpb24gTW9kZWwgZm9yIFlvdXIgUHJvamVjdCIsCiAgImRlc2NyaXB0aW9uIjogIkhvdyB0byBldmFsdWF0ZSBhbmQgY2hvb3NlIGFuIEFJIHZpZGVvIGdlbmVyYXRpb24gbW9kZWwgaW4gMjAyNiwgZnJvbSBob3N0ZWQgbW9kZWxzIGxpa2UgV2FuIDMuMCwgU2VlZGFuY2UgMi41LCBHZW1pbmkgT21uaSBGbGFzaCwgVmVvIDMuMSwgS2xpbmcsIFJ1bndheSBhbmQgTHVtYSBSYXkzLjIgdG8gb3Blbi13ZWlnaHQgb3B0aW9ucyBsaWtlIE1pbmlNYXggSDMsIExUWC0yLjUsIEh1bnl1YW5WaWRlbyAxLjUgYW5kIFdhbiAyLjIsIGFuZCBtdWx0aS1tb2RlbCBwbGF0Zm9ybXMgbGlrZSBIaWdnc2ZpZWxkIHRoYXQgcHV0IHRoZSB0b3AgbW9kZWxzIGluIG9uZSBhcHAuIiwKICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2Jlc3RfdmlkZW9fZ2VuZXJhdGlvbl9haV9tb2RlbHMvYWlfdmlkZW9fZ2VuZXJhdGlvbl9iYW5uZXIud2VicCIsCiAgImRhdGVQdWJsaXNoZWQiOiAiMjAyNi0wMS0yMVQxMDowMDowMCswNTozMCIsCiAgImRhdGVNb2RpZmllZCI6ICIyMDI2LTEyLTEwVDE0OjE1OjI1KzA1OjMwIiwKICAic3RlcCI6IFsKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIkRlZmluZSBZb3VyIFZpZGVvIEdlbmVyYXRpb24gTmVlZHMiLAogICAgICAidGV4dCI6ICJEZWNpZGUgd2hhdCB5b3UgbmVlZDogc2hvcnQgc29jaWFsIGNsaXBzLCAyMC0zMCBzZWNvbmQgc2luZ2xlIHRha2VzLCBzcG9rZW4gZGlhbG9ndWUsIEhEUiBmb3IgY29sb3IgZ3JhZGluZywgZWRpdGluZyBvZiBleGlzdGluZyBmb290YWdlLCBvciBzZWxmLWhvc3RlZCBnZW5lcmF0aW9uLiBOb3RlIHRoZSByZXNvbHV0aW9uLCBkdXJhdGlvbiwgYW5kIGF1ZGlvIHJlcXVpcmVtZW50cy4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiQ29tcGFyZSBIb3N0ZWQgYW5kIE9wZW4tV2VpZ2h0IE9wdGlvbnMiLAogICAgICAidGV4dCI6ICJIb3N0ZWQgbW9kZWxzIHN1Y2ggYXMgV2FuIDMuMCwgU2VlZGFuY2UgMi41LCBHZW1pbmkgT21uaSBGbGFzaCwgVmVvIDMuMSwgS2xpbmcsIFJ1bndheSBHZW4tNC41IGFuZCBMdW1hIFJheTMuMiBsZWFkIG9uIHF1YWxpdHkgYW5kIGNvbnZlbmllbmNlLiBPcGVuLXdlaWdodCBtb2RlbHMgc3VjaCBhcyBNaW5pTWF4IEgzLCBMVFgtMi41LCBIdW55dWFuVmlkZW8gMS41IGFuZCBXYW4gMi4yIHJ1biBvbiB5b3VyIG93biBoYXJkd2FyZS4gTXVsdGktbW9kZWwgcGxhdGZvcm1zIHN1Y2ggYXMgSGlnZ3NmaWVsZCBwdXQgV2FuIDMuMCwgU2VlZGFuY2UgMi41LCBLbGluZyA0LjAgYW5kIFZlbyAzLjEgYmVoaW5kIG9uZSBhY2NvdW50IGFuZCBvbmUgY3JlZGl0IGJhbGFuY2UuIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIkNoZWNrIHRoZSBMaWNlbnNlIEJlZm9yZSBCdWlsZGluZyIsCiAgICAgICJ0ZXh0IjogIk9wZW4gdmlkZW8gd2VpZ2h0cyBjYXJyeSByZWFsIGNvbmRpdGlvbnM6IFdhbiAyLjIgYW5kIE1BR0ktMiBhcmUgQXBhY2hlIDIuMCwgTFRYLTIuNSBpcyBmcmVlIG9ubHkgdW5kZXIgJDEwTSBhbm51YWwgcmV2ZW51ZSwgSHVueXVhblZpZGVvIDEuNSBleGNsdWRlcyB0aGUgRVUsIFVLIGFuZCBTb3V0aCBLb3JlYSwgYW5kIE1pbmlNYXggSDMgZXhjbHVkZXMgdGhlIFVTLCBFVSwgVUsgYW5kIFNvdXRoIEtvcmVhLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJUZXN0IHdpdGggRnJlZSBUaWVycyBhbmQgUGVyLVNlY29uZCBBUElzIiwKICAgICAgInRleHQiOiAiUnVuIHlvdXIgcmVhbCBwcm9tcHRzIG9uIHRocmVlIG9yIGZvdXIgbW9kZWxzIHVzaW5nIGZyZWUgdGllcnMgb3IgcGVyLXNlY29uZCBBUElzLCBhbmQganVkZ2UgbW90aW9uIHF1YWxpdHksIHByb21wdCBhZGhlcmVuY2UsIGF1ZGlvLCBhbmQgY29uc2lzdGVuY3kgYmVmb3JlIGNvbW1pdHRpbmcgdG8gYSBwbGFuLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJQbGFuIEF1ZGlvLCBMZW5ndGggYW5kIE1pZ3JhdGlvbiIsCiAgICAgICJ0ZXh0IjogIk1vc3QgbGVhZGluZyBtb2RlbHMgbm93IGdlbmVyYXRlIHN5bmNocm9uaXplZCBkaWFsb2d1ZTsgV2FuIDMuMCBhbmQgU2VlZGFuY2UgMi41IHJlYWNoIDMwIHNlY29uZHMgcGVyIGdlbmVyYXRpb24uIElmIHlvdSB1c2VkIE9wZW5BSSBTb3JhIDIsIG1pZ3JhdGU6IGl0cyBBUEkgc2h1dCBkb3duIG9uIFNlcHRlbWJlciAyNCwgMjAyNi4iCiAgICB9CiAgXQp9Cjwvc2NyaXB0Pgo="
 outputs:
   - HTML
   - AMP
@@ -14,7 +14,7 @@ outputs:
 
 {{< image "best_video_generation_ai_models/ai_video_generation_banner.webp" "AI Video Generation Models Banner" >}}
 
-AI video generation in 2026 has crossed from tech demo to practical tool. The leading models output 1080p or 4K with lip-synced dialogue, hold character identity across multiple shots, and now produce 20-30 second clips in a single pass. The question isn't whether any of this works for real projects anymore; it's which model is the right fit for a given job.
+AI video generation in 2026 has crossed from tech demo to practical tool. The leading models output 1080p or 4K with lip-synced dialogue, hold character identity accross multiple shots, and now produce 20-30 second clips in a single pass. The question isn't whether any of this works for real projects anymore; it's which model is the right fit for a given job.
 
 What "best" means here depends on what you're making. A model that tops a benchmark for general quality is rarely the right pick for spoken dialogue, HDR color pipelines, vertical social clips, or self-hosted commercial use. So this isn't a single ranking - it's a working shortlist of hosted models worth paying for, open-weight models worth running yourself, and a set of honorable mentions. Each entry covers what the model does well, where it falls short, and current pricing.
 
@@ -38,11 +38,17 @@ The picks below are dated to October 12, 2026. The summer changed a lot: Alibaba
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">API: $0.05-$0.20/sec (480p-1080p)</td>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">AA #1 text-to-video with and without audio; 30s clips, 20 references</td>
 </tr>
-<tr style="background:#f9fbfd;">
+<tr>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5" target="_blank">ByteDance Seedance 2.5</a></strong></td>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Multi-reference storytelling</td>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Jimeng / Doubao; BytePlus API (not in the US)</td>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">30s with audio; 30 images + 10 clips + 10 audio references</td>
+</tr>
+<tr style="background:#f9fbfd;">
+  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://higgsfield.ai/" target="_blank">Higgsfield (multi-model platform)</a></strong></td>
+  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">The top models in one app, cinematic camera control</td>
+  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Free plan; paid from $19/mo</td>
+  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Wan 3.0, Seedance 2.5, Kling 4.0, Veo 3.1 and 45s HappyWan on one credit balance; Cinema Studio 4.0</td>
 </tr>
 <tr>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://ai.google.dev/gemini-api/docs/video" target="_blank">Google Gemini Omni Flash / Veo 3.1</a></strong></td>
@@ -110,10 +116,11 @@ The picks below are dated to October 12, 2026. The summer changed a lot: Alibaba
 {{% tldr %}}
 
 1. **Best overall: <a href="https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide" target="_blank">Wan 3.0</a>** (Alibaba) - #1 on Artificial Analysis text-to-video, 30-second clips with native audio, API only at $0.05-$0.20/sec. <a href="https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5" target="_blank">Seedance 2.5</a> is the closest rival, with 30-second clips and up to 30 image references.
-2. **Pick by job, not rank:** <a href="https://ai.google.dev/gemini-api/docs/video" target="_blank">Gemini Omni Flash and Veo 3.1</a> for Google's ecosystem and 4K, <a href="https://kling.ai/" target="_blank">Kling 3.0</a> for short social clips (Kling 4.0 lands in October), <a href="https://runwayml.com/product" target="_blank">Runway Gen-4.5</a> for editing tools, <a href="https://lumalabs.ai/news/introducing-ray-3-2" target="_blank">Luma Ray3.2</a> for HDR, and <a href="https://www.alibabacloud.com/blog/happyhorse-gets-stronger-motion-expressiveness-higher-generation-consistency-and-enhanced-visual-quality_603293" target="_blank">HappyHorse 1.1</a> for image-to-video.
-3. **Best open weights:** <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3" target="_blank">MiniMax H3</a> (#4 overall, but its license excludes the US, EU, UK, and South Korea) and <a href="https://github.com/Lightricks/LTX-2" target="_blank">LTX-2.5</a> (4K with audio, runs from 12GB of VRAM, free under $10M revenue). For Apache 2.0, use <a href="https://github.com/Wan-Video/Wan2.2" target="_blank">Wan 2.2</a>; for one consumer GPU, <a href="https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5" target="_blank">HunyuanVideo 1.5</a>.
-4. **Making ads, not shots?** The <a href="https://www.renderforest.com/ai-ad-generator" target="_blank">Renderforest AI ad generator</a> turns a prompt into a finished ad with your brand kit.
-5. **Also worth watching:** <a href="https://docs.bfl.ml/flux_3/flux3_video" target="_blank">FLUX 3</a> and <a href="https://x.ai/news/grok-imagine-video-1-5" target="_blank">Grok Imagine Video 1.5</a>, plus the MIT-licensed Kandinsky 6.0 Video that landed October 6. OpenAI's Sora 2 API shut down on September 24, 2026.
+2. **All the top models in one app:** <a href="https://higgsfield.ai/" target="_blank">Higgsfield</a> runs Wan 3.0, Seedance 2.5, Kling 4.0 and Veo 3.1 on one credit balance, adds Alibaba's new 45-second HappyWan, and wraps them in Cinema Studio's camera and lighting controls. Paid plans start at $19/month.
+3. **Pick by job, not rank:** <a href="https://ai.google.dev/gemini-api/docs/video" target="_blank">Gemini Omni Flash and Veo 3.1</a> for Google's ecosystem and 4K, <a href="https://kling.ai/" target="_blank">Kling 3.0</a> for short social clips (Kling 4.0 lands in October), <a href="https://runwayml.com/product" target="_blank">Runway Gen-4.5</a> for editing tools, <a href="https://lumalabs.ai/news/introducing-ray-3-2" target="_blank">Luma Ray3.2</a> for HDR, and <a href="https://www.alibabacloud.com/blog/happyhorse-gets-stronger-motion-expressiveness-higher-generation-consistency-and-enhanced-visual-quality_603293" target="_blank">HappyHorse 1.1</a> for image-to-video.
+4. **Best open weights:** <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3" target="_blank">MiniMax H3</a> (#4 overall, but its license excludes the US, EU, UK, and South Korea) and <a href="https://github.com/Lightricks/LTX-2" target="_blank">LTX-2.5</a> (4K with audio, runs from 12GB of VRAM, free under $10M revenue). For Apache 2.0, use <a href="https://github.com/Wan-Video/Wan2.2" target="_blank">Wan 2.2</a>; for one consumer GPU, <a href="https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5" target="_blank">HunyuanVideo 1.5</a>.
+5. **Making ads, not shots?** The <a href="https://www.renderforest.com/ai-ad-generator" target="_blank">Renderforest AI ad generator</a> turns a prompt into a finished ad with your brand kit.
+6. **Also worth watching:** <a href="https://docs.bfl.ml/flux_3/flux3_video" target="_blank">FLUX 3</a> and <a href="https://x.ai/news/grok-imagine-video-1-5" target="_blank">Grok Imagine Video 1.5</a>, plus the MIT-licensed Kandinsky 6.0 Video that landed October 6. OpenAI's Sora 2 API shut down on September 24, 2026.
 
 {{% /tldr %}}
 
@@ -131,7 +138,7 @@ The interesting axis is no longer resolution - every serious model does 1080p, a
 
 ### The hosted models worth paying for
 
-Ordered roughly by current Artificial Analysis position with practical capability mixed in. Pricing varies by an order of magnitude across these. One entry (Renderforest) is an ad-building tool rather than a foundation model and doesn't appear on the leaderboard at all - it's included because it solves a job the models above don't.
+Ordered roughly by current Artificial Analysis position with practical capability mixed in. Pricing varies by an order of magnitude across these. Two entries aren't foundation models and don't appear on the leaderboard: Higgsfield, a platform that runs many of these models in one app, and Renderforest, an ad-building tool. They're included because they solve jobs the models alone don't.
 
 #### 1. Wan 3.0 (Alibaba)
 
@@ -139,7 +146,7 @@ Ordered roughly by current Artificial Analysis position with practical capabilit
 
 {{< link href="https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide" >}}Wan 3.0{{< /link >}} entered beta on August 6, 2026 and became generally available on Alibaba Cloud on August 24. It's now #1 on the Artificial Analysis text-to-video board both with audio (1,156) and without (1,128), and #6 on image-to-video with audio. The jump from Wan 2.7 is mostly about length and references: a single generation now runs up to 30 seconds (2.7 topped out at 15), at 30fps and 480p, 720p, or 1080p, with dialogue, background music, and sound effects generated natively, and it accepts up to 20 multimodal reference inputs.
 
-One thing to know before you plan around it: unlike Wan 2.1 and 2.2, neither Wan 2.7 nor Wan 3.0 has open weights. Both are hosted models on Alibaba Cloud Model Studio and the Wan website. If you need the Wan line on your own hardware, Wan 2.2 (covered below) is the newest open release.
+One thing to know before you plan around it: unlike Wan 2.1 and 2.2, niether Wan 2.7 nor Wan 3.0 has open weights. Both are hosted models on Alibaba Cloud Model Studio and the Wan website. If you need the Wan line on your own hardware, Wan 2.2 (covered below) is the newest open release.
 
 **Key Features of Wan 3.0**:
 
@@ -175,7 +182,32 @@ To call it from code without signing up for ByteDance's own developer platform, 
 
 Usage-based on BytePlus ModelArk, and bundled into Jimeng and Doubao subscriptions in China. ByteDance doesn't publish a single Western price sheet, so check the console for your region.
 
-#### 3. Google Gemini Omni Flash and Veo 3.1
+#### 3. Higgsfield (multi-model video platform)
+
+{{< image "best_video_generation_ai_models/higgsfield_cinema_studio.webp" "Higgsfield Cinema Studio 4.0 prompt box with references, film setup, camera, color palette and lighting controls" >}}
+
+{{< link href="https://higgsfield.ai/" >}}Higgsfield{{< /link >}} doesn't train a general video model of its own, so it isn't on the Artificial Analysis board. It's here because it's the easiest way to use the models that are. Its {{< link href="https://higgsfield.ai/create/video" >}}video generator{{< /link >}} puts Wan 3.0, Seedance 2.5, Kling 4.0, Veo 3.1, Gemini Omni Flash, MiniMax H3 and MAGI-2 behind one account and one credit balance. That matters more than it sounds for this list. The #1 model is API-only on Alibaba Cloud and the #2 model's API lives on BytePlus, so comparing the top two directly means setting up two cloud consoles before you've rendered a single frame. On Higgsfield it's a dropdown.
+
+It also gets new models early. Alibaba's newest video model, {{< link href="https://higgsfield.ai/happy-wan" >}}HappyWan{{< /link >}}, went live on Higgsfield in December 2026 after anonymous testing on Higgsfield Arena under the code name "Black Falcon". It generates 2 to 45 seconds per clip, the longest single generation of any model in this list, at up to 1080p with native audio, and takes up to 50 images, 10 videos and 10 audio clips as references.
+
+On top of the models sit Higgsfield's own tools. Cinema Studio 4.0 (in the screenshot) wraps generation in film-style controls for camera, film setup, color palette and lighting, with 30+ camera movement presets and up to 50 references per generation so a character stays the same across a sequence. Genjutsu, launched in August, works on footage you already have: Motion Transfer keeps the movement of a 4-30 second clip and rebuilds the character or scene around it, and Object Swap replaces one element while leaving teh rest of the shot alone. There's also an upscaler, a video extender, face swap and background removal, plus an MCP connector and a CLI, so an agent like Claude can generate clips from a chat or a script. Founded by former Snap executive Alex Mashrabov, Higgsfield said it had more than 30 million users when it raised a $400 million Series B in August 2026.
+
+The thing to plan around is credits. Every generation draws from one balance, and models burn it at very different rates: the 5-second 1080p Cinema Studio shot in the screenshot costs 80 credits, so the Plus plan's 1,200 monthly credits cover about 15 of them. The "unlimited" offers are per model, run for a set period (7 to 365 days depending on the offer), and only work on the website, not through MCP or the CLI. If you only ever call one model from code, its own API is the more direct route. Higgsfield pays off when you switch between models or want the studio tools on top.
+
+**Key Features of Higgsfield**:
+
+- **One account for the top hosted models** - Wan 3.0, Seedance 2.5, Kling 4.0, Veo 3.1, Gemini Omni Flash, MiniMax H3 and MAGI-2
+- **HappyWan** - Alibaba's newest model, 2-45 second clips with native audio, up to 1080p
+- **Cinema Studio 4.0** - camera, film setup, color palette and lighting controls, 30+ camera movement presets, 50 references
+- **Genjutsu** - Motion Transfer and Object Swap on existing 4-30 second clips
+- **Video apps** - upscaler, extender, face swap, background removal
+- **MCP connector and CLI** - generate from Claude or a script
+
+**Higgsfield Pricing**:
+
+The free plan has no monthly credits and access to selected models, one generation at a time. Starter is $19/month for 270 credits, Plus is $59/month ($35/month billed annually) for 1,200 credits, and Ultra starts at $129/month ($59/month billed annually) for 3,000 credits, with 6,000- and 9,000-credit tiers above it. Team plans start at $45 per seat per month billed annually. These are the December 2026 prices from {{< link href="https://higgsfield.ai/pricing" >}}Higgsfield's pricing page{{< /link >}}, which runs frequent discounts, so check the current offer before you buy.
+
+#### 4. Google Gemini Omni Flash and Veo 3.1
 
 {{< image "best_video_generation_ai_models/google_veo.webp" "Gemini API video generation docs covering Gemini Omni Flash and Veo 3.1" >}}
 
@@ -198,13 +230,13 @@ Both are reachable through the Gemini app, Flow, and the Gemini API and Vertex A
 
 In the Gemini API, Veo 3.1 Standard costs $0.40 per second at 720p or 1080p and $0.60 at 4K; Veo 3.1 Fast is $0.10-$0.30; Veo 3.1 Lite is $0.05 at 720p and $0.08 at 1080p. Omni Flash is billed per token rather than per second. For consumers, video comes with the Google AI plans (Plus, Pro, Ultra 5x, and Ultra 20x); in Flow, a Veo video costs 10 (Lite), 20 (Fast), or 100 (Standard) credits, and Google AI Pro includes an extra 1,000 credits.
 
-#### 4. Kling 3.0 (Kuaishou)
+#### 5. Kling 3.0 (Kuaishou)
 
 {{< image "best_video_generation_ai_models/kling_ai.webp" "Kling AI website promoting the all-new Kling 4.0" >}}
 
 {{< link href="https://kling.ai/" >}}Kling 3.0{{< /link >}} launched February 4, 2026, replacing Kling 2.6, first as early access for Ultra subscribers. It raised clip length to 15 seconds, introduced native 4K generation (8-bit SDR), and generates speech in five languages: Chinese, English, Japanese, Korean, and Spanish. Audio and video come out of a single pass, so dialogue, sound effects, and ambient sound stay in sync. Adoption is large: Kuaishou reported more than 60 million creators and 600 million videos generated since Kling launched in mid-2024.
 
-On the v2.0 board, Kling 3.0 1080p (Pro) is literally the reference point at 1,000 Elo, with the Omni variant just above at 1,017, so it's no longer near the top. The more interesting news is {{< link href="https://kling.ai/dev/model-release/kling-4" >}}Kling 4.0{{< /link >}}: Kuaishou says it "will officially launch in October", and Kling 4.0 Flash opened to a limited group of early-access users on September 28, 2026, announced with 3-30 second clips, up to 4K, stereo audio, and 10-bit HDR output.
+On the v2.0 board, Kling 3.0 1080p (Pro) is literally the reference point at 1,000 Elo, with the Omni variant just above at 1,017, so it's no longer near the top. The more intresting news is {{< link href="https://kling.ai/dev/model-release/kling-4" >}}Kling 4.0{{< /link >}}: Kuaishou says it "will officially launch in October", and Kling 4.0 Flash opened to a limited group of early-access users on September 28, 2026, announced with 3-30 second clips, up to 4K, stereo audio, and 10-bit HDR output.
 
 **Key Features of Kling 3.0**:
 
@@ -219,7 +251,7 @@ On the v2.0 board, Kling 3.0 1080p (Pro) is literally the reference point at 1,0
 
 Free tier with limited daily generations. Paid plans add capacity and priority processing. Available through the kling.ai web platform and API.
 
-#### 5. Renderforest AI Ad Generator
+#### 6. Renderforest AI Ad Generator
 
 {{< image "best_video_generation_ai_models/renderforest_ai_ad_generator.webp" "Renderforest AI Ad Generator page" >}}
 
@@ -242,7 +274,7 @@ The tradeoff is the one every template system has: you're picking from a library
 
 Free tier available. Paid plans raise export quality and video length, add AI credits, and unlock the advanced branding options and the rest of the creative toolkit.
 
-#### 6. HappyHorse 1.1 (Alibaba)
+#### 7. HappyHorse 1.1 (Alibaba)
 
 {{< image "best_video_generation_ai_models/happyhorse_1_1.webp" "HappyHorse website with featured AI-generated videos" >}}
 
@@ -261,7 +293,7 @@ HappyHorse appeared on the Artificial Analysis arena in April 2026 and briefly l
 
 Per-second pricing on fal and Alibaba Cloud Model Studio; check the provider for current 1.1 rates.
 
-#### 7. Runway Gen-4.5
+#### 8. Runway Gen-4.5
 
 {{< image "best_video_generation_ai_models/runway_gen4.webp" "Runway Gen-4.5 announcement on the Runway website" >}}
 
@@ -282,9 +314,9 @@ One correction from earlier versions of this post: Motion Brush belongs to the d
 
 **Runway Gen-4.5 Pricing**:
 
-The Standard plan is $12/month billed annually ($15 billed monthly). Runway's pricing page puts the same credits at about 52 seconds of Gen-4.5 or 104 seconds of Gen-4 Turbo, which is why Turbo is the right default for prototyping. API access has separate pricing.
+The Standard plan is $12/month billed annually ($15 billed monthly). Runway's pricing page puts the same credits at about 52 seconds of Gen-4.5 or 104 seconds of Gen-4 Turbo, wich is why Turbo is the right default for prototyping. API access has separate pricing.
 
-#### 8. Luma Ray3.2
+#### 9. Luma Ray3.2
 
 {{< image "best_video_generation_ai_models/luma_ray.webp" "Luma AI Ray3.2 website" >}}
 
@@ -334,7 +366,7 @@ Weights are free to download where the license applies. The MiniMax API charges 
 
 {{< link href="https://github.com/Lightricks/LTX-2" >}}LTX-2.5{{< /link >}}, released August 11, 2026, is the current version of Lightricks' LTX-2 family and replaces LTX-2.3 (March 2026), which LTX now labels "Previous Generation". It's a 22B-parameter audio-video model that adds a custom Gemma 4 12B text encoder and a diffusion-based video decoder, and LTX describes the upgrade as covering production-grade fidelity, multi-shot scene consistency, fine-tuning support, and deployment efficiency. Per LTX, it generates up to 20 seconds per generation at up to 4K and 50fps, with synchronized 24kHz stereo audio in the same pass. The previous release, LTX-2.3, added native portrait video up to 1080x1920, trained on portrait footage rather than cropped from landscape.
 
-Hardware is more flexible than the 4K numbers suggest: the full model needs a GPU with 80GB or more of VRAM, but the distilled and FP8 variants run on a single GPU with as little as 12GB. The license is the LTX Model License, which LTX itself notes is not Apache 2.0: free for organizations under $10 million in annual revenue, with a commercial license required above that. The Hugging Face weights are gated.
+Hardware is more flexable than the 4K numbers suggest: the full model needs a GPU with 80GB or more of VRAM, but the distilled and FP8 variants run on a single GPU with as little as 12GB. The license is the LTX Model License, which LTX itself notes is not Apache 2.0: free for organizations under $10 million in annual revenue, with a commercial license required above that. The Hugging Face weights are gated.
 
 **Key Features of LTX-2.5**:
 
@@ -467,7 +499,7 @@ What makes invideo stand out is its beginner-friendly interface and fast workflo
 Practical notes from running the same prompts across these models:
 
 - **Pick by output shape first, leaderboard position second.** For 30-second single takes, Wan 3.0 or Seedance 2.5. For short social verticals in many languages, Kling or MiniMax H3. For HDR finishing, Luma Ray3.2 (or Runway's Ruby on someone else's clip). For editing footage you already have, Runway Aleph 2, Luma Ray3 Modify, or Omni Flash. The "best" model is the one whose default output already matches what you need.
-- **Test against your real prompts, not demo reels.** Vendor demo clips are cherry-picked. Most of these have free tiers or cheap per-second APIs; spend an hour running your prompts on three or four and judge the median, not the highlight reel.
+- **Test against your real prompts, not demo reels.** Vendor demo clips are cherry-picked. Most of these have free tiers or cheap per-second APIs; spend an hour running your prompts on three or four and judge the median, not the highlight reel. A multi-model app like Higgsfield turns that into one tab instead of four sign-ups.
 - **Don't over-index on the leaderboard.** Artificial Analysis Elo moves week to week, and the September rebuild reset every number. Wan 3.0 leads today, but Runway has the deepest editing toolkit, Luma is built around HDR, and the open-weight picks are the only ones you can run on your own hardware. Position #1 isn't always the right pick.
 - **Plan for stitching, less often.** Wan 3.0 and Seedance 2.5 reach 30 seconds, Ray3.2 and LTX-2.5 reach 20, and most others cap at 8-15 seconds. Anything longer is still stitched or extended, and several models (Seedance 2.5, LTX-2.5, Omni Flash) now have built-in extension.
 - **If you're shipping commercially, read the license.** Wan 2.2 and MAGI-2 are Apache 2.0. LTX-2.5 is free only under $10M annual revenue. HunyuanVideo 1.5 excludes the EU, UK, and South Korea. MiniMax H3 excludes the US, EU, UK, and South Korea. Hosted models all have their own terms, and Veo adds a SynthID watermark to every output.
@@ -479,6 +511,7 @@ The shortlist for October 2026, by use case:
 
 - **Highest overall quality:** Wan 3.0, #1 on text-to-video with and without audio. API only.
 - **Longest single takes with heavy referencing:** Seedance 2.5 (30 seconds, 30 images + 10 clips + 10 audio references) or Wan 3.0 (30 seconds, 20 references).
+- **Want the top models without separate API accounts?** Higgsfield: Wan 3.0, Seedance 2.5, Kling 4.0 and Veo 3.1 on one credit balance, plus HappyWan for 45-second clips and Cinema Studio for camera control.
 - **Already in Google's ecosystem?** Gemini Omni Flash for general generation and editing; Veo 3.1 for scene extension, last-frame control, and native 4K in the API.
 - **Need production tooling around generation?** Runway Gen-4.5 for Aleph 2 editing, Ruby HDR conversion, and other labs' models in one place.
 - **Need 4K social clips with spoken lines?** Kling 3.0 today, and watch Kling 4.0 this month.

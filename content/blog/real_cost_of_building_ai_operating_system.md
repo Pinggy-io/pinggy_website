@@ -3,7 +3,7 @@ title: "The Real Cost of Building and Maintaining an AI Operating System"
 description: "A custom AI operating system has two bills: the build and the running cost. A sample $196,000 first-year budget, what AgentCore and token use add, and what Grok Bot, OpenAI Dots and Meta Muse cost instead."
 date: 2026-11-18T16:00:00+05:30
 lastmod: 2026-11-18T16:00:00+05:30
-draft: false
+draft: true
 eyebrow: "AI operating systems"
 tags: ["AI agents", "automation", "OpenAI Dots", "marketing automation"]
 og_image: "images/real_cost_of_building_ai_operating_system/real_cost_of_building_ai_operating_system_banner.webp"

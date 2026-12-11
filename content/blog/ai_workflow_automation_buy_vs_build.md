@@ -52,7 +52,7 @@ A custom tool gives you full control over how it works and how it looks.
 
 The process would typically start by finding a platform that manages the development of {{< link href="https://www.hostinger.com/in/ai-builder/custom-ai-tools" >}}custom AI tools{{< /link >}} in one place. You can start from a template in an existing library and refine it with prompts until it suits your needs, or describe the idea from scratch and let the platform generate a custom solution.
 
-The usual objection is that building takes a lot of time, money and technical expertise. AI builders have moved that bar far enough that it's no longer a large-company-only option.
+The usual objection is that building takes a lot of time, money and technical expertise. AI builders such as {{< link href="https://www.quickbase.com/pave" >}}Pave{{< /link >}} have moved that bar far enough that it's no longer a large-company-only option.
 
 The thing to check is ongoing cost. Builders often look cheap at the entry tier. Add advanced features or scale the tool over time and you're usually into a monthly subscription.
 
