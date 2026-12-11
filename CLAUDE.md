@@ -88,6 +88,8 @@ To translate `content/blog/foo.md`, add `content/blog/foo.es.md`:
 - **Set `eyebrow:`** in the Spanish front matter. Tags stay in English (Spanish has taxonomies disabled), and the template's eyebrow falls back to the first tag, so without it a Spanish post shows an English kicker.
 - **`pinggytunnel` is not translated yet.** That shortcode is a large interactive widget with ~40 hardcoded English labels, placeholders and tooltips, and it is used by 20 posts. Translating one of those posts means localising the shortcode first, otherwise the article is Spanish but the widget inside it is English.
 
+**Keep both versions in sync.** Any change to a post with a `.es.md` sibling (links, sections, corrections, description, schema, `lastmod`) goes into both files in the same edit, without waiting to be asked.
+
 Verify a translation with `hugo --gc --minify`, then check the built page: `<html lang="es">`, reciprocal `<link rel="alternate" hreflang>` on both language versions, and no English left in the rendered body.
 
 UI strings live in `i18n/en.toml` and `i18n/es.toml` and are read with `{{ i18n "key" }}`. Dates use `{{ time.Format (i18n "datefmt") .Date }}` (not `.Date.Format`, which does not localise month names); the `datefmt*` values are Go layouts that carry the Spanish wording, e.g. `"2 de January de 2006"`. Note that Hugo's i18n TOML **reserves the keys `one`/`other`** - never introduce a `[table]` into these files, as it swallows every key defined after it and fails the build.
