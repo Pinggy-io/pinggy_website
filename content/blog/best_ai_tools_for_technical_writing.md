@@ -68,7 +68,7 @@ AI for technical documentation speeds up drafting, but on its own it doesn't mak
 
 **Generic text with no project context.** "This tool helps developers work more efficiently" could describe any project. Replace it with the real command output or the error users actually hit.
 
-**Docs that read like marketing copy.** Words like "powerful" and "effortless" make a README sound like a landing page, and developers skim right past them. A prose linter or an editing pass catches most of them.
+**Docs that read like marketing copy.** Words like "powerful" and "effortless" make a README sound like a landing page, and developers skim right past them. A prose linter or an editing pass catches most of them. Running AI-assisted tutorials or release notes through {{< link href="https://www.stealthgpt.ai/feature/ai-humanizer" >}}StealthGPT's AI humanizer{{< /link >}} before publishing also helps smooth out stiff phrasing.
 
 ## The 10 best AI tools for technical writing and developer docs
 

@@ -45,7 +45,7 @@ The five requirements above are not equally hard to get right. The next four sec
 
 ### BAA scope
 
-A BAA is not just a legal formality; it defines what your system is allowed to do with PHI. If your architecture assumes broader data access than the BAA permits, you will find out during an audit, not during development. Scope the BAA first, then build to it, not the other way around.
+A BAA is not just a legal formality; it defines what your system is allowed to do with PHI. If your architecture assumes broader data access than the BAA permits, you will find out during an audit, not during development. Scope the BAA first, then build to it, not the other way around. With a separate BAA for every vendor and subprocessor, the agreements pile up fast, so many teams track them, along with their obligations and renewal dates, in {{< link href="https://www.sirion.ai/library/contract-insights/top-compliance-tracking-software/" >}}enterprise compliance software{{< /link >}} instead of a shared spreadsheet.
 
 ### Encryption, concretely
 
