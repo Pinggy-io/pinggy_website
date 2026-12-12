@@ -122,6 +122,8 @@ Write like a seasoned developer talking shop, the kind of post that does well on
 - **Code blocks earn their place.** Show the command or the diff; don't paste 80 lines of boilerplate. Annotate with `# comment` only when the line isn't self-explanatory.
 - **Inline code for short plain-text snippets.** A single short line of unhighlighted plain text - a URL, an env var assignment, a filename, a value - should be inline code (single backticks), not a fenced code block. Fenced blocks (which render as the dark terminal card) are for multi-line commands/output or syntax-highlighted code. Avoid bare ` ``` ` / ` ```text ` fences for one-liners: `https://abc123.a.pinggy.link` reads better inline than as a one-line terminal card.
 
+Also follow the rest of **Blog voice** in `CLAUDE.md`. Its later rules come from an editor's own rewrites, and they matter most for roundups and rankings: open on what the reader gains, keep only the numbers that are the point of the post (put them in tables) and say minor ones in words, name the source of every number, explain a method in plain words and stop, don't defend editorial choices, use "we" with short signposts and a bridge into the next section, describe everyday tasks instead of benchmark categories, and point readers to the source's own examples.
+
 ### Layout
 
 - The banner placeholder is the first thing under the front matter.

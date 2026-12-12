@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+  Banner for content/blog/best_free_open_source_ai_image_generators_to_self_host.md
+
+  Source: Artificial Analysis AA-Image-T2I v2.1, open-weights view, read 2026-12-13.
+  https://artificialanalysis.ai/image/leaderboard/text-to-image/open-weights
+  The six models the post covers, one row each (its best entry), in board order.
+  Whiskers are the 95% Elo intervals the board prints. The dashed line is
+  FLUX.2 [dev], the board's anchor, fixed at 1000. The grey line under each name
+  is the VRAM figure from the post's table: keep both in sync with the post.
+
+  Logos: @lobehub/icons-static-svg 1.107.0 on jsDelivr. Fonts: the blog's own.
+
+  Render from this folder at 2x, then convert:
+    npx -y playwright screenshot --device="Desktop Chrome HiDPI" \
+      --viewport-size=1920,1080 --wait-for-selector="body[data-ready]" \
+      "file://$PWD/best_free_open_source_ai_image_generators_to_self_host_banner.html" banner.png
+    cwebp -q 88 -m 6 -mt -resize 1920 0 banner.png \
+      -o ../../assets/images/best_free_open_source_ai_image_generators/best_free_open_source_ai_image_generators_banner.webp
+-->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; font-weight: 300 800;
+    src: url(../../static/fonts/plus-jakarta-sans-latin.woff2) format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400 600;
+    src: url(../../static/fonts/jetbrains-mono-latin.woff2) format("woff2"); }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+  body { font-family: "Plus Jakarta Sans", sans-serif; color: #1f2a37; position: relative; }
+  h1 { position: absolute; left: 96px; top: 52px; margin: 0; font-size: 112px; line-height: 1;
+       font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+  h1 .accent { color: #2563eb; }
+  .sub { position: absolute; left: 100px; top: 186px; font-size: 40px; color: #344155; font-weight: 500; }
+  svg { position: absolute; left: 0; top: 0; }
+  .rank { font-family: "JetBrains Mono", monospace; font-size: 30px; fill: #616b7a; font-weight: 600; }
+  .name { font-size: 40px; font-weight: 700; fill: #1f2a37; }
+  .val  { font-size: 38px; font-weight: 800; fill: #1f2a37; }
+  .tick { font-family: "JetBrains Mono", monospace; font-size: 26px; fill: #616b7a; }
+  .note { font-size: 26px; fill: #616b7a; font-weight: 500; }
+  .vram { font-size: 27px; fill: #616b7a; font-weight: 600; }
+  .top .name, .top .val { fill: #1d4ed8; }
+</style>
+
+<h1>Best <span class="accent">open</span> image models, ranked</h1>
+<div class="sub">Elo from blind votes on Artificial Analysis, and the VRAM each one needs</div>
+<svg id="chart" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<script>
+const ICONS = "https://fastly.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/";
+// name, logo, elo, low, high, VRAM line
+const rows = [
+  ["Ming-Image-0.2-Design",  "antgroup-color", 1094, 1082, 1106, "24 GB with INT8 files"],
+  ["MiniMax H3-Image",       "minimax-color",  1065, 1052, 1078, "80 GB+ at 2K, 24 GB with GGUF"],
+  ["Qwen-Image-2.1",         "qwen-color",     1046, 1035, 1057, "16 GB with INT8 + 4-bit"],
+  ["FLUX 3 Image Klein",     "bfl",            1038, 1027, 1049, "8 GB with INT8"],
+  ["Fibo 2.0",               "briaai-color",   1035, 1024, 1046, "~32 GB"],
+  ["Ideogram 4.0 (Quality)", "ideogram",       1024, 1014, 1034, "24 GB with NF4 files"],
+];
+
+const svg = document.getElementById("chart");
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+
+// layout constants
+const X0 = 960, X1 = 1760, LO = 990, HI = 1120;          // plot area and Elo domain
+const Y0 = 350, ROW = 112;                                 // first row centre, row pitch
+const x = v => X0 + (v - LO) / (HI - LO) * (X1 - X0);
+const yEnd = Y0 + ROW * (rows.length - 1);
+
+// zebra rows first, so the gridlines sit on top of them
+rows.forEach((_, i) => { if (i % 2 === 0) svg.append(el("rect", { x: 80, y: Y0 + i * ROW - ROW / 2, width: 1760, height: ROW, fill: "#f6f7f9", rx: 10 })); });
+
+// gridlines and tick labels
+for (const t of [1000, 1025, 1050, 1075, 1100]) {
+  svg.append(el("line", { x1: x(t), x2: x(t), y1: Y0 - 44, y2: yEnd + 40,
+    stroke: t === 1000 ? "#9aa3b2" : "#e3e6ec", "stroke-width": 3,
+    "stroke-dasharray": t === 1000 ? "10 9" : "none" }));
+  svg.append(el("text", { x: x(t), y: yEnd + 96, class: "tick", "text-anchor": "middle" },
+    t.toLocaleString("en-US")));
+}
+svg.append(el("text", { x: 100, y: yEnd + 96, class: "note" }, "Dashed line: FLUX.2 [dev], the board's fixed reference at 1,000"));
+
+rows.forEach(([name, logo, elo, low, high, vram], i) => {
+  const y = Y0 + i * ROW;
+  const g = el("g", { class: i === 0 ? "top" : "" });
+  const ink = i === 0 ? "#2563eb" : "#1f2a37";
+  g.append(el("text", { x: 100, y: y + 11, class: "rank" }, String(i + 1)));
+  g.append(el("image", { href: ICONS + logo + ".svg", x: 148, y: y - 32, width: 64, height: 64 }));
+  g.append(el("text", { x: 240, y: y - 4, class: "name" }, name));
+  g.append(el("text", { x: 241, y: y + 34, class: "vram" }, vram));
+  g.append(el("line", { x1: x(low), x2: x(high), y1: y, y2: y, stroke: ink, "stroke-width": 5, "stroke-linecap": "round", opacity: i === 0 ? 1 : .45 }));
+  for (const v of [low, high]) g.append(el("line", { x1: x(v), x2: x(v), y1: y - 13, y2: y + 13, stroke: ink, "stroke-width": 4, opacity: i === 0 ? 1 : .45 }));
+  g.append(el("circle", { cx: x(elo), cy: y, r: 17, fill: ink }));
+  g.append(el("text", { x: x(high) + 22, y: y + 13, class: "val" }, elo.toLocaleString("en-US")));
+  svg.append(g);
+});
+
+// wait for fonts and logos before the screenshot
+Promise.all([document.fonts.ready, ...[...new Set(rows.map(r => r[1]))].map(n =>
+  new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = ICONS + n + ".svg"; }))])
+  .then(() => { document.body.dataset.ready = "1"; });
+</script>
