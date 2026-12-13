@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Local LLMs that fit in 128GB - banner</title>
+<!--
+  Banner for content/blog/top_5_local_llm_tools_and_models.md
+  Render (from this folder):
+    npx -y playwright@1.64.1 screenshot --device="Desktop Chrome HiDPI" --viewport-size=1920,1080 \
+      --wait-for-selector="body[data-ready]" top_5_local_llm_tools_and_models_banner.html banner.png
+    cwebp -q 88 -m 6 -mt -resize 1920 0 banner.png \
+      -o ../../assets/images/top_5_local_llm_tools_and_models/top_5_local_llm_tools_and_models_banner.webp
+  Keep the rows in sync with the "Best models that fit in 128GB" table in the post.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; }
+  body { background: #0d1117; color: #f1f5f9; font-family: "Plus Jakarta Sans", sans-serif; position: relative; overflow: hidden; }
+  .left { position: absolute; left: 120px; top: 150px; width: 820px; }
+  h1 { font-size: 148px; line-height: 0.92; font-weight: 800; letter-spacing: -6px; }
+  h1 .accent { color: #3b82f6; }
+  .sub { margin-top: 56px; font-size: 44px; line-height: 1.3; font-weight: 500; color: #94a3b8; letter-spacing: -0.5px; }
+  .logos { margin-top: 64px; display: flex; gap: 40px; }
+  .logo { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .tile { width: 112px; height: 112px; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
+  .tile img { width: 74px; height: 74px; }
+  .logo span { font-size: 30px; font-weight: 600; color: #e2e8f0; }
+  .t-lms { background: #4f46e5; }
+  .t-lms img { filter: invert(1); }
+  .t-uns { background: #10b981; }
+  .t-oll { background: #ffffff; }
+  .panel { position: absolute; left: 980px; top: 112px; width: 820px; height: 856px; border: 2px solid #1f2937; border-radius: 28px; background: #111827; padding: 44px 48px; }
+  .head { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #94a3b8; }
+  .head b { color: #60a5fa; font-weight: 700; }
+  .rows { margin-top: 28px; }
+  .row { height: 103px; position: relative; }
+  .name { position: absolute; left: 0; top: 4px; font-size: 38px; font-weight: 700; letter-spacing: -0.5px; }
+  .name i { font-style: normal; font-weight: 500; color: #94a3b8; }
+  .val { position: absolute; right: 0; top: 10px; font-family: "JetBrains Mono", monospace; font-size: 31px; color: #e2e8f0; }
+  .track { position: absolute; left: 0; right: 0; top: 64px; height: 16px; border-radius: 8px; background: #1e293b; }
+  .bar { position: absolute; left: 0; top: 0; height: 16px; border-radius: 8px; background: #3b82f6; }
+  .ext { position: absolute; top: 0; height: 16px; border-radius: 0 8px 8px 0; background: #2b4f86; }
+  .budget { position: absolute; top: -12px; height: 40px; border-left: 3px dashed #e2e8f0; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <h1>Local LLMs<br>that fit in<br><span class="accent">128GB</span></h1>
+    <p class="sub">The best tools and open models to run on your own hardware in 2027</p>
+    <div class="logos">
+      <div class="logo"><div class="tile t-lms"><img src="https://fastly.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/lmstudio.svg" alt=""></div><span>LM Studio</span></div>
+      <div class="logo"><div class="tile t-uns"><img src="https://fastly.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/unsloth.svg" alt=""></div><span>Unsloth</span></div>
+      <div class="logo"><div class="tile t-oll"><img src="https://fastly.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/ollama.svg" alt=""></div><span>Ollama</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="head"><span>Memory at 4-bit</span><b>128GB budget</b></div>
+    <div class="rows" id="rows"></div>
+  </div>
+<script>
+  // [name, note, low GB, high GB, label]
+  const ROWS = [
+    ["Inkling 2 Mini", "", 17, 18, "17-18GB"],
+    ["Qwen4-35B-A3B", "", 21, 25, "21-25GB"],
+    ["Qwen3-Coder-Next", "", 46, 46, "46GB"],
+    ["gpt-oss-120b", "", 66, 66, "66GB"],
+    ["Nemotron 3.5 Super VL", " (3-bit)", 96, 96, "96GB"],
+    ["Qwen3.8-Flash-Next", "", 97, 115, "97-115GB"],
+    ["GLM-5.3-Flash", " (2-bit)", 115, 115, "115GB"],
+  ];
+  const MAX = 140, BUDGET = 128;
+  const pct = gb => (gb / MAX * 100) + "%";
+  document.getElementById("rows").innerHTML = ROWS.map(([n, note, lo, hi, label]) => `
+    <div class="row">
+      <div class="name">${n}<i>${note}</i></div>
+      <div class="val">${label}</div>
+      <div class="track">
+        <div class="bar" style="width:${pct(lo)}"></div>
+        ${hi > lo ? `<div class="ext" style="left:${pct(lo)};width:${pct(hi - lo)}"></div>` : ""}
+        <div class="budget" style="left:${pct(BUDGET)}"></div>
+      </div>
+    </div>`).join("");
+  Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))])
+    .then(() => document.body.setAttribute("data-ready", "1"));
+</script>
+</body>
+</html>
