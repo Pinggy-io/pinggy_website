@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 300 800; src: url(../../static/fonts/plus-jakarta-sans-latin.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 600; src: url(../../static/fonts/jetbrains-mono-latin.woff2) format("woff2"); }
+:root{--bg:#080b12;--accent:#5b9dff;--accent-dim:#2f5fb0;--white:#fff;--muted:#9aa4b6;--dim:#667085;--line:rgba(255,255,255,.075)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:var(--bg);overflow:hidden;position:relative;font-family:"Plus Jakarta Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 85% 70% at 60% 45%,#000 30%,transparent 100%)}
+.wrap{position:relative;height:100%;display:flex;align-items:center;gap:70px;padding:0 100px}
+.left{width:900px;flex:none}
+h1{font-size:128px;line-height:1.02;font-weight:800;color:var(--white);letter-spacing:-.03em}
+h1 .accent{color:var(--accent)}
+.sub{margin-top:36px;font-size:42px;line-height:1.35;color:var(--muted);font-weight:500}
+.sub b{color:#dfe6f1;font-weight:700}
+.brand{position:absolute;left:100px;bottom:60px;font-size:22px;color:var(--dim);font-weight:600}
+.board{flex:1;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:44px 44px 40px}
+.bh{font-family:"JetBrains Mono",monospace;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:24px;margin-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+.r{margin-bottom:38px}.r:last-child{margin-bottom:0}
+.rt{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.rn{font-size:36px;font-weight:700;color:#c3ccd9}
+.rs{font-family:"JetBrains Mono",monospace;font-size:44px;font-weight:600;color:#c3ccd9}
+.track{height:18px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+.fill{height:100%;border-radius:9px;background:rgba(255,255,255,.3)}
+.r.ty .rn,.r.ty .rs{color:var(--white)}.r.ty .rs{color:var(--accent)}
+.r.ty .fill{background:var(--accent)}
+</style>
+<div class="grid"></div>
+<div class="wrap">
+ <div class="left">
+  <h1><span class="accent">ty 1.0</span> vs mypy on Flask</h1>
+  <p class="sub">Same 27 files: <b>0.14 s</b> against <b>4.2 s</b>, and 95 diagnostics mypy never showed</p>
+ </div>
+ <div class="board">
+  <div class="bh">Median time to check Flask</div>
+  <div class="r ty"><div class="rt"><span class="rn">ty 1.0.0</span><span class="rs">0.14 s</span></div><div class="track"><div class="fill" style="width:2.5%"></div></div></div>
+  <div class="r"><div class="rt"><span class="rn">mypy 2.3.0, cold</span><span class="rs">4.20 s</span></div><div class="track"><div class="fill" style="width:74.5%"></div></div></div>
+  <div class="r"><div class="rt"><span class="rn">pyright 1.1.411</span><span class="rs">5.64 s</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+ </div>
+</div>
+<div class="brand">pinggy.io / blog</div>
