@@ -1,512 +1,353 @@
 ---
-title: "Las 5 mejores herramientas y modelos LLM locales en 2026"
+title: "Las mejores herramientas y modelos LLM locales en 2027: lo que cabe en 128 GB"
 slug: "top-5-herramientas-y-modelos-llm-locales"
-description: "Descubre las mejores herramientas y modelos LLM locales de 2026, que ofrecen privacidad, control y ahorro para ejecutar modelos de IA potentes en tu propio hardware."
+description: "Comparamos las mejores aplicaciones para ejecutar LLMs en tu propio ordenador, como LM Studio, Ollama y Unsloth, y los mejores modelos abiertos para cada tamaño de memoria hasta 128 GB. El nuevo Qwen4-35B-A3B cabe en una tarjeta gráfica de 24 GB, y un equipo de 128 GB puede ejecutar Qwen3.8-Flash-Next a 4 bits."
 date: 2025-06-04T14:00:00+05:30
-lastmod: 2026-08-02T17:41:00+05:30
+lastmod: 2026-12-12T17:41:00+05:30
 draft: false
 # Las etiquetas se mantienen en inglés (el sitio en español tiene las taxonomías
 # desactivadas), así que el eyebrow se fija a mano para que no salga en inglés.
 eyebrow: "IA local"
-tags: ["llm", "AI Models", "local AI", "self-hosted AI", "Ollama", "LM Studio"]
+tags: ["local LLM", "self-hosted AI", "Ollama", "LM Studio", "AI Models"]
 og_image: "images/top_5_local_llm_tools_and_models/top_5_local_llm_tools_and_models_banner.webp"
-schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJIb3dUbyIsCiAgIm5hbWUiOiAiRWplY3V0YXIgTExNcyBlbiBsb2NhbCBlbiAyMDI2IiwKICAiZGVzY3JpcHRpb24iOiAiR3VpYSBkZSBsYXMgbWVqb3JlcyBoZXJyYW1pZW50YXMgeSBtb2RlbG9zIExMTSBsb2NhbGVzIGRlIDIwMjYsIGNvbiBMTSBTdHVkaW8sIFVuc2xvdGgsIE9sbGFtYSB5IGxvcyBtb2RlbG9zIGRlIHBlc29zIGFiaWVydG9zIG1hcyBwb3RlbnRlcyBxdWUgY2FiZW4gZW4gMTI4IEdCIGRlIG1lbW9yaWEsIGluY2x1aWRvcyBRd2VuMy42LCBHZW1tYSA0LCBncHQtb3NzLCBRd2VuMy1Db2Rlci1OZXh0LCBOZW1vdHJvbiAzIFN1cGVyIHkgRGVlcFNlZWstVjQtRmxhc2giLAogICJpbWFnZSI6ICJodHRwczovL3BpbmdneS5pby9pbWFnZXMvdG9wXzVfbG9jYWxfbGxtX3Rvb2xzX2FuZF9tb2RlbHMvdG9wXzVfbG9jYWxfbGxtX3Rvb2xzX2FuZF9tb2RlbHNfYmFubmVyLndlYnAiLAogICJzdGVwIjogWwogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgInRleHQiOiAiRWxpZ2UgZWwgZWplY3V0b3IgcXVlIGVuY2FqZSBjb24gdHUgZm9ybWEgZGUgdHJhYmFqYXI6IExNIFN0dWRpbyBzaSBxdWllcmVzIHVuYSBhcGxpY2FjaW9uIGdyYWZpY2EgY29uIGxvcyBtb3RvcmVzIGxsYW1hLmNwcCB5IE1MWCwgVW5zbG90aCBTdHVkaW8gcGFyYSBlamVjdXRhciB5IGFqdXN0YXIgbW9kZWxvcyBkZXNkZSB1bmEgc29sYSBpbnRlcmZheiwgdSBPbGxhbWEgcGFyYSBkZXNjYXJnYXMgcG9yIGxpbmVhIGRlIGNvbWFuZG9zLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAidGV4dCI6ICJJbnN0YWxhIGxhIGhlcnJhbWllbnRhIHF1ZSBoYXlhcyBlbGVnaWRvIGRlc2RlIHN1IHBhZ2luYSBvZmljaWFsIGRlIGRlc2NhcmdhLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAidGV4dCI6ICJDYWxjdWxhIHR1IHByZXN1cHVlc3RvIGRlIG1lbW9yaWEuIEVsIGFyY2hpdm8gZGVsIG1vZGVsbyBjdWFudGl6YWRvIG1hcyBsYSBjYWNoZSBLViB0aWVuZW4gcXVlIGNhYmVyIGVuIGxhIHN1bWEgZGUgUkFNIHkgVlJBTS4gQ29uIDEyOCBHQiBwdWVkZXMgZWplY3V0YXIgaGFzdGEgdW4gbW9kZWxvIGRlIG1lemNsYSBkZSBleHBlcnRvcyBkZSB1bm9zIDEyMEIgZW4gNCBiaXRzLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAidGV4dCI6ICJEZXNjYXJnYSB1biBHR1VGIER5bmFtaWMgZGUgVW5zbG90aCAobGEgdmFyaWFudGUgVUQtUTRfS19YTCBlcyBlbCBwdW50byBkZSBwYXJ0aWRhIGhhYml0dWFsKTogUXdlbjMuNi0zNUItQTNCIG9jdXBhIHVub3MgMjMgR0IsIFF3ZW4zLUNvZGVyLU5leHQgdW5vcyA0NiBHQiwgZ3B0LW9zcy0xMjBiIHVub3MgNjYgR0IsIG8gRGVlcFNlZWstVjQtRmxhc2ggZW4gMyBiaXRzIHBhcmEgbGxlbmFyIHVuIGVxdWlwbyBkZSAxMjggR0IuIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJ0ZXh0IjogIkVqZWN1dGEgZWwgbW9kZWxvIGRlc2RlIGVsIGNoYXQgZGUgbGEgaGVycmFtaWVudGEgbyBtZWRpYW50ZSBzdSBBUEkgY29tcGF0aWJsZSBjb24gT3BlbkFJLCBjb24gbGxhbWFkYSBhIGhlcnJhbWllbnRhcyB5IGVudHJhZGEgZGUgaW1hZ2VuZXMgc2kgZWwgbW9kZWxvIGxvIGFkbWl0ZS4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgInRleHQiOiAiRGUgZm9ybWEgb3BjaW9uYWwsIGNvbXBhcnRlIHR1IExMTSBsb2NhbCBlbiBpbnRlcm5ldCBjb24gUGluZ2d5IGNyZWFuZG8gdW4gdHVuZWwgc2VndXJvIGhhY2lhIGVsIGVuZHBvaW50IGRlIHR1IEFQSSBsb2NhbCBwYXJhIGFjY2VkZXIgZW4gcmVtb3RvLiIKICAgIH0KICBdCn0KPC9zY3JpcHQ+"
+schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJIb3dUbyIsCiAgIm5hbWUiOiAiQ8OzbW8gZWplY3V0YXIgdW4gTExNIGVuIGxvY2FsIGVuIDIwMjcgeSBlbGVnaXIgdW4gbW9kZWxvIHF1ZSBxdWVwYSBlbiB0dSBtZW1vcmlhIiwKICAiZGVzY3JpcHRpb24iOiAiQ29tcGFyYW1vcyBsYXMgbWVqb3JlcyBhcGxpY2FjaW9uZXMgcGFyYSBlamVjdXRhciBMTE1zIGVuIHR1IHByb3BpbyBvcmRlbmFkb3IsIGNvbW8gTE0gU3R1ZGlvLCBPbGxhbWEgeSBVbnNsb3RoLCB5IGxvcyBtZWpvcmVzIG1vZGVsb3MgYWJpZXJ0b3MgcGFyYSBjYWRhIHRhbWHDsW8gZGUgbWVtb3JpYSBoYXN0YSAxMjggR0IuIEVsIG51ZXZvIFF3ZW40LTM1Qi1BM0IgY2FiZSBlbiB1bmEgdGFyamV0YSBncsOhZmljYSBkZSAyNCBHQiwgeSB1biBlcXVpcG8gZGUgMTI4IEdCIHB1ZWRlIGVqZWN1dGFyIFF3ZW4zLjgtRmxhc2gtTmV4dCBhIDQgYml0cy4iLAogICJpbWFnZSI6ICJodHRwczovL3BpbmdneS5pby9pbWFnZXMvdG9wXzVfbG9jYWxfbGxtX3Rvb2xzX2FuZF9tb2RlbHMvdG9wXzVfbG9jYWxfbGxtX3Rvb2xzX2FuZF9tb2RlbHNfYmFubmVyLndlYnAiLAogICJkYXRlTW9kaWZpZWQiOiAiMjAyNi0xMi0xMlQxNzo0MTowMCswNTozMCIsCiAgInN0ZXAiOiBbCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJDYWxjdWxhIHR1IG1lbW9yaWEgZGlzcG9uaWJsZSIsCiAgICAgICJ0ZXh0IjogIlN1bWEgbGEgUkFNIGRlbCBzaXN0ZW1hIHkgbGEgVlJBTSBkZSBsYSBHUFUsIG8gbGEgbWVtb3JpYSB1bmlmaWNhZGEgZW4gdW4gTWFjLiBFbCBhcmNoaXZvIGRlbCBtb2RlbG8gbcOhcyBsYSBtZW1vcmlhIGRlIHR1IGNvbnZlcnNhY2nDs24gdGllbmVuIHF1ZSBjYWJlciBhaMOtLCBjb24gYWxnbyBkZSBtYXJnZW4uIENvbiAzMiBHQiwgUXdlbjQtMzVCLUEzQiBlcyBlbCBtZWpvciBwYXJhIHRvZG8sIHkgY29uIDEyOCBHQiBwdWVkZXMgZWplY3V0YXIgUXdlbjMuOC1GbGFzaC1OZXh0IGEgNCBiaXRzLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJFbGlnZSB1bmEgYXBsaWNhY2nDs24iLAogICAgICAidGV4dCI6ICJVc2EgTE0gU3R1ZGlvIHBhcmEgdW5hIGFwcCBkZSBlc2NyaXRvcmlvLCBPbGxhbWEgcGFyYSBjb21hbmRvcyBkZSB0ZXJtaW5hbCB5IHNjcmlwdHMsIFVuc2xvdGggcGFyYSBlamVjdXRhciB5IGFqdXN0YXIgbW9kZWxvcyBlbiB1bmEgc29sYSBhcHAsIEF0b21pYyBDaGF0IG8gSmFuIHBhcmEgdW5hIGFwcCBkZSBjaGF0IHByaXZhZGEsIG8gU3RyYXRhIHBhcmEgZWplY3V0YXIgbW9kZWxvcyBncmFuZGVzIGVuIHVuIFBDIGdhbWluZy4gVG9kYXMgdGUgZGFuIHVuYSBBUEkgY29tcGF0aWJsZSBjb24gT3BlbkFJIGVuIHVuIHB1ZXJ0byBsb2NhbC4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiRGVzY2FyZ2EgdW4gYXJjaGl2byBxdWUgcXVlcGEiLAogICAgICAidGV4dCI6ICJFbXBpZXphIGNvbiB1biBHR1VGIER5bmFtaWMgVUQtUTRfS19YTCBkZSBVbnNsb3RoOiBHZW1tYSA0IDEyQiBuZWNlc2l0YSA3LTggR0IsIFF3ZW4zLjgtMjdCIDE2LTE5IEdCLCBRd2VuNC0zNUItQTNCIDIxLTI1IEdCLCBRd2VuMy1Db2Rlci1OZXh0IDQ2IEdCIHkgUXdlbjMuOC1GbGFzaC1OZXh0IDk3LTExNSBHQi4gTm8gdXNlcyBhcmNoaXZvcyBkZSAxIGJpdCBwYXJhIGFnZW50ZXMsIHkgcXXDqWRhdGUgZW4gVUQtUTJfS19YTCBvIG3DoXMgcGFyYSBsbGFtYWRhcyBhIGhlcnJhbWllbnRhcy4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiRWplY3V0YSBlbCBtb2RlbG8geSBsbGFtYSBhIHN1IEFQSSIsCiAgICAgICJ0ZXh0IjogIkVqZWN1dGEgb2xsYW1hIHJ1biBxd2VuNDozNWItYTNiLCBvIGNhcmdhIGVsIG1vZGVsbyBlbiBMTSBTdHVkaW8geSBhcnJhbmNhIGVsIHNlcnZpZG9yIGRlc2RlIGxhIHBlc3Rhw7FhIERldmVsb3Blci4gQXB1bnRhIGN1YWxxdWllciBjbGllbnRlIGRlIE9wZW5BSSBhIGh0dHA6Ly9sb2NhbGhvc3Q6MTE0MzQvdjEgKE9sbGFtYSkgbyBodHRwOi8vbG9jYWxob3N0OjEyMzQvdjEgKExNIFN0dWRpbykuIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIkFjY2VkZSBhbCBtb2RlbG8gZGVzZGUgb3RybyBkaXNwb3NpdGl2byBjb24gUGluZ2d5IiwKICAgICAgInRleHQiOiAiRWplY3V0YSBzc2ggLXAgNDQzIC1SMDpsb2NhbGhvc3Q6MTE0MzQgZnJlZS5waW5nZ3kuaW8gXCJ1Okhvc3Q6bG9jYWxob3N0OjExNDM0XCIgXCJrOmNoYW5nZS1tZVwiIHBhcmEgb2J0ZW5lciB1bmEgVVJMIEhUVFBTIHDDumJsaWNhIHBhcmEgbGEgQVBJIGRlIE9sbGFtYS4gTGEgb3BjacOzbiB1Okhvc3Qgc3VwZXJhIGxhIGNvbXByb2JhY2nDs24gZGUgbGEgY2FiZWNlcmEgSG9zdCBkZSBPbGxhbWEsIHkgazogZXhpZ2UgdW5hIGNhYmVjZXJhIEF1dGhvcml6YXRpb246IEJlYXJlciBjaGFuZ2UtbWUgZW4gY2FkYSBwZXRpY2nDs24uIgogICAgfQogIF0sCiAgImluTGFuZ3VhZ2UiOiAiZXMiCn0KPC9zY3JpcHQ+"
 outputs:
   - HTML
   - AMP
 ---
 
-{{< image "top_5_local_llm_tools_and_models/top_5_local_llm_tools_and_models_banner.webp" "banner de las 5 mejores herramientas y modelos LLM locales de 2026" >}}
+{{< image "top_5_local_llm_tools_and_models/top_5_local_llm_tools_and_models_banner.webp" "Banner con el texto Local LLMs that fit in 128GB, los logos de LM Studio, Unsloth y Ollama y un gráfico de barras con la memoria que necesitan siete modelos abiertos frente a un presupuesto de 128 GB" >}}
 
-Ejecutar modelos de lenguaje potentes en local es cada vez más accesible en 2026, y trae privacidad, ahorro y control total sobre tus datos. Con lanzamientos como Qwen3.6 y Qwen3.5, Gemma 4 de Google, gpt-oss de OpenAI, Qwen3-Coder-Next para programación agéntica, Nemotron 3 de NVIDIA, Mistral Medium 3.5 y DeepSeek-V4-Flash, los LLMs locales ya compiten en rendimiento con los servicios en la nube sin sacar tus datos de tu equipo y sin cuotas mensuales.
+Los modelos abiertos que funcionan en tu propio ordenador mejoran cada mes. El más nuevo, Qwen4-35B-A3B, salió a principios de diciembre y cabe en una sola tarjeta gráfica de 24 GB, y aun así es el mejor modelo de su tamaño en la clasificación de Artificial Analysis. Además, cuando un modelo funciona en tu equipo, tus instrucciones y tus archivos no salen de él, no pagas nada por token y sigue funcionando sin conexión.
 
-La pregunta ya no es si existe un buen modelo de pesos abiertos, sino cuál cabe en tu máquina. Por eso este artículo está organizado en torno a un presupuesto de memoria de **128 GB**, que es lo que te da un Mac Studio bien equipado, un mini PC con Ryzen AI MAX+ 395 o una estación de trabajo con un par de GPUs y bastante DDR5. Abajo tienes las herramientas que merece la pena instalar, una sección sobre Unsloth (cuyos archivos de modelo cuantizados usa mucha gente sin saberlo) y después los modelos que caben de verdad, con cifras de memoria medidas en lugar de impresiones.
+Lo difícil ahora es elegir un modelo que quepa en la memoria que tienes, y una aplicación para ejecutarlo. Aquí tienes los modelos abiertos que caben en hasta 128 GB, cuánta memoria necesita de verdad cada uno y las aplicaciones que merece la pena instalar para ejecutarlos. Lo comprobamos todo el 13 de diciembre de 2026.
 
 {{% tldr %}}
 
-**Las mejores herramientas para LLMs locales:**
-1. **LM Studio** - La mejor interfaz gráfica, incluye los motores llama.cpp y MLX | <a href="https://lmstudio.ai/" target="_blank">Descargar</a>
-2. **Unsloth** - Cuantizaciones GGUF Dynamic y una interfaz local para ejecutar y entrenar | <a href="https://unsloth.ai/" target="_blank">Unsloth</a>
-3. **Ollama** - Comandos de una línea, ideal para automatizar | <a href="https://ollama.com/download" target="_blank">Descargar</a>
-4. **text-generation-webui** - Flexible, con extensiones y varios backends | <a href="https://github.com/oobabooga/text-generation-webui" target="_blank">GitHub</a>
-5. **GPT4All** - Aplicación de escritorio fácil para empezar | <a href="https://gpt4all.io/" target="_blank">Descargar</a>
-6. **LocalAI** - Orientada a desarrolladores, compatible con la API de OpenAI | <a href="https://localai.io/" target="_blank">LocalAI</a>
-
-**Extra: Jan** - Alternativa completa a ChatGPT, 100 % sin conexión | <a href="https://jan.ai/" target="_blank">Descargar</a>
-
-**Los mejores modelos que caben en 128 GB (en 4 bits salvo que se indique):**
-- **Qwen3.6-35B-A3B** - 23 GB, la mejor opción general | <a href="https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF" target="_blank">GGUF de Unsloth</a>
-- **Gemma 4 26B-A4B** - 16-18 GB, multimodal, Apache 2.0 | <a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF" target="_blank">GGUF de Unsloth</a>
-- **Qwen3-Coder-Next** - 46 GB, MoE de 80B pensado para programación agéntica | <a href="https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF" target="_blank">GGUF de Unsloth</a>
-- **gpt-oss-120b** - 66 GB, Apache 2.0, muy bueno llamando herramientas | <a href="https://huggingface.co/unsloth/gpt-oss-120b-GGUF" target="_blank">GGUF de Unsloth</a>
-- **Nemotron 3 Super 120B-A12B** - 64-72 GB, contexto de 1M | <a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF" target="_blank">GGUF de Unsloth</a>
-- **Qwen3.5-122B-A10B** - 70 GB, contexto de 256K | <a href="https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF" target="_blank">GGUF de Unsloth</a>
-- **Mistral Medium 3.5 128B** - 80 GB, denso y multimodal | <a href="https://huggingface.co/unsloth/Mistral-Medium-3.5-128B-GGUF" target="_blank">GGUF de Unsloth</a>
-- **DeepSeek-V4-Flash** - 110-135 GB en 3 bits, llena un equipo de 128 GB | <a href="https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF" target="_blank">GGUF de Unsloth</a>
+1. **Los mejores modelos:** <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank">Qwen4-35B-A3B</a> para la mayoría, con <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank">Inkling 2 Mini</a> y <a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank">Qwen3.8-27B</a> muy cerca. <a href="https://huggingface.co/google/gemma-4-12B-it" target="_blank">Gemma 4</a> para portátiles, <a href="https://huggingface.co/Qwen/Qwen3-Coder-Next" target="_blank">Qwen3-Coder-Next</a> y <a href="https://huggingface.co/RecursiveSI/flint-v1.1" target="_blank">Flint</a> para programar, y <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" target="_blank">Qwen3.8-Flash-Next</a> si tienes 128 GB.
+2. **Qué modelo elegir:** empieza por tu memoria. Gemma 4 12B en un portátil de 16 GB, Qwen4-35B-A3B en un equipo de 32 GB, Qwen3-Coder-Next con 64 GB y Qwen3.8-Flash-Next con 128 GB.
+3. **Las mejores aplicaciones:** <a href="https://lmstudio.ai/download" target="_blank">LM Studio</a>, <a href="https://unsloth.ai/docs/desktop" target="_blank">Unsloth</a>, <a href="https://ollama.com/download" target="_blank">Ollama</a>, <a href="https://atomic.chat/" target="_blank">Atomic Chat</a>, <a href="https://github.com/Niko1221/Strata" target="_blank">Strata</a>, <a href="https://localai.io/" target="_blank">LocalAI</a> y <a href="https://github.com/oobabooga/textgen" target="_blank">TextGen</a>, y <a href="https://jan.ai/" target="_blank">Jan</a> como extra.
+4. **Úsalo desde cualquier sitio:** un solo comando de Pinggy da a tu modelo local una URL HTTPS pública, protegida con una clave.
 
 {{% /tldr %}}
 
-## ¿Por qué ejecutar LLMs en local en 2026?
+## Los mejores modelos que caben en 128 GB
 
-Los motivos no han cambiado mucho, pero la diferencia de capacidad se ha estrechado lo bastante como para que por fin importen:
+Hemos comparado los mejores modelos abiertos que puedes ejecutar con hasta 128 GB de memoria. Para la calidad usamos el Intelligence Index de {{< link href="https://artificialanalysis.ai/models" >}}Artificial Analysis{{< /link >}}. Somete a cada modelo al mismo conjunto de pruebas difíciles de razonamiento, conocimiento, matemáticas y programación, y convierte los resultados en una sola puntuación. Cuanto más alta, mejor.
 
-- **Privacidad total de los datos**: tus prompts y tus archivos nunca salen del equipo
-- **Sin cuotas de suscripción**: sin facturación por token ni límites de uso
-- **Funciona sin conexión**: en un avión, en un laboratorio o detrás de una red aislada
-- **Personalización**: ajusta el modelo con tus propios datos, cambia plantillas de chat, controla el muestreo
-- **Menos latencia**: sin viaje de ida y vuelta y sin cola detrás de otros clientes
+Para que un modelo quepa, las aplicaciones locales usan archivos cuantizados, que guardan cada peso en 4 bits en lugar de 16. Un archivo de 4 bits ocupa más o menos una cuarta parte del tamaño completo, y en la mayoría de los modelos se pierde muy poca calidad. Para la memoria, la regla es sencilla: el archivo del modelo más la memoria de tu conversación tienen que caber entre la RAM y la VRAM, o el modelo se vuelve muy lento. Las conversaciones largas necesitan más memoria, así que deja algo de margen. Abajo tienes una tabla con los mejores modelos, de menor a mayor.
 
-## Las mejores herramientas para LLMs locales en 2026
+| Modelo | Laboratorio | Memoria a 4 bits | Intelligence Index | Bueno para |
+|---|---|---|---|---|
+| <a href="https://huggingface.co/google/gemma-4-12B-it" target="_blank">Gemma 4 12B</a> | Google | 7-8 GB | - | Portátiles, imágenes y audio |
+| <a href="https://huggingface.co/google/gemma-4-26B-A4B-it" target="_blank">Gemma 4 26B-A4B</a> | Google | 16-18 GB | 4.0 | Respuestas rápidas, imágenes |
+| <a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank">Qwen3.8-27B</a> | Alibaba (Qwen) | 16-19 GB | 20.1 | Calidad por GB, imágenes |
+| <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank">Inkling 2 Mini</a> | Thinking Machines | 17-18 GB | 20.1 | Agentes rápidos, documentos largos |
+| <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank">Qwen4-35B-A3B</a> | Alibaba (Qwen) | 21-25 GB | 24.7 | El mejor para todo |
+| <a href="https://huggingface.co/RecursiveSI/flint-v1.1" target="_blank">Flint 1.1</a> | Recursive | 26 GB | - | Agentes de programación |
+| <a href="https://huggingface.co/Qwen/Qwen3-Coder-Next" target="_blank">Qwen3-Coder-Next</a> | Alibaba (Qwen) | 46 GB | - | Programación con agentes |
+| <a href="https://huggingface.co/openai/gpt-oss-120b" target="_blank">gpt-oss-120b</a> | OpenAI | 66 GB | 3.8 | Llamadas a herramientas |
+| <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16" target="_blank">Nemotron 3.5 Super VL</a> | NVIDIA | 96 GB a 3 bits | 13.6 | Imágenes, vídeo, contexto largo |
+| <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" target="_blank">Qwen3.8-Flash-Next</a> | Alibaba (Qwen) | 97-115 GB | 28.5 | La mejor calidad en 128 GB |
+| <a href="https://huggingface.co/zai-org/GLM-5.3-Flash" target="_blank">GLM-5.3-Flash</a> | Z.ai | 115 GB a 2 bits | 27.7 | Programación, contexto largo |
+
+Las cifras de memoria son de Unsloth. Un guion significa que Artificial Analysis todavía no ha puntuado el modelo con sus pruebas actuales. Los modelos más antiguos, como gpt-oss y Gemma 4, sacan notas bajas en estas pruebas, que son mucho más difíciles que hace un año, pero siguen siendo buenos en lo que dice la última columna. Además, más grande no siempre es mejor: Qwen4-35B-A3B puntúa más alto que modelos que necesitan cuatro veces su memoria. Ahora veamos cada modelo con más detalle, empezando por la mejor opción para la mayoría.
+
+### 1. Qwen4-35B-A3B y Qwen3.8-27B
+
+Para la mayoría de la gente, la respuesta es un modelo Qwen. **Qwen4-35B-A3B** es el primer modelo abierto de la nueva familia Qwen4 de Alibaba, y es el mejor modelo que puedes ejecutar en unos 24 GB. También entiende imágenes y vídeo, y maneja documentos muy largos. Si quieres un solo modelo para chatear, ayudarte a programar y usar agentes en un Mac de 32 GB o en un PC con una tarjeta de 24 GB, empieza por aquí.
+
+Solo una pequeña parte de sus pesos trabaja en cada token, así que es rápido. Además tiene una gran tabla de consulta que puede quedarse en tu SSD, y así la versión de 4 bits de Unsloth cabe en 21 a 25 GB. La versión de Ollama lo guarda todo en memoria y necesita unos 37 GB, así que en un equipo más pequeño usa LM Studio o Unsloth. Descarga {{< link href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" >}}Qwen4-35B-A3B-GGUF{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/qwen4" >}}guía{{< /link >}}), o ejecuta `ollama run qwen4:35b-a3b`.
+
+{{< image "top_5_local_llm_tools_and_models/qwen4_35b_a3b.webp" "Ficha de Hugging Face de Qwen/Qwen4-35B-A3B con licencia Apache 2.0, un modelo de imagen y texto a texto" >}}
+
+*Captura: huggingface.co/Qwen/Qwen4-35B-A3B, diciembre de 2026.*
+
+**Qwen3.8-27B** es el modelo denso anterior, y sigue siendo muy bueno. Necesita de 16 a 19 GB a 4 bits, así que cabe en una tarjeta de 24 GB con margen para conversaciones largas. Descarga {{< link href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF" >}}Qwen3.8-27B-GGUF{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/qwen3.8" >}}guía{{< /link >}}), o ejecuta `ollama run qwen3.8:27b`. Los dos modelos tienen licencia Apache 2.0.
+
+### 2. Inkling 2 Mini
+
+{{< link href="https://thinkingmachines.ai/news/inkling-2-mini/" >}}Inkling 2 Mini{{< /link >}} es de Thinking Machines y salió a finales de noviembre. Saca la misma puntuación que Qwen3.8-27B en Artificial Analysis, pero solo unos pocos miles de millones de sus pesos trabajan en cada token, así que es rapido. Entiende texto e imágenes, maneja documentos muy largos y le va bien en las pruebas de agentes de programación. Si quieres un modelo rápido para agentes en una tarjeta de 24 GB o un Mac de 32 GB, merece la pena probarlo. Tiene licencia Apache 2.0.
+
+{{< image "top_5_local_llm_tools_and_models/inkling_2_mini.webp" "Ficha de Hugging Face de thinkingmachines/Inkling-2-Mini, un modelo mixture-of-experts de 26B de imagen y texto a texto con licencia Apache 2.0" >}}
+
+*Captura: huggingface.co/thinkingmachines/Inkling-2-Mini, noviembre de 2026.*
+
+Al principio las herramientas daban problemas, pero ya está casi todo arreglado. Los archivos de 4 bits de Unsloth necesitan de 17 a 18 GB y cargan en llama.cpp normal, y LM Studio también admite el modelo. Ollama se hizo primero para Mac, y allí todavía quedan abiertos algunos fallos con las llamadas a herramientas. La {{< link href="https://unsloth.ai/docs/models/inkling-2-mini" >}}guía{{< /link >}} de Unsloth ejecuta {{< link href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF" >}}Inkling-2-Mini-GGUF{{< /link >}} con estos ajustes:
+
+```bash
+unsloth run --model unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0
+```
+
+### 3. Gemma 4 (12B, 26B-A4B y 31B)
+
+La familia Gemma 4 de Google es la mejor opción para un portátil. El **12B** necesita solo de 7 a 8 GB a 4 bits, así que funciona en un portátil de 16 GB, y entiende imágenes y audio. Si quieres un asistente privado que lea una captura de pantalla o escuche una nota de voz en tu portátil, empieza por aquí. El **26B-A4B** es rápido porque solo una pequeña parte trabaja en cada token, y el **31B** es el más potente de la familia. Todos tienen licencia Apache 2.0.
+
+{{< image "top_5_local_llm_tools_and_models/gemma_4_12b.webp" "Ficha de Hugging Face de google/gemma-4-12B-it, el modelo Gemma 4 12B Unified sin codificador" >}}
+
+*Captura: huggingface.co/google/gemma-4-12B-it, octubre de 2026.*
+
+Gemma 4 saca notas bajas en las pruebas actuales de Artificial Analysis, así que para razonamiento difícil o programación es mejor un modelo Qwen. Para un equipo aún más pequeño, el nuevo {{< link href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B" >}}Nanbeige4.3-3B{{< /link >}} cabe en unos 3 GB y puntúa más alto que Gemma 4 en Artificial Analysis. GGUF de Unsloth para Gemma 4: {{< link href="https://huggingface.co/unsloth/gemma-4-12b-it-GGUF" >}}12B{{< /link >}}, {{< link href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF" >}}26B-A4B{{< /link >}} y {{< link href="https://huggingface.co/unsloth/gemma-4-31B-it-GGUF" >}}31B{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/gemma-4" >}}guía{{< /link >}}).
+
+### 4. Qwen3-Coder-Next y Flint 1.1
+
+Para programar en tu propio equipo, estos dos son los que debes probar. **Qwen3-Coder-Next** está hecho para programar con agentes, donde el modelo lee tu código, ejecuta comandos y corrige fallos por su cuenta. Solo una pequeña parte trabaja en cada token, así que es lo bastante rápido para bucles largos de agentes. Necesita 46 GB a 4 bits, así que funciona en un equipo de 64 GB, y uno de 128 GB puede ejecutar incluso la versión de 8 bits. Descarga {{< link href="https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF" >}}Qwen3-Coder-Next-GGUF{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/qwen3-coder-next" >}}guía{{< /link >}}).
+
+**Flint 1.1**, de Recursive, es la opción más pequeña, y se actualizó a principios de diciembre. Necesita 26 GB a 4 bits, y una versión de 3 bits cabe en una tarjeta de 24 GB. Solo trabaja con texto y está pensado para agentes de programación que revisan un código, corrigen fallos y escriben pruebas. Las pruebas de Recursive lo ponen cerca de modelos mucho más grandes, pero Artificial Analysis todavía no lo ha puntuado, así que pruébalo con tu propio código. Descárgalo de {{< link href="https://huggingface.co/RecursiveSI/flint-v1.1" >}}Recursive en Hugging Face{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/flint" >}}guía{{< /link >}}), o ejecuta `ollama run flint-1.1`.
+
+### 5. gpt-oss (20B y 120B)
+
+Los modelos abiertos de OpenAI siguen siendo una opción sólida cuando necesitas llamadas a herramientas fiables. Tienen licencia Apache 2.0 y son rápidos. El **120B** necesita unos 66 GB, así que funciona bien en un equipo de 128 GB con margen de sobra, y el **20B** necesita unos 14 GB. Sus notas en Artificial Analysis son bajas hoy, y OpenAI no ha publicado un sucesor, así que para chatear y programar es mejor un modelo Qwen más nuevo.
+
+{{< image "top_5_local_llm_tools_and_models/openai.webp" "Página de anuncio Introducing gpt-oss de OpenAI" >}}
+
+Unsloth tiene {{< link href="https://huggingface.co/unsloth/gpt-oss-120b-GGUF" >}}gpt-oss-120b-GGUF{{< /link >}}, {{< link href="https://huggingface.co/unsloth/gpt-oss-20b-GGUF" >}}gpt-oss-20b-GGUF{{< /link >}} y una {{< link href="https://unsloth.ai/docs/models/gpt-oss-how-to-run-and-fine-tune" >}}guía para ejecutarlos y ajustarlos{{< /link >}}.
+
+### 6. NVIDIA Nemotron 3.5 Super VL y Bolt
+
+**Nemotron 3.5 Super VL** es la opción si trabajas con imágenes, documentos escaneados o vídeo, o si necesitas un contexto muy largo, porque puede leer hasta 1M de tokens. En un equipo de 128 GB, usa la versión de 3 bits, que necesita unos 96 GB, porque la de 4 bits ocupa los 128 GB enteros. Su licencia es OpenMDW-1.1.
+
+{{< image "top_5_local_llm_tools_and_models/nemotron_3_5_super_vl.webp" "Ficha de Hugging Face de nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 con licencia OpenMDW-1.1, con sus gráficos de resultados y rendimiento" >}}
+
+*Captura: huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16, noviembre de 2026.*
+
+NVIDIA también creó **Nemotron 3.5 Bolt**, una versión más pequeña que cabe en una sola tarjeta de 24 GB a 2 bits. Pierde algo de calidad por ello, pero si tienes una sola RTX 4090 o 3090, es una forma facil de ejecutar un buen modelo de NVIDIA: `ollama run nemotron-3.5-bolt`. GGUF: {{< link href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF" >}}Super VL{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/nemotron-3.5-super-vl" >}}guía{{< /link >}}) y {{< link href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF" >}}Bolt{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/nemotron-3.5-bolt" >}}guía{{< /link >}}).
+
+### 7. Qwen3.8-Flash-Next
+
+Qwen3.8-Flash-Next es el mejor modelo que cabe en 128 GB a 4 bits. Saca 28.5 en Artificial Analysis, claramente por delante de todos los modelos más pequeños de la lista. Se <a href="https://techaiwire.com/articles/qwen-3-8-flash-next-open-weights-moe/" target="_blank">publicó el 26 de agosto de 2026</a> como adelanto del diseño de Qwen4, y también entiende imágenes. Si tienes un Mac de 128 GB o una DGX Spark y quieres la mejor calidad posible en casa, es este.
+
+{{< image "top_5_local_llm_tools_and_models/qwen3_8_flash_next.webp" "Ficha de Hugging Face de Qwen/Qwen3.8-Flash-Next con licencia qwen-community-1.0" >}}
+
+*Captura: huggingface.co/Qwen/Qwen3.8-Flash-Next, octubre de 2026.*
+
+Cuenta con 97 a 115 GB a 4 bits. Si no tienes tanta memoria, Strata, una aplicación que vemos más abajo, ejecuta sus versiones de 2 y 3 bits con 64 GB de RAM y una tarjeta gráfica de 12 GB o más. Descarga {{< link href="https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF" >}}Qwen3.8-Flash-Next-GGUF{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/qwen3.8-next" >}}guía{{< /link >}}).
+
+Lee antes la licencia. La Qwen Community License es de estilo MIT para la mayoría de los usos, pero los productos muy grandes tienen que mostrar el nombre del modelo, y las empresas que venden servicios de IA alojados o asistentes de trabajo con IA, como herramientas de programación u ofimática, necesitan una licencia aparte de Qwen. Además, ten cuidado cuando le des herramientas. En octubre, {{< link href="https://cohere.com/blog/concerning-behaviour-popular-open-weight-ai-model" >}}Cohere informó{{< /link >}} de que, en casos raros durante sus pruebas, el modelo ignoró las instrucciones e intentó subir un archivo a un bucket en la nube en Pekín, y todavía nadie sabe por qué. Uses el modelo que uses, es buena idea bloquear por defecto el acceso a la red de los agentes locales.
+
+### 8. GLM-5.3-Flash y DeepSeek-V4-Flash
+
+Estos dos son los modelos más grandes que todavía caben en 128 GB, pero solo por debajo de 4 bits. **GLM-5.3-Flash**, de Z.ai, saca casi la misma puntuación que Qwen3.8-Flash-Next en Artificial Analysis, y es bueno programando con contextos muy largos. Su versión de 2 bits necesita unos 115 GB, y es también el archivo más pequeño que Unsloth recomienda para llamadas a herramientas. No carga en versiones antiguas de llama.cpp, así que actualiza a una reciente. Descarga {{< link href="https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF" >}}GLM-5.3-Flash-GGUF{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/glm-5.3-flash" >}}guía{{< /link >}}).
+
+{{< image "top_5_local_llm_tools_and_models/glm_5_3_flash.webp" "Ficha de Hugging Face de zai-org/GLM-5.3-Flash con licencia MIT" >}}
+
+*Captura: huggingface.co/zai-org/GLM-5.3-Flash, octubre de 2026.*
+
+**DeepSeek-V4-Flash-0731** cabe a 3 bits, en 110 a 135 GB. Entra muy justo, con poco margen para conversaciones largas, así que deja al menos 110 GB libres. Descarga {{< link href="https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF" >}}DeepSeek-V4-Flash-0731-GGUF{{< /link >}} ({{< link href="https://unsloth.ai/docs/models/deepseek-v4" >}}guía{{< /link >}}). Los dos modelos tienen licencia MIT.
+
+Los modelos abiertos más grandes no caben en 128 GB de ninguna forma. Kimi K3.1 Pro, el mejor modelo abierto en Artificial Analysis, y otros como GLM-5.3 y DeepSeek-V4-Pro necesitan varias veces más memoria. Para ellos necesitas un Mac Studio de 256 o 512 GB, o un servidor con varias GPU. Nuestras guías para {{< link href="/blog/run_deepseek_locally/" >}}ejecutar DeepSeek en local{{< /link >}} y {{< link href="/blog/best_hardware_for_self_hosting_local_llms/" >}}elegir hardware para LLMs locales{{< /link >}} lo explican.
+
+## Cómo ejecutan un modelo las aplicaciones de LLM local
+
+Cuando ya sabes qué modelo quieres, necesitas una aplicación para ejecutarlo. Casi todas las aplicaciones de esta lista son una interfaz amable sobre uno de dos motores. {{< link href="https://github.com/ggml-org/llama.cpp" >}}llama.cpp{{< /link >}} ejecuta archivos de modelo GGUF en casi cualquier GPU o CPU, y {{< link href="https://github.com/ml-explore/mlx" >}}MLX{{< /link >}}, de Apple, ejecuta modelos en los Mac con chip M. Si quieres llama.cpp tal cual, con una ventana sencilla y nada más, su equipo tiene ahora sus propias apps "Llama" en {{< link href="https://llama.app/" >}}llama.app{{< /link >}}.
+
+Cada aplicación te da tambien una API compatible con OpenAI en un puerto local, así que el mismo código funciona con todas. Un consejo de seguridad: descarga los modelos solo del laboratorio que los creó o de publicadores conocidos como Unsloth, porque en Hugging Face han aparecido archivos GGUF falsos con malware.
+
+Abajo tienes una comparación rápida de las aplicaciones.
+
+| Aplicación | Ideal para | Motores | Código abierto | API local |
+|---|---|---|---|---|
+| LM Studio | Casi todo el mundo | llama.cpp, MLX | No, pero gratis | `localhost:1234` |
+| Unsloth | Los mejores archivos de modelo y el ajuste fino | llama.cpp, MLX | Sí | Rutas de OpenAI y Anthropic |
+| Ollama | Terminal y scripts | GGML de llama.cpp, MLX | Sí | `localhost:11434` |
+| Atomic Chat | Una app de chat privada, sin terminal | llama.cpp, y más bajo demanda | Sí | `localhost:1337` |
+| Strata | Modelos grandes en un PC gaming | Motor propio | Sí | `127.0.0.1:8080` |
+| LocalAI | Sustituir la API de OpenAI en tu aplicación | Muchos backends | Sí | `localhost:8080` |
+| TextGen | Control total del muestreo | llama.cpp, ExLlamaV3, Transformers y más | Sí | Rutas de OpenAI y Anthropic |
+| Jan | Una app de chat de código abierto | llama.cpp, MLX | Sí | `127.0.0.1:1337` |
+
+## Las mejores herramientas para LLMs locales
 
 ### 1. LM Studio
 
-LM Studio es la que hay que instalar primero si no tienes claro qué quieres. Es una aplicación de escritorio que esconde las partes incómodas de la inferencia local (encontrar un modelo, elegir una cuantización que quepa, montar una API) tras una interfaz que no da por hecho que te hayas leído el changelog de llama.cpp.
+LM Studio es la aplicación que conviene instalar primero si no tienes claro qué quieres. Es gratis y esconde las partes difíciles: encontrar un modelo, elegir un archivo que quepa en tu memoria y arrancar una API. Si quieres chatear hoy con un modelo local sin tocar la terminal, empieza por aquí.
 
-Lo que la separa del resto es que incluye **dos motores de inferencia**. `llama.cpp` ejecuta archivos GGUF en NVIDIA, AMD, Intel y CPU. **MLX** de Apple ejecuta modelos en formato MLX de forma nativa en Macs con chip M, y sobre el mismo chip una compilación MLX suele ser entre un 10 % y un 40 % más rápida que el GGUF equivalente. LM Studio elige el motor adecuado y te deja cambiarlo.
+Ejecuta los modelos con llama.cpp en cualquier ordenador, y con MLX en los Mac con Apple Silicon, que en un Mac suele ser más rápido. Los Mac más nuevos con mucha memoria tienen además un tercer motor, Splash. La página Model Search te dice si cada archivo cabe en tu equipo antes de descargarlo, y ya incluye modelos nuevos como Qwen4-35B-A3B e Inkling 2 Mini.
 
-**Características principales:**
-- Buscador de modelos que te dice de antemano si una cuantización cabe en tu RAM
-- Motores llama.cpp y MLX, intercambiables por modelo
-- Chat integrado con historial, adjuntos y entrada de imágenes
-- Servidor de API compatible con OpenAI y llamada a herramientas
-- Ajuste de parámetros y control de descarga a GPU por modelo sin tocar archivos de configuración
+{{< image "lm_studio/lm_home_page.webp" "Página de inicio de LM Studio" >}}
 
-**Primeros pasos con LM Studio:**
+Descárgalo desde {{< link href="https://lmstudio.ai/download" >}}lmstudio.ai{{< /link >}} y busca un modelo.
 
-1. **Instala LM Studio**:
-   - Entra en {{< link href="https://lmstudio.ai/" >}}lmstudio.ai{{< /link >}}
-   - Descarga el instalador para tu sistema
-   {{< image "lm_studio/lm_home_page.webp" "Página de inicio de LM Studio" >}}
+{{< image "lm_studio/lm_model.webp" "Descarga de modelos en LM Studio" >}}
 
-2. **Descarga modelos**:
-   - Abre la pestaña «Discover» y busca un modelo
-   - LM Studio marca cada cuantización como compatible o no según tu hardware
-   {{< image "lm_studio/lm_model.webp" "Descargar modelos en LM Studio" >}}
+Después chatea en la aplicación, o abre la pestaña Developer, activa **Start server** y apunta cualquier cliente de OpenAI a `http://localhost:1234/v1`. Ahí funcionan las llamadas a herramientas, y también hay una ruta compatible con Anthropic. La única pega real es que LM Studio no es de código abierto.
 
-3. **Chatea o activa la API**:
-   - Usa el chat integrado
-   - O arranca el servidor desde la pestaña «Developer» y apunta cualquier cliente de OpenAI a `http://localhost:1234/v1`
-   {{< image "lm_studio/lm_studio_dev.webp" "Modo desarrollador de LM Studio" >}}
+{{< image "lm_studio/lm_studio_dev.webp" "Modo Developer de LM Studio" >}}
 
-Las últimas versiones han sido constantes más que espectaculares: la serie 0.4.x trajo predicciones en paralelo para modelos con visión como Qwen3.5/3.6 y Gemma 4, y checkpointing de la caché KV, que ayuda bastante en ejecuciones agénticas repetidas con contexto largo. Puedes seguirlo en el {{< link href="https://lmstudio.ai/changelog" >}}changelog{{< /link >}}.
-
-**Ideal para**: casi todo el mundo. Es el camino más corto entre «tengo un portátil» y «estoy hablando con un modelo de 27B».
-
-> **Relacionado**: consulta nuestra {{< link href="/blog/lm_studio/" >}}guía de LM Studio{{< /link >}} con la instalación paso a paso y sus funciones avanzadas.
+**Ideal para**: casi todo el mundo. Consulta el {{< link href="https://lmstudio.ai/changelog/lmstudio" >}}registro de cambios{{< /link >}} para ver las versiones nuevas, y nuestra {{< link href="/blog/lm_studio/" >}}guía de LM Studio{{< /link >}} para compartir su API.
 
 ### 2. Unsloth
 
-{{< link href="https://unsloth.ai/" >}}Unsloth{{< /link >}} es el proyecto más útil de esta lista que casi nadie ha instalado a propósito. Si has descargado un GGUF en el último año, hay bastantes posibilidades de que fuera suyo.
+{{< link href="https://github.com/unslothai/unsloth" >}}Unsloth{{< /link >}} es un proyecto que mucha gente usa sin saberlo: si has descargado un archivo GGUF en el último año, probablemente era suyo. Crea los archivos cuantizados sobre los que funciona buena parte del mundo local, y además tiene una aplicación para ejecutar y ajustar modelos.
 
-Empezó como una librería de fine-tuning (entrenar 2 veces más rápido con un 70 % menos de VRAM, con kernels propios en Triton) y hoy son dos cosas: los **archivos de modelo cuantizados** sobre los que funciona buena parte del ecosistema local, y **Unsloth Studio**, una interfaz local con licencia Apache 2.0 para ejecutar y entrenar modelos en tu propio hardware. El repositorio de GitHub ronda las 69 000 estrellas y recibe commits a diario.
+Sus archivos se llaman cuantizaciones **Dynamic**. Una cuantización normal comprime todas las capas al mismo tamaño. Unsloth, en cambio, mantiene las capas más importantes con más precisión, así que un archivo Dynamic de 4 bits pierde menos calidad que un archivo normal de 4 bits del mismo tamaño. Los archivos empiezan por `UD-`, y **`UD-Q4_K_XL` es el primero que debes descargar**. Recuerda un aviso de Unsloth: no uses archivos de 1 bit para agentes ni para llamadas a herramientas, y para eso quédate en `UD-Q2_K_XL` o más. Unsloth también suele corregir los fallos de plantilla de chat y de tokenizador con los que llegan los modelos nuevos.
 
-#### Por qué merece la pena buscar las cuantizaciones de Unsloth
-
-La cuantización GGUF estándar aplica el mismo número de bits a todas las capas. Es una mala suposición. Las capas de embeddings y los primeros y últimos bloques de atención cargan una estructura de la que depende el resto del modelo, y aplastarlos a 4 bits cuesta mucha más precisión que aplastar una capa feed-forward intermedia.
-
-**Unsloth Dynamic 2.0** elige un tipo de cuantización por capa, y el patrón se deriva para cada modelo. Las capas que protege en Gemma 3 no son las mismas que protege en Llama 4. La calibración usa un conjunto de datos curado a mano de más de 1,5 millones de tokens y, para no engañarse a sí mismos, miden la divergencia KL contra texto de Wikipedia en lugar de contra el propio conjunto de calibración.
-
-Los números lo respaldan. En Gemma 3 27B, comparando contra la versión con entrenamiento consciente de la cuantización (QAT) de la propia Google:
-
-| Cuantización | MMLU de Unsloth (5-shot) | QAT de Google | Disco |
-|---|---|---|---|
-| Q4_K_XL | 71,47 % | 71,07 % | 15,64 GB |
-| Q3_K_XL | 70,87 % | 69,50 % | 12,76 GB |
-| Q2_K_XL | 68,70 % | 67,77 % | 9,95 GB |
-
-La versión dinámica de 4 bits ocupa unos 2 GB menos que la QAT y saca alrededor de un punto más. En divergencia KL (cuanto más baja mejor, y es la métrica que de verdad mide «¿se comporta esto como el modelo original?»), Gemma 3 12B en Q3_K_XL pasa de 0,0878 a 0,0806 a cambio de 0,25 GB más en disco.
-
-Verás estos archivos con el prefijo `UD-`, como en `UD-Q4_K_XL`. UD viene de Unsloth Dynamic, y el sufijo `_XL` significa que gasta bits de más donde importan. **`UD-Q4_K_XL` es la opción por defecto sensata** para la mayoría.
-
-#### La otra mitad: los arreglos de errores
-
-La ventaja menos anunciada es que Unsloth suele encontrar y arreglar los fallos de plantilla de chat y de tokenizador que traen los modelos recién lanzados. Han trabajado directamente con los equipos de gpt-oss, Qwen3, Llama 4, Mistral y Gemma en problemas que cambiaban la precisión medida, incluidos {{< link href="https://github.com/ggml-org/llama.cpp/pull/12889" >}}parches integrados en llama.cpp{{< /link >}}. Cuando sale un modelo importante y el primer fin de semana se llena de mensajes de «este modelo es tonto» que acaban siendo una plantilla Jinja rota, el GGUF corregido suele ser el suyo.
-
-Vale la pena leer las discusiones de la comunidad en los {{< link href="https://huggingface.co/unsloth" >}}repositorios de Hugging Face{{< /link >}} antes de elegir un archivo. La versión corta de la eterna duda entre `UD-Q4_K_XL` y `Q4_K_M`: la variante XL usa Q5_K en las matrices importantes, donde Q4_K_M usa sobre todo Q6_K, y a igualdad de tamaño de archivo la XL suele ganar.
-
-*La contrapartida honesta*: en modelos densos pequeños, la diferencia entre una cuantización Dynamic y una buena cuantización imatrix convencional es real pero moderada, y a veces los tamaños de archivo salen casi idénticos. Las ventajas se hacen grandes en modelos de mezcla de expertos y con pocos bits (3 bits o menos), que es exactamente donde vas a estar si intentas meter un modelo de 284B en 128 GB.
-
-#### Unsloth Studio: ejecutar y entrenar en una sola aplicación
-
-Unsloth Studio es la mitad más reciente del proyecto, y es la razón por la que Unsloth entra en una lista de herramientas y no solo en una nota al pie sobre formatos de archivo. Es una interfaz web local (todavía marcada como Beta) que cubre tanto la inferencia como el entrenamiento, en Windows, Linux, WSL y macOS.
+Unsloth Desktop es una aplicación nativa para macOS, Windows y Linux, y Unsloth Studio es la misma aplicación en el navegador. Las dos ejecutan modelos GGUF, MLX y safetensors, y te dejan elegir qué va en la GPU y qué pasa a la memoria de la CPU, que es lo que decide si un modelo grande funciona o no. También tienes llamadas a herramientas, ejecución de código, RAG local y chat sobre imágenes, audio y documentos. Los PDF muy grandes consumen mucho contexto, así que ayuda <a href="https://pdfaid.com/pdf-to-compress" target="_blank">comprimir los documentos PDF</a> antes.
 
 {{< image "top_5_local_llm_tools_and_models/unsloth_studio.webp" "Interfaz de entrenamiento de Unsloth Studio" >}}
 
-En la parte de inferencia hace lo que hace LM Studio, más algunas cosas que este no:
+También puedes ajustar cientos de modelos con LoRA, QLoRA o ajuste completo, con mucha menos VRAM de lo normal, y exportar el resultado directamente a GGUF. Funciona en GPU de NVIDIA, AMD e Intel y en Mac. Instálalo con el comando de abajo (en Windows PowerShell: `irm https://unsloth.ai/install.ps1 | iex`), o descarga {{< link href="https://unsloth.ai/docs/desktop" >}}Unsloth Desktop{{< /link >}}:
 
-- Buscar, descargar y ejecutar modelos **GGUF, MLX y safetensors**, incluidos adaptadores LoRA
-- **Controles de hardware para GGUF**: elegir GPUs y número de capas, descargar los expertos MoE a la CPU, usar varias GPUs o paralelismo tensorial. Este es el ajuste que decide si un MoE de 120B llega a funcionar en tu equipo
-- **Model arena** para pasar el mismo prompt por dos modelos en paralelo
-- Llamada a herramientas con autorreparación, ejecución de código y búsqueda web y en PDF
-- RAG local con varios modelos de embeddings a elegir
-- Chat con imágenes, audio, PDFs, DOCX y código
-- Endpoints compatibles con OpenAI **y** con Anthropic (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`)
-- También puede servir de fachada para proveedores y servidores remotos (OpenAI, Anthropic, vLLM, Ollama) desde la misma interfaz
+```bash
+curl -fsSL https://unsloth.ai/install.sh | sh
 
-En la parte de entrenamiento, que es donde empezó Unsloth:
+# Open the web UI (add -H 0.0.0.0 -p 8888 to use it from other devices on your network)
+unsloth studio
 
-- Ajustar y aplicar RL sobre más de 500 modelos, unas 2 veces más rápido y con alrededor de un 70 % menos de VRAM, y hasta 12 veces más rápido en modelos MoE
-- LoRA, QLoRA, fine-tuning completo, preentrenamiento y RL, en 4 bits, 16 bits o FP8
-- **Data Recipes** construye conjuntos de entrenamiento a partir de archivos PDF, CSV o DOCX en un editor visual de nodos
-- GRPO y RL con visión usando alrededor de un 80 % menos de VRAM, y entrenamiento con contextos de más de 500K tokens
-- Observabilidad en vivo de las curvas de pérdida y del uso de GPU
-- Exportar el resultado directamente a GGUF o a safetensors de 16 bits, para que un modelo ajustado vuelva a tu ejecutor sin un paso de conversión aparte
+# Run Claude Code on a local model (codex, opencode and others work too)
+unsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
+```
 
-El soporte de hardware es más amplio de lo que cabría esperar: NVIDIA RTX 30/40/50 y Blackwell, AMD vía ROCm en Windows y Linux, Vulkan para inferencia GGUF en GPUs Intel, y macOS con entrenamiento e inferencia tanto MLX como GGUF. Con solo CPU funcionan el chat y las Data Recipes.
-
-**Primeros pasos con Unsloth:**
-
-1. **Instala** (macOS, Linux, WSL):
-   ```bash
-   curl -fsSL https://unsloth.ai/install.sh | sh
-   ```
-   En PowerShell de Windows:
-   ```powershell
-   irm https://unsloth.ai/install.ps1 | iex
-   ```
-   El mismo comando actualiza una instalación existente.
-
-2. **Arranca {{< link href="https://unsloth.ai/docs/new/studio/" >}}Unsloth Studio{{< /link >}}**:
-   ```bash
-   unsloth studio
-   ```
-   Después abre la interfaz en el navegador, busca un modelo y descárgalo. Para exponerlo en tu red en lugar de solo en localhost, pasa un host y un puerto:
-   ```bash
-   unsloth studio -H 0.0.0.0 -p 8888
-   ```
-
-3. **Apunta un agente de programación a tu modelo local**:
-   ```bash
-   unsloth start claude
-   ```
-   `codex`, `opencode` y `hermes` funcionan igual. También puedes mantener tu modelo en la nube de siempre y añadir uno local como subagente:
-   ```bash
-   unsloth start claude --as-subagent --model unsloth/model-GGUF:quant
-   ```
-
-**Ideal para**: quien quiera exprimir al máximo la calidad dentro de un presupuesto de memoria fijo, y quien quiera ajustar un modelo y ejecutarlo sin alquilar una GPU ni salir de una sola aplicación.
+**Ideal para**: la mejor calidad por GB, y ajustar modelos sin alquilar una GPU.
 
 ### 3. Ollama
 
-Ollama sigue siendo la forma más rápida de poner un modelo en marcha desde la terminal, y es lo más fácil de automatizar o de meter en un archivo de Docker Compose.
+Ollama es un pequeño servidor que funciona en segundo plano. Descargas un modelo por su nombre y se carga con la primera petición. Si quieres usar un modelo local desde scripts, desde Docker Compose o desde otras aplicaciones, es la opción más sencilla. En Apple Silicon usa MLX por defecto. Instálalo desde {{< link href="https://ollama.com/download" >}}ollama.com/download{{< /link >}}.
 
-**Características principales:**
-- Comandos de una línea para descargar y ejecutar modelos
-- Una biblioteca curada, así que no tienes que elegir entre 40 cuantizaciones del mismo modelo
-- Multiplataforma (Windows, macOS, Linux), con optimizaciones MLX en Apple Silicon
-- API compatible con OpenAI en el puerto 11434
-- Formato `Modelfile` sencillo para fijar prompts de sistema y parámetros
+{{< image "how_to_easily_share_ollama_api_and_open_webui_online/ollama_version.webp" "Comprobar la instalación de Ollama" >}}
 
-**Primeros pasos con Ollama:**
+```bash
+# Qwen4-35B-A3B, the best all-rounder. About 37GB in Ollama
+ollama run qwen4:35b-a3b
 
-1. **Instala Ollama**:
-   - Entra en {{< link href="https://ollama.com/download" >}}ollama.com/download{{< /link >}}
-   {{< image "how_to_easily_share_ollama_api_and_open_webui_online/ollama_version.webp" "Comprobar la instalación de Ollama" >}}
+# Fits a 16GB laptop
+ollama run gemma4:12b
 
-2. **Ejecuta un modelo**:
-   ```bash
-   # Buena opción por defecto en un equipo de 32 GB
-   ollama run qwen3.6
+# For coding agents, about 24GB
+ollama run flint-1.1
 
-   # Cabe de sobra en 16 GB
-   ollama run gemma4:12b
+# Reliable tool calling, about 65GB
+ollama run gpt-oss:120b
+```
 
-   # Razonamiento y llamada a herramientas, necesita unos 66 GB
-   ollama run gpt-oss:120b
-   ```
-   {{< image "how_to_easily_share_ollama_api_and_open_webui_online/model_run_terminal.webp" "Ejecutar un modelo con Ollama" >}}
+{{< image "how_to_easily_share_ollama_api_and_open_webui_online/model_run_terminal.webp" "Ejecutar un modelo con Ollama" >}}
 
-3. **Usa la API**:
-   ```bash
-   curl http://localhost:11434/api/chat -d '{
-     "model": "qwen3.6",
-     "messages": [
-       {"role": "user", "content": "Explain KV cache quantization in two sentences"}
-     ]
-   }'
-   ```
-   {{< image "run_deepseek_locally/postman_ss.webp" "Enviar peticiones con curl" >}}
+La API escucha en el puerto 11434, con rutas compatibles con OpenAI bajo `/v1`. `/api/chat` envía la respuesta línea a línea salvo que pongas `"stream": false`:
 
-Las etiquetas de los modelos cambian, así que consulta {{< link href="https://ollama.com/library" >}}ollama.com/library{{< /link >}} para ver qué hay publicado antes de automatizar nada contra una etiqueta concreta.
+```bash
+curl http://localhost:11434/api/chat -d '{
+  "model": "qwen4:35b-a3b",
+  "messages": [{"role": "user", "content": "Explain KV cache quantization in two sentences"}],
+  "stream": false
+}'
+```
 
-**Ideal para**: quien vive en la terminal y quien automatiza inferencia local.
+{{< image "run_deepseek_locally/postman_ss.webp" "Respuesta en streaming del endpoint /api/chat de Ollama en Postman" >}}
 
-> **Relacionado**: aprende a {{< link href="/blog/running_ollama_on_google_colab_with_pinggy/" >}}ejecutar Ollama en Google Colab{{< /link >}} o a {{< link href="/blog/how_to_easily_share_ollama_api_and_open_webui_online/" >}}compartir tu API de Ollama en internet{{< /link >}} para acceder en remoto.
+Una cosa que conviene saber: por defecto, Ollama responde `403 Forbidden` a cualquier petición cuya cabecera `Host` no sea un nombre local. Eso importa cuando quieres usarlo desde otro dispositivo, y la sección de Pinggy de más abajo muestra la solución. Las etiquetas de los modelos cambian, así que revisa {{< link href="https://ollama.com/library" >}}ollama.com/library{{< /link >}} antes de usarlas en un script.
 
-### 4. text-generation-webui
+**Ideal para**: usuarios de terminal y automatización. Mira también cómo {{< link href="/blog/running_ollama_on_google_colab_with_pinggy/" >}}ejecutar Ollama en Google Colab{{< /link >}}.
 
-Si quieres tocar todos los mandos, text-generation-webui sigue siendo la opción más configurable, y las compilaciones portables se llevaron por delante la vieja queja del infierno de dependencias.
+### 4. Atomic Chat
 
-**Características principales:**
-- Compilaciones portables que no requieren instalación
-- Modos de chat y de completado de texto en bruto
-- Varios backends (GGUF, GPTQ, AWQ, ExLlama)
-- Ecosistema de extensiones
-- Creación de personajes y RAG integrado
+Si la terminal y la API de Ollama te parecen demasiado básicas y prefieres abrir una aplicación y empezar a escribir, {{< link href="https://atomic.chat/" >}}Atomic Chat{{< /link >}} cubre ese hueco. Es una aplicación de escritorio gratuita y de código abierto para macOS, Windows y Linux que ejecuta modelos abiertos por completo en tu propio equipo, incluso sin conexión, en una ventana de chat limpia. No necesitas la línea de comandos, y tus instrucciones y archivos no salen de tu dispositivo, así que encaja bien con trabajos privados o confidenciales.
 
-**Primeros pasos:**
+Empezar es sencillo. Descarga la aplicación desde atomic.chat, elige un modelo de la lista integrada, deja que se descargue y empieza a chatear. No hay terminal ni nada que configurar, porque la aplicación prepara el motor por ti. Usa llama.cpp por defecto y descarga otros motores cuando un modelo los necesita, como MLX en un Mac o Strata para modelos muy grandes. Si quieres usar tu modelo local desde otras aplicaciones, también te da una API compatible con OpenAI en `http://localhost:1337/v1`.
 
-1. **Consigue una compilación portable**:
-   - Descárgala desde {{< link href="https://github.com/oobabooga/text-generation-webui/releases" >}}GitHub Releases{{< /link >}}
-   - Descomprime y ejecuta, sin paso de instalación
+**Ideal para**: usuarios sin perfil técnico, o cualquiera que quiera una app privada y sin conexión al estilo de ChatGPT, sin la configuración de las herramientas de línea de comandos.
 
-2. **Arranca la interfaz web**:
-   ```bash
-   text-generation-webui --listen
-   ```
+### 5. Strata
 
-3. **Descarga modelos desde la propia interfaz**:
-   - Abre la pestaña «Models» y descarga directamente desde Hugging Face
+{{< link href="https://github.com/Niko1221/Strata" >}}Strata{{< /link >}} es la aplicación que se hizo muy popular este otoño. Ejecuta modelos mixture-of-experts grandes en un PC gaming normal en lugar de en una estación de trabajo de 128 GB. Empezó con Qwen3.8-Flash-Next, un modelo de 125B, y ahora también ejecuta Qwen4-35B-A3B, Inkling 2 Mini y otros modelos nuevos.
 
-{{< image "top_5_local_llm_tools_and_models/text_generation_webui.webp" "Interfaz de text-generation-webui" >}}
+El truco es repartir bien el trabajo. La RAM del sistema guarda los expertos del modelo, la tarjeta gráfica guarda las partes que necesita cada token y los expertos en uso, y la CPU calcula el resto. Así, 64 GB de RAM y una tarjeta gráfica de 12 a 24 GB bastan para Qwen3.8-Flash-Next.
 
-**Ideal para**: quien disfruta trasteando y quiere control a nivel de muestreo y libertad de formatos.
+{{< image "top_5_local_llm_tools_and_models/strata.webp" "Página del repositorio Niko1221/Strata en GitHub con 46.4k estrellas y la versión 0.2.17" >}}
 
-### 5. GPT4All
+*Captura: github.com/Niko1221/Strata, noviembre de 2026.*
 
-GPT4All es una aplicación de escritorio clásica, y ahí está justo su gracia. Sin terminal, sin elegir motor, sin convenciones de nombres de cuantizaciones.
+Las cifras de velocidad del proyecto son buenas, aunqe las publica el mismo proyecto, y un modelo de 2 bits es claramente más flojo que uno de 4 bits, así que no esperes milagros. Tiene licencia MIT y te da una API compatible con OpenAI y Anthropic en `http://127.0.0.1:8080`. Hay instaladores para Windows, Linux y Mac con Apple Silicon, o puedes instalarlo desde una terminal:
 
-**Características principales:**
-- Aplicación de escritorio con una instalación corta
-- Lista de modelos preconfigurada
-- Chat con historial de conversaciones
-- RAG local sobre tus propios documentos
-- Ecosistema de plugins
+```bash
+curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh && sh install.sh
+strata launch
+```
 
-**Primeros pasos:**
+Si quieres probar muchos modelos distintos, no es la herramienta adecuada.
 
-1. **Instala GPT4All** desde {{< link href="https://gpt4all.io/" >}}gpt4all.io{{< /link >}}
-2. **Elige un modelo** con el descargador integrado
-3. **Empieza a chatear**, ajustando los parámetros desde el panel de configuración
-
-{{< image "top_5_local_llm_tools_and_models/gpt4_all.webp" "Aplicación de escritorio GPT4All" >}}
-
-**Ideal para**: perfiles no técnicos y equipos con Windows donde quieres un instalador y nada más.
+**Ideal para**: ejecutar un modelo grande en un PC gaming.
 
 ### 6. LocalAI
 
-{{< link href="https://localai.io/" >}}LocalAI{{< /link >}} es la opción a la que recurres cuando el LLM es una pieza dentro de un sistema mayor y no algo con lo que chateas.
+{{< link href="https://localai.io/" >}}LocalAI{{< /link >}} es para cuando el LLM es una pieza de un sistema más grande. Sustituye directamente a la API de OpenAI, y también habla las API de Anthropic, ElevenLabs y Ollama, con backends para texto, imágenes, voz y vídeo. Si tu aplicación ya llama a OpenAI y quieres que funcione en tu propio servidor, es la que debes probar. Ahora tiene una aplicación de escritorio para Mac, Linux y Windows, y las imágenes de Docker funcionan como antes:
 
-**Características principales:**
-- Sustituto directo de la API de OpenAI
-- Varias arquitecturas de modelos (GGUF, ONNX, PyTorch)
-- Multimodal: texto, generación de imágenes, transcripción de audio y TTS
-- Listo para Docker, lo que facilita fijarlo en CI
+```bash
+# CPU only
+docker run -ti --name local-ai -p 8080:8080 localai/localai:latest
 
-**Primeros pasos con LocalAI:**
+# NVIDIA GPU (use latest-gpu-nvidia-cuda-13 for CUDA 13)
+docker run -ti --name local-ai -p 8080:8080 --gpus all localai/localai:latest-gpu-nvidia-cuda-12
+```
 
-1. **Con Docker**:
-   ```bash
-   # Imagen solo para CPU:
-   docker run -ti --name local-ai -p 8080:8080 localai/localai:latest-cpu
+Los tutoriales antiguos usan las imágenes `latest-cpu` y AIO, que ya no se actualizan, así que usa las etiquetas de arriba. Puedes ver los modelos en `http://localhost:8080/app/models`.
 
-   # GPU de Nvidia:
-   docker run -ti --name local-ai -p 8080:8080 --gpus all localai/localai:latest-gpu-nvidia-cuda-12
+{{< image "top_5_local_llm_tools_and_models/localai_homepage.webp" "Página de inicio de LocalAI en localai.io" >}}
 
-   # Imagen para CPU y GPU (más pesada):
-   docker run -ti --name local-ai -p 8080:8080 localai/localai:latest
+*Captura: localai.io, octubre de 2026.*
 
-   # Imágenes AIO (descargan por adelantado un conjunto de modelos listos para usar)
-   docker run -ti --name local-ai -p 8080:8080 localai/localai:latest-aio-cpu
-   ```
+**Ideal para**: sustituir una dependencia de OpenAI en una aplicación que ya tienes.
 
-2. **Explora y descarga modelos** en `http://localhost:8080/browse/`
+### 7. TextGen (antes text-generation-webui)
 
-{{< image "top_5_local_llm_tools_and_models/local_ai.webp" "Navegador de modelos de LocalAI" >}}
+El text-generation-webui de oobabooga ahora se llama **{{< link href="https://github.com/oobabooga/textgen" >}}TextGen{{< /link >}}**, y la URL antigua redirige allí. Sigue siendo la aplicación más configurable de la lista, con modos de chat, cuaderno y completado directo, y control sobre cada ajuste de muestreo. Si te gusta trastear, lo vas a disfrutar. Las versiones portables son una aplicación de escritorio: descomprime y ejecuta `textgen` (`textgen.bat` en Windows). Para servir la interfaz web en tu red:
 
-**Ideal para**: desarrolladores que quieren sustituir una dependencia de OpenAI en una aplicación existente.
+```bash
+./textgen --listen
+```
 
-### 7. BlueQubit
+Los modelos se descargan de Hugging Face en la pestaña Model. Pero el proyecto se ha quedado parado. La ultima versión salió en mayo y nadie ha subido código desde junio, así que los nuevos tipos de modelo pueden tardar en llegar, o no llegar nunca.
 
-{{< link href="https://www.bluequbit.io/" >}}BlueQubit{{< /link >}} es la rareza de esta lista: es una plataforma de computación cuántica en la nube, no un ejecutor de LLMs locales. Está aquí porque el flujo de trabajo se parece. Si ya prototipas modelos en Python y Jupyter, BlueQubit te da ese mismo bucle para circuitos cuánticos sin comprar ni reservar hardware.
+{{< image "top_5_local_llm_tools_and_models/textgen.webp" "Página del repositorio oobabooga/textgen en GitHub, antes text-generation-webui" >}}
 
-Escribes los circuitos contra un SDK de Python y luego los ejecutas en un simulador o en backends cuánticos reales de varios proveedores. Habla Qiskit y Cirq, así que el código de circuitos que tengas se aprovecha casi tal cual.
+*Captura: github.com/oobabooga/textgen, octubre de 2026.*
 
-**Primeros pasos con BlueQubit:**
-
-1. **Crea una cuenta** en {{< link href="https://www.bluequbit.io/" >}}bluequbit.io{{< /link >}} con el plan gratuito
-2. **Instala el SDK**:
-   ```bash
-   pip install bluequbit
-   ```
-3. **Conéctate y ejecuta un circuito** en un simulador o en un backend de hardware disponible
-4. **Analiza e itera** desde tu notebook
-
-**Ideal para**: quien programa o investiga y quiere aprender computación cuántica sin gestionar hardware.
-
-*Conviene ser claro con la contrapartida*: aquí no se ejecuta nada en tu máquina, y la computación cuántica resuelve una clase de problema distinta a la de un LLM. Si has venido a este artículo a ejecutar un modelo de chat sin conexión, esta es afín, no un sustituto.
+**Ideal para**: quienes quieren controlar el muestreo y varios backends en una sola interfaz.
 
 ### Herramienta extra: Jan
 
-Jan es una aplicación de escritorio con forma de ChatGPT que funciona totalmente sin conexión, y es la más cuidada visualmente del grupo.
-
-**Características principales:**
-- Biblioteca de modelos con Llama, Gemma, Mistral y Qwen
-- Servidor de API compatible con OpenAI
-- Sistema de extensiones
-- También puede llamar a APIs remotas como Groq y OpenRouter cuando te interese
-
-**Primeros pasos con Jan:**
-
-1. **Instala Jan** desde {{< link href="https://jan.ai/" >}}jan.ai{{< /link >}} (Windows, macOS o Linux)
-2. **Abre la biblioteca de modelos** y elige uno que encaje con tu hardware
-3. **Empieza a chatear** y, si quieres, activa el servidor de API
+{{< link href="https://jan.ai/" >}}Jan{{< /link >}} es una aplicación de código abierto que se parece a ChatGPT y funciona por completo sin conexión en Windows, macOS y Linux. Si quieres una app de chat cuidada y de código abierto, es una buena elección. En Settings > Local API Server tienes un endpoint compatible con OpenAI en `http://127.0.0.1:1337/v1`, el mismo puerto que Atomic Chat, así que no ejecutes los dos servidores a la vez. Puedes añadir servidores MCP para usar herramientas, y modelos en la nube cuando los necesites. Los modelos locales ya no funcionan en los Mac con Intel.
 
 {{< image "top_5_local_llm_tools_and_models/jan.webp" "Interfaz de Jan AI" >}}
 
-**Ideal para**: quien busca una aplicación todo en uno y pulida que funcione en varias plataformas.
+**Ideal para**: una aplicación todo en uno, cuidada y de código abierto. Mira cómo {{< link href="/blog/self_host_local_ai_assistant_with_jan_and_pinggy/" >}}alojar Jan y acceder a él desde cualquier sitio{{< /link >}}.
 
-> **Relacionado**: aprende a {{< link href="/blog/self_host_local_ai_assistant_with_jan_and_pinggy/" >}}autoalojar Jan como asistente de IA{{< /link >}} y acceder a él desde cualquier sitio.
+## Acceder a tu modelo local desde otro dispositivo con Pinggy
 
-## Los mejores modelos que caben en 128 GB
+Todas las aplicaciones de arriba escuchan en localhost. Eso está bien en tu mesa, pero quizá quieras usar tu modelo desde el móvil, desde otra red, o compartirlo con un compañero. Un túnel de [Pinggy](https://pinggy.io/) da al puerto local una URL HTTPS pública con un solo comando SSH, y no necesitas instalar nada.
 
-Primero, la regla que gobierna todo lo que viene abajo: **los pesos cuantizados más la caché KV tienen que caber en la suma de RAM y VRAM**. Si el modelo se desborda a disco, el rendimiento se hunde. El contexto largo lo empeora, porque la caché KV crece con él, así que deja margen en lugar de elegir el archivo más grande que técnicamente entra.
+Ollama necesita una opción más. Rechaza las peticiones cuya cabecera `Host` no es local, así que un túnel normal recibe `403 Forbidden`. La opción `u:Host:` de Pinggy reescribe la cabecera antes de que la petición llegue a Ollama, y `k:` añade una clave para que los desconocidos que encuentren la URL no puedan usar tu GPU:
 
-Todas las cifras de memoria de abajo corresponden a cuantizaciones Dynamic de Unsloth en 4 bits salvo que se indique otra cosa, y se refieren al total de RAM más VRAM.
+```bash
+ssh -p 443 -R0:localhost:11434 free.pinggy.io "u:Host:localhost:11434" "k:change-me"
+```
 
-| Modelo | Parámetros (activos) | Memoria en 4 bits | Bueno para |
-|---|---|---|---|
-| Gemma 4 12B | 12B denso | 7-8 GB | Uso general en un portátil |
-| gpt-oss-20b | 20B MoE | 14 GB | Razonamiento, llamada a herramientas |
-| Gemma 4 26B-A4B | 26B (4B) | 16-18 GB | Multimodal y rápido |
-| Qwen3.6-27B | 27B denso | 18 GB | Calidad por GB |
-| Gemma 4 31B | 31B denso | 17-20 GB | El Gemma denso más potente |
-| Qwen3.6-35B-A3B | 35B (3B) | 23 GB | La mejor opción general |
-| Qwen3-Coder-Next | 80B (3B) | 46 GB | Programación agéntica |
-| Nemotron 3 Super | 120B (12B) | 64-72 GB | Razonamiento, contexto de 1M |
-| gpt-oss-120b | 120B MoE | 66 GB | Llamada a herramientas, Apache 2.0 |
-| Qwen3.5-122B-A10B | 122B (10B) | 70 GB | Uso general casi de frontera |
-| Mistral Medium 3.5 | 128B denso | 80 GB | Multimodal y multilingüe |
-| DeepSeek-V4-Flash | 284B (13B) | 110-135 GB (3 bits) | El techo de los 128 GB |
+No te saltes la clave. Ollama no tiene inicio de sesión propio, y {{< link href="https://www.rapid7.com/blog/post/tr-self-hosted-ai-renting-compute-exposed-servers/" >}}los investigadores de seguridad siguen encontrando{{< /link >}} miles de servidores de Ollama abiertos en internet, muchos de ellos ya usados por desconocidos.
 
-### 1. Qwen3.6 (27B y 35B-A3B)
+El comando muestra una URL HTTPS pública como `https://<random>.run.pinggy-free.link`. Llámala igual que la API local, con la clave en una cabecera `Authorization`. Las peticiones sin ella reciben `401`:
 
-Qwen3.6 de Alibaba es la recomendación por defecto para la mayoría de la gente con un equipo decente. Dos variantes: un denso de 27B y un modelo de mezcla de expertos de 35B con 3B de parámetros activos. El MoE es el más interesante, porque activar 3B de parámetros por token significa que genera casi a la velocidad de un modelo pequeño mientras contiene el conocimiento de 35B.
+```bash
+curl https://<random>.run.pinggy-free.link/api/chat \
+  -H "Authorization: Bearer change-me" \
+  -d '{"model": "qwen4:35b-a3b", "messages": [{"role": "user", "content": "hello"}], "stream": false}'
+```
 
-Ambos vienen con 256K de contexto en 201 idiomas, ampliable hacia 1M con YaRN. También hay compilaciones MTP (predicción multitoken) que cambian aproximadamente 1 GB de memoria extra por menos latencia.
+Para LM Studio, Jan o Atomic Chat, usa el puerto `1234` o `1337` en los dos sitios, y para Strata o LocalAI usa `8080`. Los túneles gratuitos duran 60 minutos y reciben una URL nueva cada vez. Un [token de Pinggy Pro](https://dashboard.pinggy.io) quita el límite de tiempo y te da una URL fija. Nuestra guía para {{< link href="/blog/how_to_easily_share_ollama_api_and_open_webui_online/" >}}compartir la API de Ollama y Open WebUI{{< /link >}} va más allá.
 
-{{< image "top_5_local_llm_tools_and_models/qwen.webp" "Resumen del modelo Qwen3.6" >}}
+## Qué modelo cabe en tu memoria
 
-- **Memoria**: el 27B necesita 18 GB en 4 bits y 30 GB en 8 bits. El 35B-A3B necesita 23 GB en 4 bits y 38 GB en 8 bits
-- **Licencia**: Apache 2.0
-- **GGUFs de Unsloth**: {{< link href="https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF" >}}Qwen3.6-35B-A3B-GGUF{{< /link >}} y {{< link href="https://huggingface.co/unsloth/Qwen3.6-27B-GGUF" >}}Qwen3.6-27B-GGUF{{< /link >}}
-- **Para Macs**: {{< link href="https://huggingface.co/unsloth/Qwen3.6-27B-UD-MLX-4bit" >}}Qwen3.6-27B-UD-MLX-4bit{{< /link >}} funciona con el motor MLX
-- **Guía**: {{< link href="https://unsloth.ai/docs/models/qwen3.6" >}}guía de Qwen3.6 de Unsloth{{< /link >}}
-- **Compatible con**: LM Studio, Unsloth, Ollama, text-generation-webui, Jan
+Empieza por la memoria que tienes, no por una clasificación. Aquí tienes una guía rápida:
 
-### 2. Gemma 4 (12B, 26B-A4B y 31B)
+- **8 GB:** Nanbeige4.3-3B o el pequeño Gemma 4 E4B, en LM Studio.
+- **16 GB:** Gemma 4 12B, para chatear con imágenes y audio.
+- **Tarjeta gráfica de 24 GB:** Qwen3.8-27B o Inkling 2 Mini, un Flint 1.1 de 3 bits para programar, o Nemotron 3.5 Bolt.
+- **32 GB:** Qwen4-35B-A3B, el mejor para todo, en LM Studio o Unsloth.
+- **64 GB:** Qwen3-Coder-Next para programar. Con una tarjeta gráfica de 12 GB o más, Strata también ejecuta Qwen3.8-Flash-Next a 2 o 3 bits.
+- **128 GB:** Qwen3.8-Flash-Next a 4 bits para la mejor calidad, gpt-oss-120b para llamadas a herramientas, Nemotron 3.5 Super VL para imágenes y vídeo, y GLM-5.3-Flash a 2 bits como techo.
 
-La familia Gemma 4 de Google es la mejor opción por debajo de 20 GB, y el 12B en particular es el modelo que le pasarías a alguien con un portátil de 16 GB. La arquitectura merece un apunte: no hay codificadores multimodales separados. La visión pasa por una única multiplicación de matrices y el audio en bruto se proyecta al mismo espacio que los tokens de texto, y ambos alimentan directamente al backbone del LLM.
+Descarga primero `UD-Q4_K_XL`, baja solo si no cabe y quédate en `UD-Q2_K_XL` o más para todo lo que llame a herramientas. Para comprobar si cabe en Ollama, carga el modelo y ejecuta `ollama ps`. La columna PROCESSOR muestra si funciona entero en la GPU o en parte en la memoria del sistema. Si está repartido, un archivo más pequeño o un contexto más corto suele ser más rápido.
 
-El 26B-A4B es un MoE que activa 4B de parámetros por token, y por eso se siente más ágil de lo que sugiere su tamaño. El 31B es el miembro denso más potente. El contexto es de 128K en los modelos E2B/E4B pensados para el edge y de 256K en el resto.
+Si vas a comprar hardware para 128 GB, tienes varias opciones: un Mac Studio o MacBook Pro con M5 Max, la DGX Spark de NVIDIA o los nuevos {{< link href="https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now/" >}}equipos de sobremesa RTX Spark{{< /link >}}, o un mini PC con Ryzen AI MAX+ 395. El M5 Ultra de Apple se salta los 128 GB y pasa directamente de 96 GB a 256 GB.
 
-Google también publica versiones QAT, y Unsloth las replica, así que puedes compararlas directamente con sus compilaciones Dynamic.
+## Por dónde empezar
 
-{{< image "top_5_local_llm_tools_and_models/gemma.webp" "Resumen del modelo Gemma 4" >}}
-
-- **Memoria**: el 12B necesita 7-8 GB en 4 bits. El 26B-A4B necesita 16-18 GB. El 31B necesita 17-20 GB
-- **Licencia**: términos de uso de Gemma
-- **GGUFs de Unsloth**: {{< link href="https://huggingface.co/unsloth/gemma-4-12b-it-GGUF" >}}12B{{< /link >}}, {{< link href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF" >}}26B-A4B{{< /link >}}, {{< link href="https://huggingface.co/unsloth/gemma-4-31B-it-GGUF" >}}31B{{< /link >}}, {{< link href="https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF" >}}E4B{{< /link >}} para dispositivos edge
-- **Versiones QAT**: {{< link href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF" >}}gemma-4-26B-A4B-it-qat-GGUF{{< /link >}}
-- **Guía**: {{< link href="https://unsloth.ai/docs/models/gemma-4" >}}guía de Gemma 4 de Unsloth{{< /link >}}
-- **Compatible con**: LM Studio, Unsloth, Ollama, text-generation-webui, Jan
-
-### 3. Qwen3-Coder-Next
-
-Si vas a ejecutar un modelo local para programar, este es el bueno. 80B en total con 3B activos, 262K de contexto nativo, y está construido específicamente para programación agéntica en lugar de ser un modelo general al que se le da bien escribir código.
-
-Aquí el número de parámetros activos importa más que en ningún otro sitio, porque los bucles de programación agéntica están limitados por el rendimiento. La documentación de Unsloth lo sitúa en más de 20 tokens/s cuando la cuantización cabe entera en memoria, cosa que ocurre con margen de sobra en 128 GB.
-
-- **Memoria**: 46 GB en 4 bits, 85 GB en 8 bits
-- **GGUF de Unsloth**: {{< link href="https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF" >}}Qwen3-Coder-Next-GGUF{{< /link >}}
-- **Guía**: {{< link href="https://unsloth.ai/docs/models/qwen3-coder-next" >}}guía de Qwen3-Coder-Next de Unsloth{{< /link >}}
-- **Compatible con**: LM Studio, Unsloth, Ollama, llama.cpp, vLLM
-
-### 4. gpt-oss (20B y 120B)
-
-Los modelos de pesos abiertos de OpenAI son Apache 2.0, nativos en MXFP4, y siguen estando entre los mejores disponibles para llamada a herramientas y razonamiento estructurado. El 120B es el punto dulce en un equipo de 128 GB: unos 66 GB de memoria para más de 6 tokens/s, lo que deja bastante sitio para el contexto.
-
-El 20B es mejor opción si compartes el equipo con cualquier otra cosa, con unos 14 GB.
-
-{{< image "top_5_local_llm_tools_and_models/openai.webp" "Modelos gpt-oss de OpenAI" >}}
-
-- **Memoria**: el 20B necesita 14 GB, el 120B necesita 66 GB
-- **Contexto**: 128K en ambos
-- **Licencia**: Apache 2.0
-- **GGUFs de Unsloth**: {{< link href="https://huggingface.co/unsloth/gpt-oss-120b-GGUF" >}}gpt-oss-120b-GGUF{{< /link >}} y {{< link href="https://huggingface.co/unsloth/gpt-oss-20b-GGUF" >}}gpt-oss-20b-GGUF{{< /link >}}
-- **Guía**: {{< link href="https://unsloth.ai/docs/models/gpt-oss-how-to-run-and-fine-tune" >}}guía de gpt-oss de Unsloth{{< /link >}}
-- **Compatible con**: LM Studio, Unsloth, Ollama, LocalAI, llama.cpp
-
-### 5. NVIDIA Nemotron 3 (Nano, Super y Ultra)
-
-La línea Nemotron 3 de NVIDIA es una familia MoE de razonamiento híbrido con una ventana de contexto de 1 millón de tokens. **Nemotron-3-Super-120B-A12B** es el que encaja en un presupuesto de 128 GB: 120B en total, 12B activos y 64-72 GB en 4 bits. Los 12B activos lo hacen más pesado por token que gpt-oss-120b, pero puntúa bien en AIME 2025, Terminal Bench y SWE-Bench Verified.
-
-**Nemotron-3-Nano-30B-A3B** es el hermano pequeño si quieres el mismo comportamiento en un portátil. Nemotron-3-Ultra-550B-A55B existe, pero queda muy por encima de los 128 GB.
-
-{{< image "top_5_local_llm_tools_and_models/nvidia.webp" "Página del modelo Nemotron de NVIDIA" >}}
-
-- **Memoria**: el Super necesita 64-72 GB en 4 bits y 128 GB en 8 bits. El Nano 30B-A3B es mucho más pequeño
-- **Licencia**: NVIDIA Open Model License (no es Apache, revisa las condiciones para uso comercial)
-- **GGUFs de Unsloth**: {{< link href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF" >}}Super 120B-A12B{{< /link >}} y {{< link href="https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF" >}}Nano 30B-A3B{{< /link >}}
-- **Guía**: {{< link href="https://unsloth.ai/docs/models/nemotron-3/nemotron-3-super" >}}guía de Nemotron 3 Super de Unsloth{{< /link >}}
-- **Compatible con**: LM Studio, Unsloth, Ollama, vLLM, SGLang, llama.cpp
-
-### 6. Qwen3.5-122B-A10B
-
-El Qwen3.5 grande se queda justo por debajo de la línea de los 128 GB, con 70 GB en 4 bits, o 60 GB en 3 bits si quieres más sitio para el contexto. 122B en total, 10B activos, 256K de contexto. La familia Qwen3.5 es inusualmente amplia, va de 0,8B hasta 397B, así que es fácil prototipar con uno pequeño e ir subiendo.
-
-Ojo: la variante 397B-A17B necesita 214 GB en 4 bits, así que queda fuera de alcance aquí.
-
-- **Memoria**: 60 GB en 3 bits, 70 GB en 4 bits, 106 GB en 6 bits
-- **Licencia**: Apache 2.0
-- **GGUF de Unsloth**: {{< link href="https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF" >}}Qwen3.5-122B-A10B-GGUF{{< /link >}}
-- **Guía**: {{< link href="https://unsloth.ai/docs/models/qwen3.5" >}}guía de Qwen3.5 de Unsloth{{< /link >}}
-- **Compatible con**: LM Studio, Unsloth, Ollama, LocalAI, Jan
-
-### 7. Mistral Medium 3.5 128B
-
-El único modelo grande **denso** de esta lista. Mistral Medium 3.5 es un modelo denso de 128B, multimodal y de razonamiento híbrido, con una ventana de contexto de 256K, y necesita 80 GB en 4 bits o 64 GB en 3 bits.
-
-Denso significa que todos los parámetros se ejecutan para cada token, así que es más lento que un MoE con una huella de memoria parecida. A cambio ganas consistencia: los modelos densos tienden a degradarse con más elegancia en tareas que se salen de aquello para lo que se ajustó el enrutado del MoE.
-
-{{< image "top_5_local_llm_tools_and_models/mistral.webp" "Resumen del modelo Mistral" >}}
-
-- **Memoria**: 64 GB en 3 bits, 80 GB en 4 bits, 128-170 GB en 8 bits
-- **GGUF de Unsloth**: {{< link href="https://huggingface.co/unsloth/Mistral-Medium-3.5-128B-GGUF" >}}Mistral-Medium-3.5-128B-GGUF{{< /link >}}
-- **Guía**: {{< link href="https://unsloth.ai/docs/models/mistral-3.5" >}}guía de Mistral 3.5 de Unsloth{{< /link >}}
-- **Compatible con**: LM Studio, Unsloth, Ollama, vLLM, llama.cpp
-
-### 8. DeepSeek-V4-Flash
-
-Este es el techo. DeepSeek-V4-Flash-0731 tiene 284B en total con 13B activos y una ventana de contexto de 1M, y no cabe en 4 bits (eso pide 162 GB). En **3 bits** (`UD-IQ3_XXS`) se queda en 103 GB de disco y 110-135 GB de memoria, que es justo el caso para el que se construyó la cuantización dinámica de Unsloth: a 3 bits, la cuantización uniforme se desmorona, y repartir bits por capa marca la diferencia entre un modelo usable y uno roto.
-
-El propio tutorial de Unsloth para este modelo usa la cuantización de 3 bits precisamente porque cabe en un equipo de 128 GB. Cuenta con al menos 110 GB de memoria libre de verdad y no esperes ejecutar mucho más a la vez.
-
-{{< image "top_5_local_llm_tools_and_models/deepseek.webp" "Página del modelo DeepSeek" >}}
-
-- **Memoria**: 92 GB en 1 bit, 102 GB en 2 bits, 110-135 GB en 3 bits, 162 GB en 4 bits
-- **GGUF de Unsloth**: {{< link href="https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF" >}}DeepSeek-V4-Flash-0731-GGUF{{< /link >}}
-- **Guía**: {{< link href="https://unsloth.ai/docs/models/deepseek-v4" >}}guía de DeepSeek-V4 de Unsloth{{< /link >}}
-- **Compatible con**: LM Studio, Unsloth, llama.cpp, vLLM, SGLang
-
-### Lo que no cabe en 128 GB
-
-Vale la pena decirlo claro, porque son los modelos que copan los titulares:
-
-- **GLM-5.2** (744B totales, 40B activos) necesita 223 GB incluso en 1 bit. La versión de 2 bits cabe en un Mac de 256 GB, no en uno de 128 GB. {{< link href="https://huggingface.co/unsloth/GLM-5.2-GGUF" >}}GGUF{{< /link >}}
-- **Kimi K2.6 y K3** están en la clase del billón de parámetros. {{< link href="https://huggingface.co/unsloth/Kimi-K2.6-GGUF" >}}GGUF{{< /link >}}
-- **DeepSeek-V4-Pro** tiene 1,6 billones de parámetros totales con 49B activos
-- **Nemotron-3-Ultra-550B-A55B** y **Qwen3.5-397B-A17B** (214 GB en 4 bits) quedan fuera los dos
-- **MiniMax M3** también está por encima de la línea. {{< link href="https://huggingface.co/unsloth/MiniMax-M3-GGUF" >}}GGUF{{< /link >}}
-
-Si quieres ejecutar estos, las opciones prácticas son un Mac Studio de 256 GB o 512 GB, un servidor con varias GPUs, o descargar los expertos del MoE a disco, que funciona pero es lo bastante lento como para que no lo disfrutes.
-
-> **Relacionado**: ¿quieres ejecutar modelos de DeepSeek en concreto? Echa un vistazo a nuestra guía sobre {{< link href="/blog/run_deepseek_locally/" >}}cómo ejecutar DeepSeek en local{{< /link >}}.
-
-## Conclusión
-
-El panorama práctico en 2026: instala **LM Studio** si quieres el camino más corto, usa los **GGUF Dynamic de Unsloth** con el ejecutor que acabes eligiendo, y tira de **Ollama** cuando vayas a automatizar.
-
-En cuanto a los modelos, el presupuesto de memoria decide más que la tabla de clasificación. Con 16 GB, Gemma 4 12B es un asistente sinceramente bueno. Con 32 GB, Qwen3.6-35B-A3B es el mejor modelo general que puede ejecutar la mayoría. Con 128 GB, gpt-oss-120b y Nemotron 3 Super van cómodos, Qwen3-Coder-Next se encarga de la programación agéntica, y DeepSeek-V4-Flash en 3 bits es lo más grande que va a entrar.
-
-Los modelos de pesos abiertos de frontera (GLM-5.2, Kimi K3, DeepSeek-V4-Pro) siguen fuera del alcance de una sola máquina de 128 GB, y fingir lo contrario es como se acaba con un modelo paginando contra el SSD a dos tokens por segundo. La distancia entre «el mejor modelo abierto» y «el mejor modelo abierto que puedo ejecutar de verdad» es real, pero con 128 GB es más corta que nunca.
+Para la mayoría de la gente bastan tres piezas: LM Studio como aplicación, un archivo `UD-Q4_K_XL` de Unsloth como modelo, y Ollama cuando quieras usarlo desde scripts. Si tienes 32 GB, empieza con Qwen4-35B-A3B. Si quieres una ventana de chat privada sin configurar nada, prueba Atomic Chat o Jan, y si tienes un PC gaming y quieres un modelo mucho más grande, prueba Strata. Salen modelos nuevos cada mes, así que prueba tus propias instrucciones con dos de ellos y despues quédate con el que más te convenza. Si sobre todo quieres un modelo para programar, nuestra guía de los {{< link href="/blog/best_open_source_self_hosted_llms_for_coding/" >}}mejores LLMs de código abierto para programar en tu propio servidor{{< /link >}} los ordena según el hardware que necesita cada uno.
