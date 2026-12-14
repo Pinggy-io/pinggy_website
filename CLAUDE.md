@@ -179,6 +179,36 @@ only the image must still know what it shows and which topic it belongs to.
   `Text` item is the proposed standalone title, and the second is its sub
   line when one is needed.
 
+### Screenshots
+
+Every blog post shows the real product, not only drawn diagrams. A post
+that uses a Pinggy service (tunnels, Pinggy Devices, the dashboard, the CLI)
+without real screenshots of it is not finished. Screenshots have been
+forgotten before; check this list every time you write or update a post.
+
+- **Reuse existing screenshots first.** Before capturing or drawing
+  anything, look in three places: the Pinggy docs page for the feature
+  (`static/doc_img/<feature>/`, live at `https://pinggy.io/docs/...`), the
+  website's own assets (`static/assets/`, such as the `/remote-terminal/`
+  page), and posts on the same topic from the last two weeks
+  (`assets/images/<slug>/`). Reuse any that show what a section needs.
+  Copy the file into the post's own `assets/images/<slug>/` folder, because
+  `{{< image >}}` only resolves files under `assets/images/`. Screenshots
+  taken from public pinggy.io pages need no blurring.
+- **Capture what is missing.** When nothing fits, take a real screenshot:
+  the dashboard page, the app running in the browser, the result the
+  reader should see. On captures from a real account, crop or replace
+  emails, tokens, device IDs and dates, and check the token is gone from
+  the image, not just from the page.
+- **Each how-to step with a visible result gets one.** Adding a device,
+  the device showing Online, the terminal or page the reader ends up on.
+  Commands and terminal output still go in code blocks.
+- **Banners use real assets when they exist:** a real screenshot of the
+  product doing the job and a real photo or render of the hardware (a
+  Raspberry Pi, a router), not drawn mockups of them.
+- **On updates, keep the post's original screenshots** and add new ones
+  beside them where a section has none.
+
 ### Tags
 
 Tags are a navigation taxonomy, not an SEO keyword field. Every distinct tag
