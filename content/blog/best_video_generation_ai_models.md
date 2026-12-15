@@ -45,10 +45,10 @@ The picks below are dated to October 12, 2026. The summer changed a lot: Alibaba
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">30s with audio; 30 images + 10 clips + 10 audio references</td>
 </tr>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://higgsfield.ai/" target="_blank">Higgsfield (multi-model platform)</a></strong></td>
-  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">The top models in one app, cinematic camera control</td>
-  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Free plan; paid from $19/mo</td>
-  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Wan 3.0, Seedance 2.5, Kling 4.0, Veo 3.1 and 45s HappyWan on one credit balance; Cinema Studio 4.0</td>
+  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://higgsfield.ai/" target="_blank">Higgsfield (AI platform for creative and video production)</a></strong></td>
+  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Cinematic camera control and long scenes with sound</td>
+  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Free plan; paid prices vary by region (<a href="https://higgsfield.ai/pricing" target="_blank">pricing page</a>)</td>
+  <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Cinema Studio 4.0 camera and lighting controls; 45s HappyWan clips with native audio</td>
 </tr>
 <tr>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://ai.google.dev/gemini-api/docs/video" target="_blank">Google Gemini Omni Flash / Veo 3.1</a></strong></td>
@@ -116,7 +116,7 @@ The picks below are dated to October 12, 2026. The summer changed a lot: Alibaba
 {{% tldr %}}
 
 1. **Best overall: <a href="https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide" target="_blank">Wan 3.0</a>** (Alibaba) - #1 on Artificial Analysis text-to-video, 30-second clips with native audio, API only at $0.05-$0.20/sec. <a href="https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5" target="_blank">Seedance 2.5</a> is the closest rival, with 30-second clips and up to 30 image references.
-2. **All the top models in one app:** <a href="https://higgsfield.ai/" target="_blank">Higgsfield</a> runs Wan 3.0, Seedance 2.5, Kling 4.0 and Veo 3.1 on one credit balance, adds Alibaba's new 45-second HappyWan, and wraps them in Cinema Studio's camera and lighting controls. Paid plans start at $19/month.
+2. **Cinematic camera control and long scenes:** <a href="https://higgsfield.ai/" target="_blank">Higgsfield</a> pairs Cinema Studio 4.0's camera and lighting controls with Alibaba's new HappyWan for 45-second clips with sound, and also runs Wan 3.0, Seedance 2.5, Kling 4.0 and Veo 3.1.
 3. **Pick by job, not rank:** <a href="https://ai.google.dev/gemini-api/docs/video" target="_blank">Gemini Omni Flash and Veo 3.1</a> for Google's ecosystem and 4K, <a href="https://kling.ai/" target="_blank">Kling 3.0</a> for short social clips (Kling 4.0 lands in October), <a href="https://runwayml.com/product" target="_blank">Runway Gen-4.5</a> for editing tools, <a href="https://lumalabs.ai/news/introducing-ray-3-2" target="_blank">Luma Ray3.2</a> for HDR, and <a href="https://www.alibabacloud.com/blog/happyhorse-gets-stronger-motion-expressiveness-higher-generation-consistency-and-enhanced-visual-quality_603293" target="_blank">HappyHorse 1.1</a> for image-to-video.
 4. **Best open weights:** <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3" target="_blank">MiniMax H3</a> (#4 overall, but its license excludes the US, EU, UK, and South Korea) and <a href="https://github.com/Lightricks/LTX-2" target="_blank">LTX-2.5</a> (4K with audio, runs from 12GB of VRAM, free under $10M revenue). For Apache 2.0, use <a href="https://github.com/Wan-Video/Wan2.2" target="_blank">Wan 2.2</a>; for one consumer GPU, <a href="https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5" target="_blank">HunyuanVideo 1.5</a>.
 5. **Making ads, not shots?** The <a href="https://www.renderforest.com/ai-ad-generator" target="_blank">Renderforest AI ad generator</a> turns a prompt into a finished ad with your brand kit.
@@ -138,7 +138,7 @@ The interesting axis is no longer resolution - every serious model does 1080p, a
 
 ### The hosted models worth paying for
 
-Ordered roughly by current Artificial Analysis position with practical capability mixed in. Pricing varies by an order of magnitude across these. Two entries aren't foundation models and don't appear on the leaderboard: Higgsfield, a platform that runs many of these models in one app, and Renderforest, an ad-building tool. They're included because they solve jobs the models alone don't.
+Ordered roughly by current Artificial Analysis position with practical capability mixed in. Pricing varies by an order of magnitude across these. Two entries aren't foundation models and don't appear on the leaderboard: Higgsfield, an AI platform for creative and video production, and Renderforest, an ad-building tool. They're included because they solve jobs the models alone don't.
 
 #### 1. Wan 3.0 (Alibaba)
 
@@ -182,30 +182,32 @@ To call it from code without signing up for ByteDance's own developer platform, 
 
 Usage-based on BytePlus ModelArk, and bundled into Jimeng and Doubao subscriptions in China. ByteDance doesn't publish a single Western price sheet, so check the console for your region.
 
-#### 3. Higgsfield (multi-model video platform)
+#### 3. Higgsfield (AI platform for creative and video production)
 
 {{< image "best_video_generation_ai_models/higgsfield_cinema_studio.webp" "Higgsfield Cinema Studio 4.0 prompt box with references, film setup, camera, color palette and lighting controls" >}}
 
-{{< link href="https://higgsfield.ai/" >}}Higgsfield{{< /link >}} doesn't train a general video model of its own, so it isn't on the Artificial Analysis board. It's here because it's the easiest way to use the models that are. Its {{< link href="https://higgsfield.ai/create/video" >}}video generator{{< /link >}} puts Wan 3.0, Seedance 2.5, Kling 4.0, Veo 3.1, Gemini Omni Flash, MiniMax H3 and MAGI-2 behind one account and one credit balance. That matters more than it sounds for this list. The #1 model is API-only on Alibaba Cloud and the #2 model's API lives on BytePlus, so comparing the top two directly means setting up two cloud consoles before you've rendered a single frame. On Higgsfield it's a dropdown.
+{{< link href="https://higgsfield.ai/" >}}Higgsfield{{< /link >}} is an AI platform for creative and video production, built around its own studio tools. The main one is Cinema Studio 4.0 (in the screenshot). It wraps generation in film-style controls for camera, film setup, color palette and lighting, with 30+ camera movement presets and up to 50 references per generation so a character stays the same across a sequence. If you're making a short film or a music video and want a specific camera move, you pick it from the presets instead of hoping the prompt gets it right.
 
-It also gets new models early. Alibaba's newest video model, {{< link href="https://higgsfield.ai/happy-wan" >}}HappyWan{{< /link >}}, went live on Higgsfield in December 2026 after anonymous testing on Higgsfield Arena under the code name "Black Falcon". It generates 2 to 45 seconds per clip, the longest single generation of any model in this list, at up to 1080p with native audio, and takes up to 50 images, 10 videos and 10 audio clips as references.
+For long scenes, Higgsfield runs {{< link href="https://higgsfield.ai/happy-wan" >}}HappyWan{{< /link >}}, Alibaba's newest video model, which went live on Higgsfield in December 2026 after anonymous testing on Higgsfield Arena under the code name "Black Falcon". It generates 2 to 45 seconds per clip, the longest single generation of any model in this list, at up to 1080p with native audio, and takes up to 50 images, 10 videos and 10 audio clips as references. A 45-second take can hold a whole scene with dialogue, where most models here would need several clips stitched together.
 
-On top of the models sit Higgsfield's own tools. Cinema Studio 4.0 (in the screenshot) wraps generation in film-style controls for camera, film setup, color palette and lighting, with 30+ camera movement presets and up to 50 references per generation so a character stays the same across a sequence. Genjutsu, launched in August, works on footage you already have: Motion Transfer keeps the movement of a 4-30 second clip and rebuilds the character or scene around it, and Object Swap replaces one element while leaving teh rest of the shot alone. There's also an upscaler, a video extender, face swap and background removal, plus an MCP connector and a CLI, so an agent like Claude can generate clips from a chat or a script. Founded by former Snap executive Alex Mashrabov, Higgsfield said it had more than 30 million users when it raised a $400 million Series B in August 2026.
+Genjutsu, launched in August, works on footage you already have: Motion Transfer keeps the movement of a 4-30 second clip and rebuilds the character or scene around it, and Object Swap replaces one element while leaving teh rest of the shot alone. {{< link href="https://higgsfield.ai/blog/new-marketing-studio-higgsfield" >}}Marketing Studio{{< /link >}} is for ads and product content. You upload a product image or paste a product page link, connect your brand, pick a template, and get back product shots, ads, marketplace images, posters, UGC-style videos or motion clips. If you need a batch of ads for a product launch or listing images for an online store, this is the part of Higgsfield to try.
 
-The thing to plan around is credits. Every generation draws from one balance, and models burn it at very different rates: the 5-second 1080p Cinema Studio shot in the screenshot costs 80 credits, so the Plus plan's 1,200 monthly credits cover about 15 of them. The "unlimited" offers are per model, run for a set period (7 to 365 days depending on the offer), and only work on the website, not through MCP or the CLI. If you only ever call one model from code, its own API is the more direct route. Higgsfield pays off when you switch between models or want the studio tools on top.
+There's also an upscaler, a video extender, face swap and background removal, plus an MCP connector and a CLI, so an agent like Claude can generate clips from a chat or a script. And the {{< link href="https://higgsfield.ai/create/video" >}}video generator{{< /link >}} runs Wan 3.0, Seedance 2.5, Kling 4.0, Veo 3.1, Gemini Omni Flash, MiniMax H3 and MAGI-2 too, so you can compare the two top-ranked models without setting up Alibaba Cloud and BytePlus accounts. Founded by former Snap executive Alex Mashrabov, Higgsfield raised a $400 million Series B in August 2026 and says it now has more than 40 million users.
+
+Plan around credits. Every generation draws from one balance, and models and settings burn it at very different rates, so check the credit cost Higgsfield shows before you start a long clip. The "unlimited" offers are per model, run for a set period (7 to 365 days depending on the offer), and only work on the website, not through MCP or the CLI. If you only ever call one model from code, its own API is the more direct route. Higgsfield pays off when you want the studio tools or switch between models.
 
 **Key Features of Higgsfield**:
 
-- **One account for the top hosted models** - Wan 3.0, Seedance 2.5, Kling 4.0, Veo 3.1, Gemini Omni Flash, MiniMax H3 and MAGI-2
-- **HappyWan** - Alibaba's newest model, 2-45 second clips with native audio, up to 1080p
 - **Cinema Studio 4.0** - camera, film setup, color palette and lighting controls, 30+ camera movement presets, 50 references
+- **HappyWan** - Alibaba's newest model, 2-45 second clips with native audio, up to 1080p
 - **Genjutsu** - Motion Transfer and Object Swap on existing 4-30 second clips
+- **Marketing Studio** - product shots, ads, marketplace images, posters and UGC-style videos from a product image or link
 - **Video apps** - upscaler, extender, face swap, background removal
 - **MCP connector and CLI** - generate from Claude or a script
 
 **Higgsfield Pricing**:
 
-The free plan has no monthly credits and access to selected models, one generation at a time. Starter is $19/month for 270 credits, Plus is $59/month ($35/month billed annually) for 1,200 credits, and Ultra starts at $129/month ($59/month billed annually) for 3,000 credits, with 6,000- and 9,000-credit tiers above it. Team plans start at $45 per seat per month billed annually. These are the December 2026 prices from {{< link href="https://higgsfield.ai/pricing" >}}Higgsfield's pricing page{{< /link >}}, which runs frequent discounts, so check the current offer before you buy.
+The free plan has no monthly credits and gives access to selected models, one generation at a time. Paid plan prices differ by region, so check {{< link href="https://higgsfield.ai/pricing" >}}Higgsfield's pricing page{{< /link >}} for the plans offered where you are.
 
 #### 4. Google Gemini Omni Flash and Veo 3.1
 
@@ -499,7 +501,7 @@ What makes invideo stand out is its beginner-friendly interface and fast workflo
 Practical notes from running the same prompts across these models:
 
 - **Pick by output shape first, leaderboard position second.** For 30-second single takes, Wan 3.0 or Seedance 2.5. For short social verticals in many languages, Kling or MiniMax H3. For HDR finishing, Luma Ray3.2 (or Runway's Ruby on someone else's clip). For editing footage you already have, Runway Aleph 2, Luma Ray3 Modify, or Omni Flash. The "best" model is the one whose default output already matches what you need.
-- **Test against your real prompts, not demo reels.** Vendor demo clips are cherry-picked. Most of these have free tiers or cheap per-second APIs; spend an hour running your prompts on three or four and judge the median, not the highlight reel. A multi-model app like Higgsfield turns that into one tab instead of four sign-ups.
+- **Test against your real prompts, not demo reels.** Vendor demo clips are cherry-picked. Most of these have free tiers or cheap per-second APIs; spend an hour running your prompts on three or four and judge the median, not the highlight reel. Higgsfield runs several of them, so that's one tab instead of four sign-ups.
 - **Don't over-index on the leaderboard.** Artificial Analysis Elo moves week to week, and the September rebuild reset every number. Wan 3.0 leads today, but Runway has the deepest editing toolkit, Luma is built around HDR, and the open-weight picks are the only ones you can run on your own hardware. Position #1 isn't always the right pick.
 - **Plan for stitching, less often.** Wan 3.0 and Seedance 2.5 reach 30 seconds, Ray3.2 and LTX-2.5 reach 20, and most others cap at 8-15 seconds. Anything longer is still stitched or extended, and several models (Seedance 2.5, LTX-2.5, Omni Flash) now have built-in extension.
 - **If you're shipping commercially, read the license.** Wan 2.2 and MAGI-2 are Apache 2.0. LTX-2.5 is free only under $10M annual revenue. HunyuanVideo 1.5 excludes the EU, UK, and South Korea. MiniMax H3 excludes the US, EU, UK, and South Korea. Hosted models all have their own terms, and Veo adds a SynthID watermark to every output.
