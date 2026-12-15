@@ -98,7 +98,7 @@ A few levers that actually move the needle:
 
 - **Proximity of compute to data.** Put inference next to where the data already sits instead of three regions away, and round-trip time drops, sometimes a lot.
 - **Colocation.** Equinix and Digital Realty rent out space where private AI infrastructure sits right next to core systems, with fast links out to the big public clouds when needed.
-- **Network architecture.** Dedicated interconnects instead of the public internet cut jitter, and jitter often matters more than raw bandwidth for AI inference.
+- **Network architecture.** Dedicated interconnects instead of the public internet cut jitter, and jitter often matters more than raw bandwidth for {{< link href="https://neysa.ai/blog/what-is-ai-inference/" >}}AI inference{{< /link >}}.
 - **Edge inference.** Not every request needs the central cluster. Push lightweight inference closer to the point of use, and the milliseconds add up fast at scale.
 
 Obvious enough once it's laid out like that. Yet plenty of AI deployments still get built around whichever region happened to be cheapest that quarter.
