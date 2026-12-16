@@ -1,13 +1,13 @@
 ---
 title: "How to Access a Raspberry Pi Remotely From Any Browser"
-description: "With Pinggy Devices, we can open a terminal on a Raspberry Pi from any browser after running one install command on it, without port forwarding, an SSH server or a public IP. One more command keeps the Pi reachable after every reboot."
+description: "With Pinggy Devices, we can open a terminal on a Raspberry Pi and download or upload its files from any browser after running one install command on it, without port forwarding, an SSH server or a public IP. One more command keeps the Pi reachable after every reboot."
 date: 2026-12-12T10:00:00+05:30
-lastmod: 2026-12-12T10:00:00+05:30
+lastmod: 2026-12-15T10:00:00+05:30
 draft: false
 eyebrow: "Raspberry Pi"
 tags: ["raspberry pi", "remote access", "terminal", "ssh", "iot"]
 og_image: "images/access_raspberry_pi_remotely_from_browser/access_raspberry_pi_remotely_from_browser_banner.webp"
-schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJIb3dUbyIsCiAgIm5hbWUiOiAiSG93IHRvIEFjY2VzcyBhIFJhc3BiZXJyeSBQaSBSZW1vdGVseSBGcm9tIEFueSBCcm93c2VyIiwKICAiZGVzY3JpcHRpb24iOiAiV2l0aCBQaW5nZ3kgRGV2aWNlcywgd2UgY2FuIG9wZW4gYSB0ZXJtaW5hbCBvbiBhIFJhc3BiZXJyeSBQaSBmcm9tIGFueSBicm93c2VyIGFmdGVyIHJ1bm5pbmcgb25lIGluc3RhbGwgY29tbWFuZCBvbiBpdCwgd2l0aG91dCBwb3J0IGZvcndhcmRpbmcsIGFuIFNTSCBzZXJ2ZXIgb3IgYSBwdWJsaWMgSVAuIE9uZSBtb3JlIGNvbW1hbmQga2VlcHMgdGhlIFBpIHJlYWNoYWJsZSBhZnRlciBldmVyeSByZWJvb3QuIiwKICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2FjY2Vzc19yYXNwYmVycnlfcGlfcmVtb3RlbHlfZnJvbV9icm93c2VyL2FjY2Vzc19yYXNwYmVycnlfcGlfcmVtb3RlbHlfZnJvbV9icm93c2VyX2Jhbm5lci53ZWJwIiwKICAiZGF0ZU1vZGlmaWVkIjogIjIwMjYtMTItMTJUMTA6MDA6MDArMDU6MzAiLAogICJzdXBwbHkiOiBbCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N1cHBseSIsCiAgICAgICJuYW1lIjogIlJhc3BiZXJyeSBQaSAzLCA0LCA1LCA0MDAsIDUwMCBvciBaZXJvIDIgVyBydW5uaW5nIDY0LWJpdCBSYXNwYmVycnkgUGkgT1MiCiAgICB9CiAgXSwKICAidG9vbCI6IFsKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvVG9vbCIsCiAgICAgICJuYW1lIjogIlBpbmdneSBhY2NvdW50IgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvVG9vbCIsCiAgICAgICJuYW1lIjogIkFueSB3ZWIgYnJvd3NlciIKICAgIH0KICBdLAogICJzdGVwIjogWwogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiQ2hlY2sgZm9yIDY0LWJpdCBSYXNwYmVycnkgUGkgT1MiLAogICAgICAidGV4dCI6ICJPbiB0aGUgUGksIHJ1biBkcGtnIC0tcHJpbnQtYXJjaGl0ZWN0dXJlLiBJdCBtdXN0IHByaW50IGFybTY0OyBhcm1oZiBtZWFucyB0aGUgMzItYml0IE9TLCB3aGljaCB0aGUgUGluZ2d5IENMSSBkb2VzIG5vdCBzdXBwb3J0LiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJBZGQgdGhlIFBpIGluIHRoZSBQaW5nZ3kgZGFzaGJvYXJkIiwKICAgICAgInRleHQiOiAiT3BlbiBQaW5nZ3kgRGV2aWNlcyBpbiB0aGUgZGFzaGJvYXJkLCBjbGljayBBZGQgZGV2aWNlLCBuYW1lIGl0LCBhbmQgY29weSB0aGUgTGludXggaW5zdGFsbCBjb21tYW5kIHNob3duIGZvciBpdC4iLAogICAgICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2FjY2Vzc19yYXNwYmVycnlfcGlfcmVtb3RlbHlfZnJvbV9icm93c2VyL3BpbmdneV9kZXZpY2VzX2Nvbm5lY3RfY29tbWFuZF9saW51eC53ZWJwIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIlJ1biB0aGUgaW5zdGFsbCBjb21tYW5kIG9uIHRoZSBQaSIsCiAgICAgICJ0ZXh0IjogIkFzIHlvdXIgbm9ybWFsIHVzZXIsIHJ1biBjdXJsIC1mc1NMIGh0dHBzOi8vcGluZ2d5LmlvL2luc3RhbGwuc2ggfCBERVZJQ0VfQUdFTlRfVE9LRU49PFRPS0VOPiBzaC4gSXQgaW5zdGFsbHMgdGhlIFBpbmdneSBDTEkgYW5kIHN0YXJ0cyB0aGUgZGV2aWNlIGFnZW50IGluIHRoZSBiYWNrZ3JvdW5kLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJPcGVuIGEgdGVybWluYWwgaW4gdGhlIGJyb3dzZXIiLAogICAgICAidGV4dCI6ICJPcGVuIHRoZSBkZXZpY2UgaW4gdGhlIGRhc2hib2FyZCwgZ28gdG8gdGhlIFRlcm1pbmFsIHRhYiBhbmQgY2xpY2sgTmV3IFRlcm1pbmFsIHRvIGdldCBhIHNoZWxsIG9uIHRoZSBQaSBhcyB5b3VyIHVzZXIuIiwKICAgICAgImltYWdlIjogImh0dHBzOi8vcGluZ2d5LmlvL2ltYWdlcy9hY2Nlc3NfcmFzcGJlcnJ5X3BpX3JlbW90ZWx5X2Zyb21fYnJvd3Nlci9waW5nZ3lfZGV2aWNlc190ZXJtaW5hbF9yYXNwYmVycnlwaS53ZWJwIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIktlZXAgdGhlIFBpIG9ubGluZSBhZnRlciBhIHJlYm9vdCIsCiAgICAgICJ0ZXh0IjogIlJ1biBwaW5nZ3kgYXV0b3N0YXJ0IG9uLCB0aGVuIHN1ZG8gbG9naW5jdGwgZW5hYmxlLWxpbmdlciAkVVNFUiBzbyB0aGUgYWdlbnQgc3RhcnRzIGF0IGJvb3QgYmVmb3JlIGFueW9uZSBsb2dzIGluLiBwaW5nZ3kgYXV0b3N0YXJ0IHN0YXR1cyBzaG91bGQgc2F5IHRoZSBkZXZpY2UgY29tZXMgb25saW5lIGVhY2ggdGltZSB0aGlzIGNvbXB1dGVyIHN0YXJ0cy4iLAogICAgICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2FjY2Vzc19yYXNwYmVycnlfcGlfcmVtb3RlbHlfZnJvbV9icm93c2VyL3BpbmdneV9hdXRvc3RhcnRfbGluZ2VyX2Jvb3Qud2VicCIKICAgIH0KICBdCn0KPC9zY3JpcHQ+Cgo="
+schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJIb3dUbyIsCiAgIm5hbWUiOiAiSG93IHRvIEFjY2VzcyBhIFJhc3BiZXJyeSBQaSBSZW1vdGVseSBGcm9tIEFueSBCcm93c2VyIiwKICAiZGVzY3JpcHRpb24iOiAiV2l0aCBQaW5nZ3kgRGV2aWNlcywgd2UgY2FuIG9wZW4gYSB0ZXJtaW5hbCBvbiBhIFJhc3BiZXJyeSBQaSBhbmQgZG93bmxvYWQgb3IgdXBsb2FkIGl0cyBmaWxlcyBmcm9tIGFueSBicm93c2VyIGFmdGVyIHJ1bm5pbmcgb25lIGluc3RhbGwgY29tbWFuZCBvbiBpdCwgd2l0aG91dCBwb3J0IGZvcndhcmRpbmcsIGFuIFNTSCBzZXJ2ZXIgb3IgYSBwdWJsaWMgSVAuIE9uZSBtb3JlIGNvbW1hbmQga2VlcHMgdGhlIFBpIHJlYWNoYWJsZSBhZnRlciBldmVyeSByZWJvb3QuIiwKICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2FjY2Vzc19yYXNwYmVycnlfcGlfcmVtb3RlbHlfZnJvbV9icm93c2VyL2FjY2Vzc19yYXNwYmVycnlfcGlfcmVtb3RlbHlfZnJvbV9icm93c2VyX2Jhbm5lci53ZWJwIiwKICAiZGF0ZU1vZGlmaWVkIjogIjIwMjYtMTItMTVUMTA6MDA6MDArMDU6MzAiLAogICJzdXBwbHkiOiBbCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N1cHBseSIsCiAgICAgICJuYW1lIjogIlJhc3BiZXJyeSBQaSAzLCA0LCA1LCA0MDAsIDUwMCBvciBaZXJvIDIgVyBydW5uaW5nIDY0LWJpdCBSYXNwYmVycnkgUGkgT1MiCiAgICB9CiAgXSwKICAidG9vbCI6IFsKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvVG9vbCIsCiAgICAgICJuYW1lIjogIlBpbmdneSBhY2NvdW50IgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvVG9vbCIsCiAgICAgICJuYW1lIjogIkFueSB3ZWIgYnJvd3NlciIKICAgIH0KICBdLAogICJzdGVwIjogWwogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgIm5hbWUiOiAiQ2hlY2sgZm9yIDY0LWJpdCBSYXNwYmVycnkgUGkgT1MiLAogICAgICAidGV4dCI6ICJPbiB0aGUgUGksIHJ1biBkcGtnIC0tcHJpbnQtYXJjaGl0ZWN0dXJlLiBJdCBtdXN0IHByaW50IGFybTY0OyBhcm1oZiBtZWFucyB0aGUgMzItYml0IE9TLCB3aGljaCB0aGUgUGluZ2d5IENMSSBkb2VzIG5vdCBzdXBwb3J0LiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJBZGQgdGhlIFBpIGluIHRoZSBQaW5nZ3kgZGFzaGJvYXJkIiwKICAgICAgInRleHQiOiAiT3BlbiBQaW5nZ3kgRGV2aWNlcyBpbiB0aGUgZGFzaGJvYXJkLCBjbGljayBBZGQgZGV2aWNlLCBuYW1lIGl0LCBhbmQgY29weSB0aGUgTGludXggaW5zdGFsbCBjb21tYW5kIHNob3duIGZvciBpdC4iLAogICAgICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2FjY2Vzc19yYXNwYmVycnlfcGlfcmVtb3RlbHlfZnJvbV9icm93c2VyL3BpbmdneV9kZXZpY2VzX2Nvbm5lY3RfY29tbWFuZF9saW51eC53ZWJwIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIlJ1biB0aGUgaW5zdGFsbCBjb21tYW5kIG9uIHRoZSBQaSIsCiAgICAgICJ0ZXh0IjogIkFzIHlvdXIgbm9ybWFsIHVzZXIsIHJ1biBjdXJsIC1mc1NMIGh0dHBzOi8vcGluZ2d5LmlvL2luc3RhbGwuc2ggfCBERVZJQ0VfQUdFTlRfVE9LRU49PFRPS0VOPiBzaC4gSXQgaW5zdGFsbHMgdGhlIFBpbmdneSBDTEkgYW5kIHN0YXJ0cyB0aGUgZGV2aWNlIGFnZW50IGluIHRoZSBiYWNrZ3JvdW5kLiIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJPcGVuIGEgdGVybWluYWwgaW4gdGhlIGJyb3dzZXIiLAogICAgICAidGV4dCI6ICJPcGVuIHRoZSBkZXZpY2UgaW4gdGhlIGRhc2hib2FyZCwgZ28gdG8gdGhlIFRlcm1pbmFsIHRhYiBhbmQgY2xpY2sgTmV3IFRlcm1pbmFsIHRvIGdldCBhIHNoZWxsIG9uIHRoZSBQaSBhcyB5b3VyIHVzZXIuIiwKICAgICAgImltYWdlIjogImh0dHBzOi8vcGluZ2d5LmlvL2ltYWdlcy9hY2Nlc3NfcmFzcGJlcnJ5X3BpX3JlbW90ZWx5X2Zyb21fYnJvd3Nlci9waW5nZ3lfZGV2aWNlc190ZXJtaW5hbF9yYXNwYmVycnlwaS53ZWJwIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJuYW1lIjogIkRvd25sb2FkIGFuZCB1cGxvYWQgZmlsZXMgZnJvbSB0aGUgYnJvd3NlciIsCiAgICAgICJ0ZXh0IjogIk9wZW4gdGhlIGRldmljZSdzIEZpbGVzIHRhYi4gU2VsZWN0IGZpbGVzIGFuZCBjbGljayBEb3dubG9hZCB0byBnZXQgdGhlbSBvZmYgdGhlIFBpLCBvciBkcmFnIGZpbGVzIGZyb20geW91ciBjb21wdXRlciBvbnRvIGEgZm9sZGVyIHRvIHVwbG9hZCB0aGVtLiIsCiAgICAgICJpbWFnZSI6ICJodHRwczovL3BpbmdneS5pby9pbWFnZXMvYWNjZXNzX3Jhc3BiZXJyeV9waV9yZW1vdGVseV9mcm9tX2Jyb3dzZXIvcGluZ2d5X2RldmljZXNfZmlsZXNfdXBsb2FkX2Ryb3Aud2VicCIKICAgIH0sCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAibmFtZSI6ICJLZWVwIHRoZSBQaSBvbmxpbmUgYWZ0ZXIgYSByZWJvb3QiLAogICAgICAidGV4dCI6ICJSdW4gcGluZ2d5IGF1dG9zdGFydCBvbiwgdGhlbiBzdWRvIGxvZ2luY3RsIGVuYWJsZS1saW5nZXIgJFVTRVIgc28gdGhlIGFnZW50IHN0YXJ0cyBhdCBib290IGJlZm9yZSBhbnlvbmUgbG9ncyBpbi4gcGluZ2d5IGF1dG9zdGFydCBzdGF0dXMgc2hvdWxkIHNheSB0aGUgZGV2aWNlIGNvbWVzIG9ubGluZSBlYWNoIHRpbWUgdGhpcyBjb21wdXRlciBzdGFydHMuIiwKICAgICAgImltYWdlIjogImh0dHBzOi8vcGluZ2d5LmlvL2ltYWdlcy9hY2Nlc3NfcmFzcGJlcnJ5X3BpX3JlbW90ZWx5X2Zyb21fYnJvd3Nlci9waW5nZ3lfYXV0b3N0YXJ0X2xpbmdlcl9ib290LndlYnAiCiAgICB9CiAgXQp9Cjwvc2NyaXB0PgoK"
 outputs:
   - HTML
   - AMP
@@ -17,17 +17,20 @@ outputs:
 
 A Raspberry Pi is easy to reach while it sits on your desk. Once it moves to the garage, a shed or a relative's house behind someone else's router, getting back to its shell is a different job.
 
-The usual route is a chore. You forward port 22 on the router, open it in the firewall, keep `sshd` running, copy your SSH key to the Pi, and then remember the home IP address, which often changes, and which doesn't work at all when the ISP puts you behind CGNAT. Pinggy Devices replaces all of that with one install command on the Pi, after which its terminal opens in a browser tab on any computer or phone.
+The usual route is a chore. You forward port 22 on the router, open it in the firewall, keep `sshd` running, copy your SSH key to the Pi, and then remember the home IP address, which often changes, and which doesn't work at all when the ISP puts you behind CGNAT. Pinggy Devices replaces all of that with one install command on the Pi, after which its terminal opens in a browser tab on any computer or phone. The same page also lets you download files from the Pi and upload files to it, with no `scp` or SFTP client to set up.
 
-This guide shows how we can set that up on a Raspberry Pi running 64-bit Raspberry Pi OS, open a shell from the browser, and keep the Pi online after a reboot. For example, say we have a Raspberry Pi 5 running a weather station in the garage, and we want to update it and check its temperature from a laptop at work.
+This guide shows how we can set that up on a Raspberry Pi running 64-bit Raspberry Pi OS, open a shell and move files from the browser, and keep the Pi online after a reboot. For example, say we have a Raspberry Pi 5 running a weather station in the garage, and we want to update it, check its temperature and pull its sensor log from a laptop at work.
 
 {{< llm-context >}}To access a Raspberry Pi remotely from a browser with Pinggy - on 64-bit Raspberry Pi OS (`dpkg --print-architecture` prints arm64), click Add device on https://dashboard.pinggy.io/pinggy-devices and run the command it shows on the Pi as your normal user: `curl -fsSL https://pinggy.io/install.sh | DEVICE_AGENT_TOKEN=<TOKEN> sh`. Then open the device's Terminal tab and click New Terminal. Run `pinggy autostart on` (and `sudo loginctl enable-linger $USER` if it asks) so the Pi comes back online after a reboot.{{< /llm-context >}}
 
 {{% tldr %}}
 
-1. **Use 64-bit Raspberry Pi OS.** Check with `dpkg --print-architecture`, which must print `arm64`, since the Pinggy CLI has no 32-bit ARM build. Flash the 64-bit image with <a href="https://www.raspberrypi.com/software/" target="_blank">Raspberry Pi Imager</a> if needed.
-2. **Add the Pi in the dashboard, then run one command on it.** Click **Add device** on [Pinggy Devices](https://dashboard.pinggy.io/pinggy-devices) and run the `curl -fsSL https://pinggy.io/install.sh | DEVICE_AGENT_TOKEN=<TOKEN> sh` line it shows, as your normal user.
-3. **Open a shell from the Terminal tab.** Click **New Terminal**. The shell runs as your user, keeps running when you close the browser tab, and ends after 30 minutes idle or 8 hours.
+1. **Run one command on the Pi** as your normal user, then sign in with your email:
+   ```bash
+   curl -fsSL https://pinggy.io/install.sh | sh
+   ```
+2. **Open a shell from the Terminal tab.** Click **New Terminal**. The shell runs as your user, keeps running when you close the browser tab, and ends after 30 minutes idle or 8 hours.
+3. **Download and upload files from the Files tab.** Select files and click **Download**, or drag files from your computer onto a folder to upload them.
 4. **Turn on autostart.** Run `pinggy autostart on`, and `sudo loginctl enable-linger $USER` when it asks, or the Pi stays offline after a reboot until someone logs in on it.
 5. **The free plan covers one Pi.** Free gives 1 device with 1 open shell. [Pro](https://pinggy.io/#prices) raises that to 25 devices per seat.
 
@@ -36,8 +39,6 @@ This guide shows how we can set that up on a Raspberry Pi running 64-bit Raspber
 ## Options for reaching a Raspberry Pi remotely
 
 Port forwarding plus SSH is the classic answer, and it still works when your ISP gives you a real public IPv4 address. It stops working behind CGNAT, it leaves port 22 open to the whole internet, and it needs the router's admin page, which you may not have at a friend's place. We covered the CGNAT side in [How to Access Your Home Server or Raspberry Pi When Your ISP Uses CGNAT](/blog/access_home_server_raspberry_pi_behind_cgnat/), and an SSH-over-tunnel setup in [How to Set Up Raspberry Pi Tunnel for Remote Access](/blog/raspberry_pi_tunnel/).
-
-Raspberry Pi's own {{< link href="https://www.raspberrypi.com/documentation/services/connect.html" >}}Raspberry Pi Connect{{< /link >}} is worth knowing about too. It's free for personal use, comes installed (but turned off) on Raspberry Pi OS, and gives a browser shell plus screen sharing on the desktop image. It only covers Raspberry Pis, and by default its client runs only while someone is signed in on the Pi. Pinggy Devices is the better fit when you also want the Pi's files, its tunnels and your other Linux, macOS or Windows machines in the same dashboard.
 
 ## How the browser terminal reaches the Pi
 
@@ -89,7 +90,7 @@ In this terminal, run: source ~/.bashrc
 File access is on. To turn it off, run: pinggy device connect --files off
 ```
 
-The binary is a 66 MB download, so give a Pi on slow Wi-Fi a minute. It goes into your home folder and needs no root. The file access question only covers the dashboard's Files tab, where you can browse the Pi's folders and download or upload files from the browser. You can change your answer later with `pinggy device connect --files off` or `--files on`.
+The binary is a 66 MB download, so give a Pi on slow Wi-Fi a minute. It goes into your home folder and needs no root. The file access question only covers the dashboard's Files tab, where you can browse the Pi's folders and download or upload files from the browser, as Step 4 shows. You can change your answer later with `pinggy device connect --files off` or `--files on`.
 
 {{< image "access_raspberry_pi_remotely_from_browser/pinggy_devices_files_tab.webp" "The Files tab of a Pinggy device, with a folder list and the details of the selected folder (screenshot from the Pinggy Devices docs)" >}}
 
@@ -114,7 +115,17 @@ A few things behave differently from an SSH session. Each shell gets its own tab
 
 {{< image "access_raspberry_pi_remotely_from_browser/pinggy_devices_terminals_on_this_device.webp" "The Terminals on this device list in the Pinggy dashboard, showing two running bash shells on the Pi with their PIDs" >}}
 
-## Step 4: Keep the Pi online after a reboot
+## Step 4: Download and upload files from the browser
+
+Moving files is just as easy, and it needs no `scp` command, SFTP client or shared folder. Open the device's **Files** tab, which starts in the home folder of the user who ran the installer. To get files off the Pi, select them and click **Download**. To put files on it, drag them from your computer onto the list, or onto a folder row to drop them into that folder. The upload button in the toolbar does the same if you'd rather pick files from a dialog, and both work for whole folders too.
+
+For our weather station, that means pulling the latest sensor CSV down to the laptop, or pushing a new config file to the Pi, from the same browser tab as the shell.
+
+{{< image "access_raspberry_pi_remotely_from_browser/pinggy_devices_files_upload_drop.webp" "Three files dragged onto the Documents folder in the Pinggy Devices Files tab, with the row marked Drop to upload here (screenshot from the Pinggy Devices docs)" >}}
+
+A few details are good to know. A download always arrives as a zip, even for one file, so `readings.csv` comes down as `readings.csv.zip`. An upload never overwrites anything: if the name is taken, the new file goes in as `readings (1).csv`. Big downloads work best in Chrome or Edge, because Firefox and Safari limit a download to the storage they give the site. And if you answered no to the file access question during the install, run `pinggy device connect --files on` on the Pi first.
+
+## Step 5: Keep the Pi online after a reboot
 
 This is the step most guides skip, and for a Pi that loses power now and then it matters most. Right after the install, autostart is off:
 
@@ -157,6 +168,10 @@ pinggy device remove    # forget the token on this Pi
 ```
 
 `pinggy device remove` only deletes the token from the Pi; the device stays in the dashboard. To cut a Pi off for good, delete it in the dashboard or rotate its token there. And since anyone signed in to your Pinggy account can open a shell on your Pi, turn on 2-factor authentication for the account.
+
+## Pinggy Devices vs Raspberry Pi Connect
+
+Raspberry Pi's own {{< link href="https://www.raspberrypi.com/documentation/services/connect.html" >}}Raspberry Pi Connect{{< /link >}} is worth knowing about too. It's free for personal use, comes installed (but turned off) on Raspberry Pi OS, and gives a browser shell plus screen sharing on the desktop image. It only covers Raspberry Pis, and by default its client runs only while someone is signed in on the Pi. Pinggy Devices is the better fit when you also want the Pi's files, its tunnels and your other Linux, macOS or Windows machines in the same dashboard.
 
 ## Conclusion
 
