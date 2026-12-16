@@ -194,7 +194,7 @@ The reason is reach. Whisper covers 99 languages, it's MIT licensed, and every r
 
 Microsoft's {{< link href="https://huggingface.co/microsoft/VibeVoice-ASR" >}}VibeVoice-ASR{{< /link >}} (January 2026, MIT) takes up to 60 minutes of audio in a single pass and returns who spoke, when, and what, as one structured transcript. Most pipelines assemble that from three models: ASR, a diarizer like pyannote, and a forced aligner. It accepts hotwords for names and jargon, and covers 50+ languages.
 
-The tradeoff is accuracy and size: 8.7B parameters and 8.16% on the English board, almost three points behind Qwen3-ASR. Use it when speaker labels are the product, as in meeting notes.
+The tradeoff is accuracy and size: 8.7B parameters and 8.16% on the English board, almost three points behind Qwen3-ASR. Use it when speaker labels are the product, as in meeting notes. If you don't need the audio to stay on your own hardware, a hosted {{< link href="https://krisp.ai/meeting-transcription/" >}}AI meeting transcription{{< /link >}} tool gives you speaker-separated transcripts without managing a GPU, and you can save self-hosting for the recordings that can't leave your network.
 
 ## Real-time streaming: Nemotron 3.5 ASR and Voxtral Realtime
 
