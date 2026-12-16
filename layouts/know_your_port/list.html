@@ -1,19 +1,31 @@
 {{ define "main" }}
 {{/* Sorted by port number rather than date, so the index reads like a port
-     table. The number comes from the "localhost:NNNN - ..." title. */}}
-{{ $items := slice }}
+     table. The number comes from the "localhost:NNNN - ..." title. A page
+     about a path instead of a port ("localhost/phpmyadmin - ...") has no
+     number; those come after the ports, sorted by path. */}}
+{{ $ports := slice }}
+{{ $paths := slice }}
 {{ range .Pages }}
   {{ $parts := split .Title " - " }}
-  {{ $num := 0 }}
-  {{ with findRE `\d+` (index $parts 0) 1 }}{{ $num = int (index . 0) }}{{ end }}
-  {{/* Every title ends in "Port Guide" / starts with "Guía del puerto de" and
-       every description opens with "Complete guide to localhost:NNNN - ";
-       next to the port number on a card that is noise, so trim it here. */}}
+  {{ $addr := index $parts 0 }}
+  {{/* Every title ends in "Port Guide" (a path page's in "Guide") / starts
+       with "Guía del puerto de" (a path page's with "Guía de"), and every
+       description opens with "Complete guide to localhost:NNNN - "; next to
+       the address on a card that is noise, so trim it here. */}}
   {{ $name := delimit (after 1 $parts) " - " }}
-  {{ $name = $name | replaceRE ` Port Guide$` "" | replaceRE `^Guía del puerto (del |de la |de los |de )` "" | strings.FirstUpper }}
-  {{ $desc := .Description | replaceRE `^(Complete guide to|Guide to|Guía completa de) (https?://)?localhost:\d+ - ` "" | strings.FirstUpper }}
-  {{ $items = $items | append (dict "num" $num "page" . "name" $name "desc" $desc) }}
+  {{ $name = $name | replaceRE ` (Port )?Guide$` "" | replaceRE `^Guía (del puerto )?(del |de la |de los |de )` "" | strings.FirstUpper }}
+  {{ $desc := .Description | replaceRE `^(Complete guide to|Guide to|Guía completa de) (https?://)?localhost(:\d+|/\S+) - ` "" | strings.FirstUpper }}
+  {{ $item := dict "page" . "name" $name "desc" $desc }}
+  {{ with findRESubmatch `^localhost:(\d+)$` $addr 1 }}
+    {{ $num := index (index . 0) 1 }}
+    {{ $ports = $ports | append (merge $item (dict "num" (int $num) "host" "localhost:" "rest" $num)) }}
+  {{ else }}
+    {{ $path := strings.TrimPrefix "localhost" $addr }}
+    {{ $paths = $paths | append (merge $item (dict "path" $path "host" "localhost" "rest" $path)) }}
+  {{ end }}
 {{ end }}
+{{ $items := sort $ports "num" }}
+{{ with $paths }}{{ $items = $items | append (sort . "path") }}{{ end }}
 <main class="kyp-index">
   <header>
     <h1 class="kyp-index__title">{{ .Title }}</h1>
@@ -21,9 +33,9 @@
   </header>
   {{ .Content }}
   <div class="kyp-ports">
-    {{ range sort $items "num" }}
+    {{ range $items }}
     <a class="kyp-port" href="{{ .page.RelPermalink }}">
-      <span class="kyp-port__num"><span class="kyp-port__host">localhost:</span>{{ .num }}</span>
+      <span class="kyp-port__num"><span class="kyp-port__host">{{ .host }}</span>{{ .rest }}</span>
       <span class="kyp-port__name">{{ .name }}</span>
       <span class="kyp-port__desc">{{ .desc }}</span>
     </a>
