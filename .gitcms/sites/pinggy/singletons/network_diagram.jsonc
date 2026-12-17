@@ -1,0 +1,177 @@
+{
+  "label": "Network diagram",
+  "file": "data/network_diagram.yaml",
+  "fields": [
+    {
+      "name": "protocols",
+      "type": "list",
+      "label": "Protocols",
+      "required": false,
+      "itemLabel": "{name}",
+      "fields": [
+        {
+          "name": "name",
+          "type": "title",
+          "label": "Name",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "label": "Id",
+          "required": false
+        },
+        {
+          "name": "tab",
+          "type": "boolean",
+          "label": "Tab",
+          "required": false
+        },
+        {
+          "name": "use",
+          "type": "text",
+          "label": "Use",
+          "required": false
+        },
+        {
+          "name": "lport",
+          "type": "number",
+          "label": "Lport",
+          "required": false
+        },
+        {
+          "name": "cmd",
+          "type": "text",
+          "label": "Cmd",
+          "required": false
+        },
+        {
+          "name": "local",
+          "type": "text",
+          "label": "Local",
+          "required": false
+        },
+        {
+          "name": "tun",
+          "type": "text",
+          "label": "Tun",
+          "required": false
+        },
+        {
+          "name": "pub",
+          "type": "text",
+          "label": "Pub",
+          "required": false
+        },
+        {
+          "name": "port",
+          "type": "text",
+          "label": "Port",
+          "required": false
+        },
+        {
+          "name": "users",
+          "type": "text",
+          "label": "Users",
+          "required": false
+        },
+        {
+          "name": "umeta",
+          "type": "text",
+          "label": "Umeta",
+          "required": false
+        },
+        {
+          "name": "m1",
+          "type": "text",
+          "label": "M1",
+          "required": false
+        },
+        {
+          "name": "m2",
+          "type": "text",
+          "label": "M2",
+          "required": false
+        },
+        {
+          "name": "e1",
+          "type": "text",
+          "label": "E1",
+          "required": false
+        },
+        {
+          "name": "e2",
+          "type": "text",
+          "label": "E2",
+          "required": false
+        },
+        {
+          "name": "u1",
+          "type": "text",
+          "label": "U1",
+          "required": false
+        },
+        {
+          "name": "u2",
+          "type": "text",
+          "label": "U2",
+          "required": false
+        },
+        {
+          "name": "tm",
+          "type": "text",
+          "label": "Tm",
+          "required": false
+        },
+        {
+          "name": "te",
+          "type": "text",
+          "label": "Te",
+          "required": false
+        },
+        {
+          "name": "tu",
+          "type": "text",
+          "label": "Tu",
+          "required": false
+        },
+        {
+          "name": "enc",
+          "type": "boolean",
+          "label": "Enc",
+          "required": false
+        },
+        {
+          "name": "through",
+          "type": "boolean",
+          "label": "Through",
+          "required": false
+        },
+        {
+          "name": "stream",
+          "type": "boolean",
+          "label": "Stream",
+          "required": false
+        },
+        {
+          "name": "l1",
+          "type": "text",
+          "label": "L1",
+          "required": false
+        },
+        {
+          "name": "l2",
+          "type": "text",
+          "label": "L2",
+          "required": false
+        },
+        {
+          "name": "foot",
+          "type": "richtext",
+          "label": "Foot",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

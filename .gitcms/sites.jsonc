@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "key": "pinggy",
+      "display_name": "pinggy.io",
+      "website_url": "https://pinggy.io",
+      "root_path": ""
+    }
+  ]
+}

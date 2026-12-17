@@ -1,0 +1,61 @@
+{
+  "label": "Quickstart",
+  "git_path": "/content/quickstart/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "section_page": "_index",
+  "frontmatter_schema": [
+    {
+      "name": "title",
+      "type": "title",
+      "label": "Title",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "richtext",
+      "label": "Description",
+      "required": true
+    },
+    {
+      "name": "date",
+      "type": "datetime",
+      "label": "Date",
+      "required": false,
+      "withTime": true
+    },
+    {
+      "name": "lastmod",
+      "type": "datetime",
+      "label": "Lastmod",
+      "required": false,
+      "withTime": true
+    },
+    {
+      "name": "draft",
+      "type": "boolean",
+      "label": "Draft",
+      "required": false,
+      "default": false
+    },
+    {
+      "name": "tags",
+      "type": "multiselect",
+      "label": "Tags",
+      "required": true,
+      "options": [
+        "guide",
+        "webhook"
+      ],
+      "allowCustom": true,
+      "color": "blue"
+    },
+    {
+      "name": "og_image",
+      "type": "image",
+      "label": "Og image",
+      "required": true
+    }
+  ]
+}
