@@ -1,0 +1,46 @@
+{
+  "label": "Compare",
+  "git_path": "/content/compare/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "frontmatter_schema": [
+    {
+      "name": "title",
+      "type": "title",
+      "label": "Title",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "richtext",
+      "label": "Description",
+      "required": true
+    },
+    {
+      "name": "hero_heading",
+      "type": "text",
+      "label": "Hero heading",
+      "required": true
+    },
+    {
+      "name": "hero_subheading",
+      "type": "text",
+      "label": "Hero subheading",
+      "required": true
+    },
+    {
+      "name": "date",
+      "type": "datetime",
+      "label": "Date",
+      "required": true
+    },
+    {
+      "name": "draft",
+      "type": "boolean",
+      "label": "Draft",
+      "required": false,
+      "default": false
+    }
+  ]
+}
