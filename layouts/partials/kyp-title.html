@@ -6,14 +6,18 @@
      The port opens the local app in a new tab. Its URL is taken from the
      page's "Open localhost:NNNN" hero button so the two can't drift (most are
      http://, localhost:11501 is https://); pages without one fall back to
-     http://. */}}
+     http://.
+
+     A page about a path rather than a port ("localhost/phpmyadmin") gets a
+     <wbr> before each "/", so the long headline can break there on a phone
+     instead of running off the screen. */}}
 {{ $parts := split .Title " - " }}
 <h1 class="kyp-title">
   {{- if gt (len $parts) 1 -}}
   {{ $port := index $parts 0 }}
   {{ $url := printf "http://%s" $port }}
   {{ with findRESubmatch `<a href="([^"]+)"[^>]*class="kyp-hero__btn"` .RawContent 1 }}{{ $url = index (index . 0) 1 }}{{ end }}
-  <a class="kyp-title__port" href="{{ $url }}" target="_blank" rel="noopener" title="{{ i18n "openPortInNewTab" (dict "Port" $port) }}">{{ $port }}</a><span class="visually-hidden"> - </span><span class="kyp-title__rest">{{ delimit (after 1 $parts) " - " }}</span>
+  <a class="kyp-title__port" href="{{ $url }}" target="_blank" rel="noopener" title="{{ i18n "openPortInNewTab" (dict "Port" $port) }}">{{ $port | htmlEscape | replaceRE "/" "<wbr>/" | safeHTML }}</a><span class="visually-hidden"> - </span><span class="kyp-title__rest">{{ delimit (after 1 $parts) " - " }}</span>
   {{- else -}}
   {{ .Title }}
   {{- end -}}
