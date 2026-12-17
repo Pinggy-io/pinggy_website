@@ -2,7 +2,7 @@
 title: "Remote Access to Home Assistant and Self-Hosted Smart Home Apps Behind CGNAT"
 description: "Your ISP put you behind Carrier-Grade NAT, so port forwarding is dead. Here is how to reach Home Assistant, Frigate, Zigbee2MQTT, ESPHome and Node-RED from outside the house using an outbound tunnel, including the trusted_proxies settings that Home Assistant needs before it will answer."
 date: 2026-09-03T11:30:00+05:30
-lastmod: 2026-11-27T11:30:00+05:30
+lastmod: 2026-12-16T11:30:00+05:30
 draft: false
 og_image: "images/remote_access_smart_home_apps_behind_cgnat/remote_access_smart_home_apps_behind_cgnat_banner.webp"
 tags: ["smart home", "CGNAT", "networking", "remote access", "self-hosted"]
@@ -132,6 +132,8 @@ Open that URL from your phone on mobile data and Home Assistant's login page loa
 **Use `127.0.0.1`, not `localhost`.** On a dual-stack host `-R0:localhost:8123` resolves to `::1` first, so requests reach your app from IPv6 loopback instead. That matters next, because the address your app sees is the address you must trust. If you prefer `localhost`, trust both.
 
 **An app on another machine** works too, since the forward destination is resolved by the SSH client: point it at a LAN address with `-R0:192.168.1.50:8123` (or `:80` on a Home Assistant OS box installed from 2026.8 on). This is the practical answer for Home Assistant OS. Verified against a live tunnel, the app then sees the connection arriving from the tunnel host's LAN address, so that is what you trust rather than loopback.
+
+The same SSH client can also run the other way, with `-D` opening a local SOCKS5 proxy that sends your traffic out through the remote host. If you set one up alongside the tunnel, a {{< link href="https://www.webshare.io/proxy-checker" >}}free proxy checker{{< /link >}} shows which exit IP and location a site sees, which is a quick way to confirm traffic is leaving where you expect.
 
 ## Make Home Assistant accept the tunnel
 
