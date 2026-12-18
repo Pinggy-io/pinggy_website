@@ -63,7 +63,7 @@ CGNAT is most common on:
 
 The long-term fix is IPv6, which has enough addresses for every device in the world. We explain this in [How IPv6 Solves the NAT Problem](/blog/how_ipv6_solves_the_nat_problem/).
 
-## What CGNAT breaks, and what still works
+## Problems with CGNAT
 
 The rule is simple. **Connections that your devices start still work. Connections that start outside your home do not.**
 
