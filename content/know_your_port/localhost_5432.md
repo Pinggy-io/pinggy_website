@@ -42,7 +42,7 @@ This command creates a secure tunnel that forwards traffic from a public URL to 
 - **Test database connections** from different environments
 - **Access your PostgreSQL server** from cloud applications or services
 
-**Important:** Only use this for development databases. Never expose production databases through tunnels without proper security measures and authentication.
+**Important:** Only use this for development databases. Never expose production databases through tunnels without proper security measures and authentication. For production, put a proxy in front of the database that checks who is connecting and logs each query. Formal is one example, and its docs show {{< link href="https://www.formal.ai/integrations/postgres/" >}}how this works with Postgres{{< /link >}}.
 
 ---
 

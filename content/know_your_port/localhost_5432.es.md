@@ -42,7 +42,7 @@ Este comando crea un túnel seguro que reenvía el tráfico de una URL pública 
 - **Probar conexiones** desde distintos entornos
 - **Acceder a tu servidor de PostgreSQL** desde aplicaciones o servicios en la nube
 
-**Importante:** haz esto solo con bases de datos de desarrollo. Nunca expongas una base de datos de producción a través de un túnel sin medidas de seguridad y autenticación adecuadas.
+**Importante:** haz esto solo con bases de datos de desarrollo. Nunca expongas una base de datos de producción a través de un túnel sin medidas de seguridad y autenticación adecuadas. En producción, pon delante de la base de datos un proxy que compruebe quién se conecta y registre cada consulta. Formal es un ejemplo, y su documentación explica {{< link href="https://www.formal.ai/integrations/postgres/" >}}cómo funciona esto con Postgres{{< /link >}}.
 
 ---
 

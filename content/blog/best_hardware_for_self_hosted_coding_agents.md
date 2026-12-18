@@ -2,6 +2,7 @@
 title: "Best Hardware to Self-Host LLMs for Coding and Agentic Work in 2026"
 description: "A buying guide for running coding agents on your own hardware. Why prompt caching makes generation speed the number that matters, where a cold cache costs you minutes instead, a comparison table of Mac Studio M5 Ultra, RTX 5090, Radeon AI PRO R9700, Strix Halo and DGX Spark with September 2026 prices, and the memory every open-weight coding model actually needs."
 date: 2026-09-08T11:30:00+05:30
+lastmod: 2026-12-16T11:30:00+05:30
 draft: false
 tags: ["AI hardware", "local LLM", "AI coding agents", "Apple Silicon", "self-hosted AI"]
 categories: ["Technology", "AI", "Hardware"]
@@ -521,7 +522,7 @@ That returns an HTTPS URL forwarding to `localhost:8080`, which you paste into t
 
 Usually not. The good reasons to self-host are not about money.
 
-Electricity is cheap for this. At the June 2026 US residential average of 18.34 cents per kWh, a single RTX 5090 tower under load eight hours a day costs about $32.56 a month. A Mac Studio is around $12.85, and roughly $1.20 a month if you leave it idling with a model resident, because Apple's idle figure is 9W.
+Electricity is cheap for this. At the June 2026 US residential average of 18.34 cents per kWh, a single RTX 5090 tower under load eight hours a day costs about $32.56 a month. A Mac Studio is around $12.85, and roughly $1.20 a month if you leave it idling with a model resident, because Apple's idle figure is 9W. Run the same RTX 5090 tower in a small UK office and it comes to about £67 a month, based on the 37.67p per kWh the smallest businesses paid on average in Q2 2026 (UK government figures, before tax), though bigger users pay less per unit, as the price table from {{< link href="https://www.utilitybidder.co.uk/business-electricity/" >}}Utility Bidder's business electricity service{{< /link >}} shows.
 
 The hardware is the expensive part, and the right thing to compare it against is a subscription, not API list prices. Against a $200/month plan, a $5,000 machine takes about 30 months to break even, which is most of its useful life. Against Z.ai's GLM coding plan at $18/month, the electricity alone costs more than the subscription and the machine never pays back.
 
