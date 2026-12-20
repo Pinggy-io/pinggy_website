@@ -9,20 +9,23 @@
      Quickstart, is not a product: it shows only when the bar breaks into
      rows (below 1024px), where it fills the grid's last cell.
 
+     Each item carries its place in the list (--i), which staggers the
+     strip's entrance on load (DESIGN_GUIDELINES.md 7.26).
+
      Usage: {{< product-nav current="tunnels" >}}
      See DESIGN_GUIDELINES.md 7.26. */}}
 {{- $current := .Get "current" -}}
 <nav class="prodnav" aria-label="Pinggy products">
   <ul class="prodnav__list">
-    {{- range hugo.Data.products }}
-    <li>
-      <a class="prodnav__item{{ if .new }} prodnav__item--new{{ end }}" href="{{ .url }}" style="--hue: var(--product-{{ .hue }})"{{ if eq .id $current }} aria-current="page"{{ end }}>
-        <i class="bi bi-{{ .icon }}" aria-hidden="true"></i><span class="prodnav__name">{{ .name }}</span><span class="prodnav__short">{{ .short | default .name }}</span>
-        {{- if .new }}<span class="prodnav__new">{{ i18n "prodnavNew" }}</span>{{ end }}
+    {{- range $i, $p := hugo.Data.products }}
+    <li style="--i: {{ $i }}">
+      <a class="prodnav__item{{ if $p.new }} prodnav__item--new{{ end }}" href="{{ $p.url }}" style="--hue: var(--product-{{ $p.hue }})"{{ if eq $p.id $current }} aria-current="page"{{ end }}>
+        <i class="bi bi-{{ $p.icon }}" aria-hidden="true"></i><span class="prodnav__name">{{ $p.name }}</span><span class="prodnav__short">{{ $p.short | default $p.name }}</span>
+        {{- if $p.new }}<span class="prodnav__new">{{ i18n "prodnavNew" }}</span>{{ end }}
       </a>
     </li>
     {{- end }}
-    <li class="prodnav__more">
+    <li class="prodnav__more" style="--i: {{ len hugo.Data.products }}">
       <a class="prodnav__item" href="/quickstart/">
         <i class="bi bi-lightning-charge" aria-hidden="true"></i>{{ i18n "prodnavQuickstart" }}
       </a>

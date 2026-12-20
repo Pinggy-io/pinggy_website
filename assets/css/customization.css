@@ -1632,9 +1632,64 @@ body.has-frame:not(.is-scrolled) .navbar.navbar-expand-lg {
 }
 
 .navbar .dropdown-item:hover,
-.navbar .dropdown-item:focus {
+.navbar .dropdown-item:focus,
+.navbar .dropdown-item:active {
   background-color: var(--ink-100);
   color: var(--ink-950);
+}
+
+/* Products menu: the product strip's items (7.26) as a list. Each row is
+   the product's icon in its hue, its name, and the strip's "New" chip
+   pushed to the right edge, so the chips line up. The page's own
+   product is in --ink-950/500 with a 2px brand rule on its left, the
+   way the strip marks it with one along the top. */
+.navbar .navprod {
+  min-width: 18rem;
+}
+
+.navbar .navprod__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navbar .navprod__item .bi {
+  font-size: 0.875rem;
+  color: var(--hue, var(--ink-500));
+}
+
+.navbar .navprod__item[aria-current="page"] {
+  color: var(--ink-950);
+  font-weight: 500;
+  box-shadow: inset 2px 0 0 var(--brand-600);
+}
+
+.navbar .navprod__new {
+  margin-left: auto;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--brand-600);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+}
+
+/* The same chip on the "Products" toggle, between the label and the
+   caret, while any product is flagged new. It outranks the nav link's
+   span rules, so it keeps its own size and color, and no underline or
+   bold when the link is hovered or current. */
+.navbar .nav-link .navprod__new {
+  display: inline-block;
+  margin-left: var(--space-2);
+  vertical-align: 2px;
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--brand-700);
+  text-decoration: none;
 }
 
 /* Dashboard: square ink button, the nav's one call to action. */
@@ -3063,7 +3118,51 @@ a.spec-card:hover {
   position: relative;
   z-index: 1;
   min-width: 0;
-  animation: heroFadeUp 400ms var(--ease-out) 300ms both;
+  animation: prodnavShell var(--duration-slow) var(--ease-out) 300ms both;
+}
+
+/* Entrance, after the rest of the hero: the ruled shell and its cell
+   rules fade in, then each cell's icon and name rise in (the hero's
+   fade + 8px rise), left to right and 60ms apart by the item's place in
+   the list (--i, set by the shortcode), then each "New" badge grows out
+   of its cell's corner, 260ms after its cell starts. */
+.hero > .prodnav .prodnav__item {
+  animation: heroFadeUp 400ms var(--ease-out) calc(360ms + var(--i, 0) * 60ms) both;
+}
+
+.hero > .prodnav .prodnav__new {
+  transform-origin: 100% 0;
+  animation: prodnavNew var(--duration-slow) var(--ease-rise) calc(620ms + var(--i, 0) * 60ms) both;
+}
+
+@keyframes prodnavShell {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes prodnavNew {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The site-wide reduced-motion rule shortens animations but keeps their
+   delays, which would hold the cells blank for up to a second. */
+@media (prefers-reduced-motion: reduce) {
+  .hero > .prodnav,
+  .hero > .prodnav .prodnav__item,
+  .hero > .prodnav .prodnav__new {
+    animation: none;
+  }
 }
 
 /* In a centered landing hero (one narrow column) the bar takes the
@@ -5975,6 +6074,12 @@ a.spec-card:hover {
   .rtdemo__fold,
   .rttile {
     transform-origin: 0 50%;
+  }
+  /* The tile grows out of a smaller start here: at 2.4x (250 x 160 at
+     1.6x) it would be wider than the phone's terminal and, though still
+     transparent, widen the page past the screen until the fold. */
+  .rttile {
+    transform: scale(1.6);
   }
   .rttile,
   .rtlink {
