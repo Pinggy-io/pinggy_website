@@ -731,7 +731,7 @@ launchd_target() {
     printf 'gui/%s/%s' "$(id -u)" "$LAUNCHD_LABEL"
 }
 
-# Sets daemon_restart to launchd or systemd when that service's process is the daemon, as serviceRestartInstruction()
+# Sets daemon_restart to launchd or systemd when that service's process is the daemon, as daemonServiceOwner()
 # in src/daemon/lifecycle/serviceInstaller.ts decides. A plain stop would leave the service stopped, and
 # `daemon start` would then run a daemon outside it.
 choose_daemon_restart() {
