@@ -1,9 +1,10 @@
 ---
 title: "IoT Remote Access from Anywhere - Pinggy"
-description: "With Pinggy, you can reach every Raspberry Pi, gateway and kiosk in your fleet from your browser, even behind CGNAT, 4G or a firewall. One command connects each device, and then you can check its health, open a terminal, move files and open its web page, with no port forwarding or VPN."
+description: "Reach every Raspberry Pi, gateway and kiosk from your browser, even behind CGNAT or 4G. One command connects each device, with no port forwarding or VPN."
+og_image: "/assets/og/iot-remote-access.jpg"
 layout: landing
 date: 2026-12-19T12:00:00+05:30
-lastmod: 2026-12-19T12:00:00+05:30
+lastmod: 2026-12-20T12:00:00+05:30
 draft: false
 ---
 

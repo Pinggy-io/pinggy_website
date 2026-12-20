@@ -1,9 +1,10 @@
 ---
 title: "Remote File Management in Your Browser - Pinggy"
-description: "Browse, upload and download files on any Mac, Linux or Windows device from your browser. One install command, no SSH or FTP server and no open port. Works behind NAT, CGNAT and firewalls."
+description: "Browse, upload and download files on any Mac, Linux or Windows device from your browser, even behind CGNAT. No SSH or FTP server and no open port."
+og_image: "/assets/og/remote-file-management.jpg"
 layout: landing
 date: 2026-12-19T12:00:00+05:30
-lastmod: 2026-12-19T12:00:00+05:30
+lastmod: 2026-12-20T12:00:00+05:30
 draft: false
 ---
 
