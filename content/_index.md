@@ -1,6 +1,6 @@
 ---
 title: "Pinggy - Simple Localhost Tunnels"
-lastmod: 2026-11-11T12:00:00+05:30
+lastmod: 2026-12-19T12:00:00+05:30
 ---
 
 <main class="frame">
@@ -20,7 +20,6 @@ lastmod: 2026-11-11T12:00:00+05:30
     })"
 >
   <canvas id="grid-canvas" class="hero__grid" aria-hidden="true" data-scope="parent" data-cell="48" data-base-rgb="21, 21, 21" data-base-alpha="0.07" data-glow-radius="260" data-glow-peak="0.5" data-pulse-max="4" data-head="square"></canvas>
-  <a class="tag" href="/remote-terminal/"><span class="tag__new">New</span>Instant Remote Terminals in your browser <span aria-hidden="true">&rarr;</span></a>
   <div class="hero__left">
     <h1 class="biggestheader">Public URLs for Localhost.</h1>
     <p class="hero__sub">Without downloading any binary!</p>
@@ -178,6 +177,8 @@ lastmod: 2026-11-11T12:00:00+05:30
       </div>
     </div>
   </div>
+  <!-- Product strip: links to each product's landing page, Tunnels (this page) marked current -->
+  {{< product-nav current="tunnels" >}}
 </header>
 
 <!-- Modal -->
@@ -212,12 +213,12 @@ lastmod: 2026-11-11T12:00:00+05:30
      The stage below plays it after a localhost tunnel. -->
 <section class="cell cta rt-promo" id="remote-terminal" x-data="{ os: (typeof getOS === 'function' && { windows: 'win', linux: 'linux' }[getOS()]) || 'mac' }">
   <h2><span class="tag__new">New</span>Instant Remote Terminals<span>in your browser.</span></h2>
-  <p class="rt-promo__lead">Run one command on any machine, then open its shell from your browser. <a href="/remote-terminal/">Learn more</a></p>
+  <p class="rt-promo__lead">Run one command on any device, then open its shell and manage files from your browser. <a href="/remote-terminal/">Learn more</a></p>
   <div class="rt-promo__launch">
     <div class="launch">
       <div class="launch__head">
         <h3 class="launch__title" id="homeRtLaunchTitle">Start a remote terminal</h3>
-        <div class="segmented" role="group" aria-label="Operating system of the machine">
+        <div class="segmented" role="group" aria-label="Operating system of the device">
           <button type="button" aria-pressed="true" :aria-pressed="(os === 'mac').toString()" @click="os = 'mac'"><i class="bi bi-apple" aria-hidden="true"></i>macOS</button>
           <button type="button" aria-pressed="false" :aria-pressed="(os === 'linux').toString()" @click="os = 'linux'"><svg class="icon-linux" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 .6c1.95 0 3.15 1.5 3.15 3.6 0 .95.3 1.65.9 2.5 1.05 1.5 1.75 3 1.75 4.6 0 2.2-2.35 3.45-5.8 3.45s-5.8-1.25-5.8-3.45c0-1.6.7-3.1 1.75-4.6.6-.85.9-1.55.9-2.5C4.85 2.1 6.05.6 8 .6ZM8 6.95c1.5 0 2.85 2.05 2.85 4.35 0 1.6-1.25 2.5-2.85 2.5s-2.85-.9-2.85-2.5c0-2.3 1.35-4.35 2.85-4.35ZM6.8 2.95a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3Zm2.4 0a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3ZM6.75 5h2.5L8 6.25Z"/><path d="M.9 14.35c.45-.85 2.45-1.2 3.75-.55.8.4.85 1.2.15 1.5-1.15.5-3.05.55-3.7.1-.3-.25-.35-.65-.2-1.05Zm14.2 0c-.45-.85-2.45-1.2-3.75-.55-.8.4-.85 1.2-.15 1.5 1.15.5 3.05.55 3.7.1.3-.25.35-.65.2-1.05Z"/></svg>Linux</button>
           <button type="button" aria-pressed="false" :aria-pressed="(os === 'win').toString()" @click="os = 'win'"><i class="bi bi-windows" aria-hidden="true"></i>Windows</button>
@@ -384,7 +385,7 @@ lastmod: 2026-11-11T12:00:00+05:30
     <span class="eyebrow">How it works</span>
     <h2>Secure tunnels to your private network.</h2>
     <p class="prose">
-      Your machine opens one outbound, encrypted connection to Pinggy, and
+      Your device opens one outbound, encrypted connection to Pinggy, and
       clients reach it through a public address. No port forwarding, no
       firewall changes. Pick a tunnel type to see how the traffic flows.
     </p>

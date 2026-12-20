@@ -1,0 +1,13 @@
+{
+  "label": "App releases",
+  "file": "data/app_releases.yaml",
+  "kind": "list",
+  "fields": [
+    {
+      "name": "version",
+      "type": "text",
+      "label": "Version",
+      "required": true
+    }
+  ]
+}

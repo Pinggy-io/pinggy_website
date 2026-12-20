@@ -1,0 +1,160 @@
+{
+  "label": "Know your port",
+  "git_path": "/content/know_your_port/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "section_page": "_index",
+  "frontmatter_schema": [
+    {
+      "name": "title",
+      "type": "title",
+      "label": "Title",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "richtext",
+      "label": "Description",
+      "required": false
+    },
+    {
+      "name": "date",
+      "type": "datetime",
+      "label": "Date",
+      "required": true,
+      "withTime": true
+    },
+    {
+      "name": "publishdate",
+      "type": "datetime",
+      "label": "Publishdate",
+      "required": false
+    },
+    {
+      "name": "cascade",
+      "type": "list",
+      "label": "Cascade",
+      "required": false,
+      "fields": [
+        {
+          "name": "target",
+          "type": "object",
+          "label": "Target",
+          "required": false,
+          "fields": [
+            {
+              "name": "kind",
+              "type": "text",
+              "label": "Kind",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "outputs",
+          "type": "multiselect",
+          "label": "Outputs",
+          "required": false,
+          "options": [
+            "AMP",
+            "HTML"
+          ],
+          "allowCustom": true,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "name": "lastmod",
+      "type": "datetime",
+      "label": "Lastmod",
+      "required": false,
+      "withTime": true
+    },
+    {
+      "name": "draft",
+      "type": "boolean",
+      "label": "Draft",
+      "required": false,
+      "default": false
+    },
+    {
+      "name": "tags",
+      "type": "multiselect",
+      "label": "Tags",
+      "required": false,
+      "options": [
+        "localhost",
+        "port",
+        "development",
+        "ai",
+        "llm",
+        "web server",
+        "database",
+        "web development",
+        "frontend",
+        "react",
+        "sql",
+        "troubleshooting",
+        "MariaDB",
+        "WordPress",
+        "angular",
+        "anythingllm",
+        "chat",
+        "chatgpt",
+        "cli",
+        "dashboard",
+        "developer tools",
+        "devops",
+        "django",
+        "dsc",
+        "express",
+        "gpt4all",
+        "http",
+        "http server",
+        "https",
+        "hugo",
+        "jamstack",
+        "jan",
+        "jenkins",
+        "khajane2",
+        "librechat",
+        "lobechat",
+        "monitoring",
+        "offline",
+        "ollama",
+        "postgresql",
+        "prometheus",
+        "python",
+        "rails",
+        "static site",
+        "tomcat",
+        "vite",
+        "vue",
+        "workspace"
+      ],
+      "allowCustom": true,
+      "color": "blue"
+    },
+    {
+      "name": "schemahowto",
+      "type": "boolean",
+      "label": "Schemahowto",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "outputs",
+      "type": "multiselect",
+      "label": "Outputs",
+      "required": false,
+      "options": [
+        "AMP",
+        "HTML"
+      ],
+      "allowCustom": true,
+      "color": "blue"
+    }
+  ]
+}

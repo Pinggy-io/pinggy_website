@@ -1,0 +1,197 @@
+{{/* IoT demo, the hero visual on /iot-remote-access/: a small fleet on
+     networks that take no incoming connection, reached from one browser.
+
+     The story: three devices sit on three networks, a Raspberry Pi behind
+     CGNAT, a gateway on 4G and a kiosk behind an office firewall. Each one
+     dials out to Pinggy (its line draws up to the Pinggy pill, its LEDs
+     light) and turns Online in the dashboard's device list below. A cursor
+     opens greenhouse-pi: the Overview fills its CPU and memory meters, the
+     Terminal tab reads the board's temperature and the sensor log, and the
+     Tunnels tab starts the saved `dashboard` tunnel. Its HTTPS link opens
+     the Pi's own web page in a second browser tab, where the temperature
+     chart draws. Then the tab closes, the browser goes back to the list,
+     and a power cut takes the devices offline one by one. The next run
+     brings them back, as `pinggy autostart` does, so the loop has no jump.
+     A status line beside the Pinggy pill says what is happening.
+
+     The stage is drawn at a fixed 560 x 528 and scaled to the column
+     (--iot-s, set by assets/js/iotdemo.js), so the layout never reflows.
+     iotdemo.js drives the state classes on .iotdemo; strings it writes ride
+     on data attributes, so the JS carries no page copy. Styles are in
+     customization.css under "IoT demo"; DESIGN_GUIDELINES.md 7.29. The
+     dashboard parts follow the real one: the device list's columns, the
+     device tabs, the Overview's facts and the Tunnels tab's running card
+     (pinggy_backend, frontend/src/component/page_components/pinggyDevices).
+     The stage is decorative (aria-hidden): the visually hidden paragraph
+     describes it. The device names, commands, ports and URLs stay
+     untranslated. */}}
+<div class="iotdemo hero__demo" data-iot-demo data-s-dial="{{ i18n "iotDemoStatusDial" }}" data-s-back="{{ i18n "iotDemoStatusBack" }}" data-s-online="{{ i18n "iotDemoStatusOnline" }}" data-s-open="{{ i18n "iotDemoStatusOpen" }}" data-s-check="{{ i18n "iotDemoStatusCheck" }}" data-s-share="{{ i18n "iotDemoStatusShare" }}" data-s-done="{{ i18n "iotDemoStatusDone" }}" data-s-power="{{ i18n "iotDemoStatusPower" }}">
+  <p class="visually-hidden">{{ i18n "iotDemoDesc" }}</p>
+  <div class="iotdemo__stage" aria-hidden="true">
+    <svg class="iotdemo__lines" viewBox="0 0 560 528">
+      <path class="iotwire iotwire--1" pathLength="1" d="M84 118V144Q84 152 92 152H248" />
+      <path class="iotwire iotwire--2" pathLength="1" d="M280 118V140" />
+      <path class="iotwire iotwire--3" pathLength="1" d="M476 118V144Q476 152 468 152H312" />
+      <path class="iotwire iotwire--hub" d="M280 164V190" />
+      <path class="iotflow iotflow--1" d="M84 118V144Q84 152 92 152H248" />
+      <path class="iotflow iotflow--2" d="M280 118V140" />
+      <path class="iotflow iotflow--3" d="M476 118V144Q476 152 468 152H312" />
+      <path class="iotflow iotflow--hub" d="M280 164V190" />
+    </svg>
+    <div class="iotdev iotdev--1">
+      <div class="iotdev__head"><b>greenhouse-pi</b><span class="iotdev__state"><span class="iotdev__off">{{ i18n "iotDemoOffline" }}</span><span class="iotdev__on">{{ i18n "iotDemoOnline" }}</span></span></div>
+      <svg class="iotdev__art" viewBox="0 0 124 86">
+        <defs><pattern id="iotPins" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><rect x=".6" y=".6" width="2" height="2" /></pattern></defs>
+        <rect class="b-board" x="2" y="6" width="108" height="72" rx="5" />
+        <circle class="b-hole" cx="8.5" cy="12.5" r="2.4" /><circle class="b-hole" cx="80" cy="12.5" r="2.4" /><circle class="b-hole" cx="8.5" cy="71.5" r="2.4" /><circle class="b-hole" cx="80" cy="71.5" r="2.4" />
+        <rect class="b-header" x="15" y="9" width="58" height="7.4" /><rect class="b-pins" x="15.4" y="9.4" width="57.6" height="6.4" fill="url(#iotPins)" />
+        <rect class="b-chip" x="28" y="31" width="22" height="22" rx="1.5" /><rect class="b-die" x="32" y="35" width="14" height="14" rx="1" />
+        <rect class="b-ram" x="56" y="35" width="13" height="14" rx="1" />
+        <rect class="b-port" x="12" y="50" width="9" height="14" rx="1" />
+        <rect class="b-port" x="94" y="10" width="26" height="16" rx="1" /><rect class="b-port" x="94" y="30" width="26" height="16" rx="1" /><rect class="b-port" x="94" y="51" width="26" height="21" rx="1" />
+        <path class="b-slot" d="M99 15h16M99 35h16M100 58h14v8h-14z" />
+        <rect class="b-port" x="14" y="73" width="10" height="9" rx="2" /><rect class="b-port" x="31" y="74" width="8" height="7" rx="1" /><rect class="b-port" x="44" y="74" width="8" height="7" rx="1" />
+        <circle class="b-led" cx="62" cy="68" r="2.6" />
+      </svg>
+      <span class="iotdev__net"><i class="bi bi-router"></i>{{ i18n "iotDemoNet1" }}</span>
+    </div>
+    <div class="iotdev iotdev--2">
+      <div class="iotdev__head"><b>pump-station</b><span class="iotdev__state"><span class="iotdev__off">{{ i18n "iotDemoOffline" }}</span><span class="iotdev__on">{{ i18n "iotDemoOnline" }}</span></span></div>
+      <svg class="iotdev__art" viewBox="0 0 124 86">
+        <path class="b-ant" d="M32 30V8M92 30V8" />
+        <rect class="b-board" x="12" y="30" width="100" height="50" rx="5" />
+        <rect class="b-port" x="20" y="38" width="44" height="12" rx="1.5" />
+        <path class="b-slot" d="M25 44h22" />
+        <circle class="b-led" cx="80" cy="44" r="2.6" /><circle class="b-led" cx="89" cy="44" r="2.6" /><circle class="b-led" cx="98" cy="44" r="2.6" />
+        <rect class="b-port" x="20" y="60" width="13" height="11" rx="1" /><rect class="b-port" x="38" y="60" width="13" height="11" rx="1" /><rect class="b-port" x="56" y="60" width="13" height="11" rx="1" />
+        <path class="b-slot" d="M80 63h20M80 68h20" />
+      </svg>
+      <span class="iotdev__net"><i class="bi bi-reception-4"></i>{{ i18n "iotDemoNet2" }}</span>
+    </div>
+    <div class="iotdev iotdev--3">
+      <div class="iotdev__head"><b>lobby-kiosk</b><span class="iotdev__state"><span class="iotdev__off">{{ i18n "iotDemoOffline" }}</span><span class="iotdev__on">{{ i18n "iotDemoOnline" }}</span></span></div>
+      <svg class="iotdev__art" viewBox="0 0 124 86">
+        <path class="b-stand" d="M62 70v8" />
+        <rect class="b-board" x="46" y="77" width="32" height="5" rx="2" />
+        <rect class="b-board" x="38" y="2" width="48" height="68" rx="4" />
+        <rect class="b-screen" x="42" y="6" width="40" height="60" rx="1.5" />
+        <g class="b-ui">
+          <rect class="b-ui__bg" x="42" y="6" width="40" height="60" rx="1.5" />
+          <rect class="b-ui__bar" x="42" y="6" width="40" height="9" />
+          <rect class="b-ui__tile" x="46" y="20" width="32" height="18" rx="1" />
+          <path class="b-ui__line" d="M47 44h22M47 50h28M47 56h16" />
+        </g>
+      </svg>
+      <span class="iotdev__net"><i class="bi bi-bricks"></i>{{ i18n "iotDemoNet3" }}</span>
+    </div>
+    <div class="iothub">Pinggy</div>
+    <div class="iotstatus"><span class="iotstatus__state"><span class="iotstatus__spin"></span><i class="bi bi-check-lg"></i></span><span data-iot-status></span></div>
+    <div class="iotbr">
+      <div class="iotbr__tabs">
+        <span class="iotbr__dots"><i></i><i></i><i></i></span>
+        <span class="iotbr__tab iotbr__tab--dash"><img src="/assets/favicon2.ico" alt="" width="12" height="12" /><span>Devices &middot; Pinggy</span><i class="bi bi-x"></i></span>
+        <span class="iotbr__tab iotbr__tab--web"><i class="bi bi-flower1"></i><span>{{ i18n "iotDemoAppName" }}</span><i class="bi bi-x"></i></span>
+      </div>
+      <div class="iotbr__bar">
+        <i class="bi bi-arrow-left"></i><i class="bi bi-arrow-right iotbr__off"></i><i class="bi bi-arrow-clockwise"></i>
+        <span class="iotbr__omni"><span class="iotbr__url iotbr__url--dash"><i class="bi bi-sliders2"></i>dashboard.pinggy.io/pinggy-devices</span><span class="iotbr__url iotbr__url--web"><i class="bi bi-lock"></i>greenhouse.a.pinggy.link</span></span>
+        <span class="iotbr__load"></span>
+      </div>
+      <div class="iotbr__page">
+        <div class="iotview iotview--list">
+          <div class="iotlist__head">
+            <span><b>{{ i18n "iotDemoDevices" }}</b><span>{{ i18n "iotDemoDevicesSub" }}</span></span>
+            <span class="iotbtn iotbtn--brand"><i class="bi bi-plus-lg"></i>{{ i18n "iotDemoAdd" }}</span>
+          </div>
+          <div class="iotlist__cols"><span>{{ i18n "iotDemoColName" }}</span><span>{{ i18n "iotDemoColState" }}</span><span>OS</span><span>{{ i18n "iotDemoColAgent" }}</span></div>
+          <ul class="iotlist__rows">
+            <li class="iotrow iotrow--1" data-iot-row><span class="iotrow__name"><b>greenhouse-pi</b><span>{{ i18n "iotDemoDesc1" }}</span></span><span class="iotrow__state"><span class="iotpill iotpill--off">{{ i18n "iotDemoOffline" }}</span><span class="iotpill iotpill--on">{{ i18n "iotDemoOnline" }}</span></span><span>linux</span><span>0.7.1</span></li>
+            <li class="iotrow iotrow--2"><span class="iotrow__name"><b>pump-station</b><span>{{ i18n "iotDemoDesc2" }}</span></span><span class="iotrow__state"><span class="iotpill iotpill--off">{{ i18n "iotDemoOffline" }}</span><span class="iotpill iotpill--on">{{ i18n "iotDemoOnline" }}</span></span><span>linux</span><span>0.7.1</span></li>
+            <li class="iotrow iotrow--3"><span class="iotrow__name"><b>lobby-kiosk</b><span>{{ i18n "iotDemoDesc3" }}</span></span><span class="iotrow__state"><span class="iotpill iotpill--off">{{ i18n "iotDemoOffline" }}</span><span class="iotpill iotpill--on">{{ i18n "iotDemoOnline" }}</span></span><span>linux</span><span>0.7.1</span></li>
+          </ul>
+        </div>
+        <div class="iotview iotview--dev">
+          <div class="iotdevpage__title"><i class="bi bi-arrow-left"></i><b>greenhouse-pi</b><span class="iotdevpage__on">{{ i18n "iotDemoOnline" }}</span></div>
+          <div class="iotdevpage__tabs">
+            <span class="iottab iottab--overview"><i class="bi bi-grid-1x2"></i>Overview</span>
+            <span class="iottab iottab--term" data-iot-tab="term"><i class="bi bi-terminal"></i>Terminal</span>
+            <span class="iottab iottab--tun" data-iot-tab="tun"><i class="bi bi-globe2"></i>Tunnels</span>
+            <span class="iottab"><i class="bi bi-activity"></i>Activity</span>
+            <span class="iottab"><i class="bi bi-folder"></i>Files</span>
+          </div>
+          <div class="iotpanes">
+            <div class="iotpane iotpane--overview">
+              <div class="iotcard">
+                <b class="iotcard__title">{{ i18n "iotDemoSystem" }}</b>
+                <dl class="iotfacts">
+                  <dt>{{ i18n "iotDemoHostname" }}</dt><dd>greenhouse-pi</dd>
+                  <dt>OS</dt><dd>linux</dd>
+                  <dt>{{ i18n "iotDemoArch" }}</dt><dd>arm64</dd>
+                  <dt>CPU</dt><dd>Cortex-A76</dd>
+                  <dt>{{ i18n "iotDemoCores" }}</dt><dd>4</dd>
+                  <dt>{{ i18n "iotDemoAgentVersion" }}</dt><dd>0.7.1</dd>
+                </dl>
+              </div>
+              <div class="iotcard">
+                <b class="iotcard__title">{{ i18n "iotDemoUsage" }}</b>
+                <div class="iotmeter"><span>CPU</span><span class="iotmeter__v">18.6%</span><span class="iotmeter__bar"><span style="--v: 18.6%"></span></span></div>
+                <div class="iotmeter"><span>{{ i18n "iotDemoMemory" }}</span><span class="iotmeter__v">{{ i18n "iotDemoMemValue" }}</span><span class="iotmeter__bar"><span style="--v: 18%"></span></span></div>
+                <dl class="iotfacts iotfacts--usage">
+                  <dt>{{ i18n "iotDemoLoad" }}</dt><dd>0.31 / 0.27 / 0.25</dd>
+                  <dt>{{ i18n "iotDemoUptime" }}</dt><dd>41d 6h</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="iotpane iotpane--term">
+              <div class="iotterm">
+                <div class="iotterm__tabs"><span class="iotterm__tab"><i class="bi bi-terminal"></i>bash <span>~</span></span><span class="iotterm__new"><i class="bi bi-plus-lg"></i>{{ i18n "iotDemoNewTerm" }}</span></div>
+                <div class="iotterm__screen" data-iot-term></div>
+              </div>
+            </div>
+            <div class="iotpane iotpane--tun">
+              <div class="iottun__label"><span class="iottun__stopped">{{ i18n "iotDemoStopped" }}</span><span class="iottun__running">{{ i18n "iotDemoRunning" }}</span></div>
+              <div class="iottun">
+                <div class="iottun__row">
+                  <span class="iotpill iotpill--off">{{ i18n "iotDemoClosed" }}</span>
+                  <b>dashboard</b>
+                  <span class="iottun__fwd">http://localhost:3000</span>
+                  <span class="iotbtn iotbtn--start" data-iot-start><i class="bi bi-play-fill"></i>{{ i18n "iotDemoStart" }}</span>
+                </div>
+                <div class="iottun__card">
+                  <div class="iottun__line">
+                    <span class="iotpill iotpill--on">{{ i18n "iotDemoRunning" }}</span>
+                    <b>dashboard</b>
+                    <span class="iotbtn"><i class="bi bi-arrow-clockwise"></i>{{ i18n "iotDemoRestart" }}</span>
+                    <span class="iotbtn iotbtn--stop"><i class="bi bi-stop-fill"></i>{{ i18n "iotDemoStop" }}</span>
+                  </div>
+                  <div class="iottun__route">
+                    <span><small>{{ i18n "iotDemoPublicUrls" }}</small><span class="iottun__url" data-iot-url>https://greenhouse.a.pinggy.link</span></span>
+                    <i class="bi bi-arrow-right"></i>
+                    <span><small>{{ i18n "iotDemoForwards" }}</small><span>http://localhost:3000</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="iotview iotview--web">
+          <div class="iotapp__bar"><i class="bi bi-flower1"></i><b>{{ i18n "iotDemoAppName" }}</b><span class="iotapp__live">{{ i18n "iotDemoLive" }}</span></div>
+          <div class="iotapp__stats">
+            <span class="iotapp__stat"><small>{{ i18n "iotDemoTemp" }}</small><b>24.3 &deg;C</b></span>
+            <span class="iotapp__stat"><small>{{ i18n "iotDemoHumidity" }}</small><b>60 %</b></span>
+            <span class="iotapp__stat"><small>{{ i18n "iotDemoSoil" }}</small><b>41 %</b></span>
+          </div>
+          <div class="iotapp__chart">
+            <small>{{ i18n "iotDemoChart" }}</small>
+            <svg viewBox="0 0 500 104" preserveAspectRatio="none">
+              <path class="iotapp__grid" d="M0 26H500M0 52H500M0 78H500" />
+              <path class="iotapp__area" d="M0 80L42 84L84 86L126 82L168 70L210 52L252 36L294 26L336 22L378 28L420 44L462 58L500 62V104H0Z" />
+              <path class="iotapp__line" pathLength="1" d="M0 80L42 84L84 86L126 82L168 70L210 52L252 36L294 26L336 22L378 28L420 44L462 58L500 62" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="iotcursor" viewBox="0 0 16 22"><path d="M1.5 1.5v16.2l4.1-3.9 2.7 6.3 2.6-1.1-2.7-6.2h5.7z" /></svg>
+  </div>
+</div>
