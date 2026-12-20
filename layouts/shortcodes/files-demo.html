@@ -1,0 +1,94 @@
+{{/* Files demo, the hero visual on /remote-file-management/. Two windows
+     from the remote terminal demo (DESIGN_GUIDELINES.md 7.24) overlap as on
+     a desktop: the dashboard in a light Chrome window at the top right, the
+     Raspberry Pi's terminal in front of its lower left corner. The window in
+     use comes to the front, and the other one greys its traffic lights.
+
+     The story: the install command allows file access and connects the Pi;
+     the browser comes forward and opens the Pi's Files tab; a CSV is dragged
+     onto Documents and uploads (the dark toast shows progress); the terminal
+     comes forward and lists it; then the browser downloads the logs folder
+     as logs.zip into Chrome's download bubble.
+
+     assets/js/fmdemo.js drives it from the data-fm-* hooks; strings it
+     writes ride on data attributes, so the JS carries no page copy. Styles
+     are in customization.css under "Files demo"; DESIGN_GUIDELINES.md 7.27.
+     The windows are decorative (aria-hidden): the visually hidden paragraph
+     describes them. File facts (drop on a folder row, one zip per download,
+     the selection bar's actions) follow content/docs/devices/. Folders come
+     first and names sort as the Files tab sorts them. */}}
+{{- $version := (index hugo.Data.cli_releases 0).version -}}
+<div class="fmdemo" data-fm-demo data-cli-version="{{ $version }}" data-up="{{ i18n "fmDemoUploading" }}" data-up-done="{{ i18n "fmDemoUploaded" }}" data-down="{{ i18n "fmDemoDownloading" }}" data-down-done="{{ i18n "fmDemoDownloaded" }}" data-just-now="{{ i18n "fmDemoJustNow" }}">
+  <p class="visually-hidden">{{ i18n "fmDemoDesc" }}</p>
+  <div class="duo fmdemo__desk" aria-hidden="true">
+    <div class="chrome-win fmdemo__browser">
+      <div class="chrome-win__strip">
+        <div class="termgif-dots"><div class="termgif-dot red"></div><div class="termgif-dot yellow"></div><div class="termgif-dot green"></div></div>
+        <span class="chrome-win__tab"><img src="/assets/favicon2.ico" alt="" width="14" height="14" /><span class="chrome-win__title">raspberrypi &middot; Pinggy Dashboard</span><i class="bi bi-x-lg"></i></span>
+        <i class="bi bi-plus-lg chrome-win__new"></i>
+        <span class="chrome-win__brand"><svg class="chrome-logo" viewBox="0 0 48 48"><path fill="#ea4335" d="M6.68 14A20 20 0 0 1 41.32 14H24A10 10 0 0 0 15.34 29Z" /><path fill="#fbbc04" d="M41.32 14A20 20 0 0 1 24 44L32.66 29A10 10 0 0 0 24 14Z" /><path fill="#34a853" d="M24 44A20 20 0 0 1 6.68 14L15.34 29A10 10 0 0 0 32.66 29Z" /><circle cx="24" cy="24" r="10" fill="#fff" /><circle cx="24" cy="24" r="8" fill="#1a73e8" /></svg>Chrome</span>
+      </div>
+      <div class="chrome-win__bar">
+        <i class="bi bi-arrow-left"></i>
+        <i class="bi bi-arrow-right chrome-win__off"></i>
+        <i class="bi bi-arrow-clockwise"></i>
+        <span class="chrome-win__omni"><svg viewBox="0 0 16 16"><path d="M2 5h6.5M12.5 5H14M2 11h1.5M7.5 11H14" /><circle cx="10.5" cy="5" r="1.75" /><circle cx="5.5" cy="11" r="1.75" /></svg><span>dashboard.pinggy.io/pinggy-devices</span><i class="bi bi-star"></i></span>
+        <span class="chrome-win__dl"><i class="bi bi-download"></i></span>
+        <i class="bi bi-three-dots-vertical"></i>
+      </div>
+      <div class="duo__page">
+        <div class="duo__view">
+          <div class="duo__device">
+            <b>raspberrypi</b><span class="duo__status">online</span>
+            <span class="duo__nav"><span>Overview</span><span>Terminal</span><span>Tunnels</span><span class="is-active">Files</span></span>
+          </div>
+          <div class="fm">
+            <div class="fm__bar">
+              <span class="fm__btns"><i class="bi bi-arrow-left"></i><i class="bi bi-arrow-up"></i><i class="bi bi-house"></i></span>
+              <span class="fm__path">/ home / <b>pi</b></span>
+              <span class="fm__btns fm__btns--end"><i class="bi bi-upload"></i><i class="bi bi-folder-plus"></i><i class="bi bi-arrow-clockwise"></i></span>
+            </div>
+            <div class="fm__strip">
+              <span class="fm__hint">{{ i18n "fmDemoHint" }}</span>
+              <span class="fm__sel"><b>{{ i18n "fmDemoSelected" }}</b><span class="fm__act"><i class="bi bi-pencil"></i>Rename</span><span class="fm__act fm__act--copy"><i class="bi bi-files"></i>Copy to</span><span class="fm__act"><i class="bi bi-folder-symlink"></i>Move to</span><span class="fm__act fm__act--dl"><i class="bi bi-download"></i>Download</span><span class="fm__act fm__act--del"><i class="bi bi-trash3"></i>Delete</span></span>
+            </div>
+            <div class="fm__head"><span class="fm__box"></span><span>{{ i18n "fmDemoName" }}</span><span class="fm__mod">{{ i18n "fmDemoModified" }}</span><span class="fm__size">{{ i18n "fmDemoSize" }}</span></div>
+            <ul class="fm__rows">
+              <li class="fm__row" data-fm-row="documents"><span class="fm__box"><i class="bi bi-check-lg"></i></span><span class="fm__name"><i class="bi bi-folder-fill"></i>Documents</span><span class="fm__mod" data-fm-mod>8 Dec, 10:38</span><span class="fm__size">--</span><span class="fm__drop"><i class="bi bi-upload"></i>{{ i18n "fmDemoDrop" }}</span></li>
+              <li class="fm__row" data-fm-row="logs"><span class="fm__box"><i class="bi bi-check-lg"></i></span><span class="fm__name"><i class="bi bi-folder-fill"></i>logs</span><span class="fm__mod">{{ i18n "fmDemoToday" }}, 11:02</span><span class="fm__size">--</span></li>
+              <li class="fm__row"><span class="fm__box"><i class="bi bi-check-lg"></i></span><span class="fm__name"><i class="bi bi-folder-fill"></i>scripts</span><span class="fm__mod">2 Dec, 16:20</span><span class="fm__size">--</span></li>
+              <li class="fm__row"><span class="fm__box"><i class="bi bi-check-lg"></i></span><span class="fm__name"><i class="bi bi-file-earmark-text"></i>backup.sh</span><span class="fm__mod">18 Oct, 17:32</span><span class="fm__size">860 B</span></li>
+              <li class="fm__row"><span class="fm__box"><i class="bi bi-check-lg"></i></span><span class="fm__name"><i class="bi bi-file-earmark-code"></i>config.yaml</span><span class="fm__mod">30 Nov, 13:16</span><span class="fm__size">2.1 KB</span></li>
+            </ul>
+            <div class="fm__ghost" data-fm-ghost>
+              <span class="fm__ghostfile"><i class="bi bi-filetype-csv"></i></span>
+              <span class="fm__ghostname">sensor-readings.csv</span>
+              <svg class="fm__cursor" viewBox="0 0 16 22"><path d="M1.5 1.5v16.2l4.1-3.9 2.7 6.3 2.6-1.1-2.7-6.2h5.7z" /></svg>
+            </div>
+            <div class="fm__toast" data-fm-toast>
+              <span class="fm__spin"></span><i class="bi bi-check-circle-fill fm__ok"></i>
+              <span class="fm__toastbody"><b data-fm-toast-title></b><span class="fm__track"><span class="fm__fill" data-fm-fill></span></span><span class="fm__meta" data-fm-meta></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="duo__empty">
+          <i class="bi bi-folder2-open"></i>
+          <b>{{ i18n "rtDemoWaiting" }}</b>
+          <span>{{ i18n "rtDemoWaitingSub" }}</span>
+        </div>
+      </div>
+      <div class="chrome-dl">
+        <span class="chrome-dl__head">{{ i18n "fmDemoRecent" }}</span>
+        <span class="chrome-dl__item"><span class="chrome-dl__icon"><i class="bi bi-file-earmark-zip"></i></span><span><b>logs.zip</b><span>48.2 MB &bull; {{ i18n "fmDemoDone" }}</span></span></span>
+      </div>
+    </div>
+    <div class="termgif-terminal fmdemo__term">
+      <div class="termgif-header">
+        <div class="termgif-dots"><div class="termgif-dot red"></div><div class="termgif-dot yellow"></div><div class="termgif-dot green"></div></div>
+        <span class="termgif-title">bash &middot; <b>pi@raspberrypi</b></span>
+        <span class="termgif-pill">{{ i18n "rtDemoYourMachine" }}</span>
+      </div>
+      <div class="duo__screen" data-fm-local></div>
+    </div>
+  </div>
+</div>

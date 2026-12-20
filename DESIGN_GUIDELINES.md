@@ -81,6 +81,20 @@ Status chips derive their tint, border and text from these with `color-mix()` (s
 
 Hue inside a mock (prompt green, URL blue, status colors) is fine; it is product, not chrome.
 
+### 2.5 Product hues
+
+Each Pinggy product has one identifying color. It marks which product is which, the way a logo would, so it is not UI color: buttons, links, focus and the "current" marker stay `--brand-600`. Use a product hue only on that product's icon in the product strip (§7.26), never on text, fills, borders or rules.
+
+| Token                | Hex       | Product                  |
+| -------------------- | --------- | ------------------------ |
+| `--product-tunnels`  | `#3B6FE0` | Tunnels                  |
+| `--product-terminal` | `#10B981` | Remote Terminals         |
+| `--product-ai`       | `#D97757` | Computer Control for AI  |
+| `--product-iot`      | `#F59E0B` | IoT Remote Access        |
+| `--product-files`    | `#7C5CFA` | Remote File Management   |
+
+The values match colors already on the page (brand blue, the status green and amber, the demo's Claude orange and app violet), so the strip adds no new hues to the palette. They are separate tokens so retuning a status color or a mock doesn't recolor a product. The icons are decorative and always sit beside their product's name, so the lighter hues (amber) don't need text contrast.
+
 ---
 
 ## 3. Typography
@@ -216,6 +230,7 @@ Bootstrap components are squared outside the blog (`.btn`, `.card`, `.form-contr
 - Top row: the centered tag (§7.3).
 - Left: h1 (max about 14ch), muted mono subhead, `#lead2` prose (sans 17px, `--ink-700`), trial block, `#trynow` ruled link.
 - Right: the configurator spec card (§7.8).
+- Bottom row: the product strip (§7.26) across both columns.
 - Background: the hero grid (§7.5).
 - Entrance: `heroFadeUp` (fade + 8px rise) on tag, h1, sub, lead, trial and configurator, staggered. Off under reduced motion.
 
@@ -389,6 +404,32 @@ A download page with a fixed structure, kept from before the redesign: a two-col
   - Versions and links come from `data/cli_releases.yaml`.
 - **Example Usage:** a centered h2 (`.cli-col__title`) over two stacked ruled cards (`.cli-example`, 48px padding, 16px apart), each led by a 40px ruled `--ink-50` icon box, then a Plex `--text-h3` title, sans 15px/600 `--ink-950` labels, and ink command panels (§7.9) with copy buttons. Then the primary docs button with a muted 14px hint beside it (`.cli-docs`).
 - **Multi-line commands** (`.cli-code`): the command panel's ink as a block (`--ink-950`, `--paper` text, mono 14px / 1.7, square), comments in `--mock-dim`. Write it as a bare `<pre>` (no `<code>`), so the docs copy button and the `pre > code` colors don't reach it.
+
+### 7.26 Product strip
+
+`{{< product-nav current="<id>" >}}` (`.prodnav`): a thin ruled bar of links to every Pinggy product, the last row of a hero (`grid-column: 1 / -1`), so it spans the hero's content, from the h1's left edge to the configurator's right edge, not the frame. The products, URLs and icons live in `data/products.yaml`; `current` marks the page's own product (`aria-current="page"`). It goes in the homepage hero (`current="tunnels"`) and in the hero of each product landing page, so every product page carries the same map.
+
+- **Shape:** built like the segmented switch (§7.24): one 1px `--ink-200` shell on `--paper`, options split by rules, 44px tall. Each option is a link: a 14px Bootstrap icon in its product's hue (§2.5, set per item from `hue` in the data file) and the name in Plex `--text-ui`/500, `--ink-700`, centered, on one line. Options take their names' widths and share the spare room.
+- **Current product:** `--white` fill, `--ink-950` text, a 2px `--brand-600` inset rule along the top (facing the hero it belongs to). The rule stays brand on every page, whatever the product's hue.
+- **Hover:** `--white` fill, text `--ink-950`. Icons keep their hue in every state. No motion. **Focus:** a 2px `--brand-500` inset ring.
+- **Entrance:** `heroFadeUp` after the rest of the hero (300ms delay).
+- **Narrow widths:** names never wrap or shrink. When they don't fit (the bar fits whole from 1024px up), it scrolls sideways with snap and no scrollbar, and the next option peeks in at the edge.
+- **Centered heroes:** in a `.hero--center` landing hero the bar sits under the launch card, `--space-10` below it, at the homepage hero's content width (`--frame-max` less the hero's side padding). In a split hero (§7.27) it spans both columns, `--space-8` below them.
+
+### 7.27 Split hero and files demo (`/remote-file-management/`)
+
+**Split hero (`.hero--center.hero--split`):** the centered hero's parts move into a copy column (`.hero__copy`, 31rem) beside the product demo, so the headline, the install command and the demo share the first screen (it fits whole at 1440x820, and the demo and command stay above the fold at 1280x720). From 1200px up it is a two-column grid, left-aligned, 48px above and below, sides at `--space-12` from 1280px, so the product strip under both columns keeps the homepage hero's width. The lead is written to fit two lines in the column; the three points stand in a column; the launch card fills the column with the command at 0.875rem, and its meta keeps only the paste hint. Below 1200px it stacks and stays centered like `.hero--center`, with the demo (max 36rem) under the launch card.
+
+**Files demo (`{{< files-demo >}}`, `.fmdemo`):** the remote terminal demo's two windows (§7.24) on a 33rem desk, overlapping as on a desktop: the Chrome window at the top right (88% wide), the machine's terminal in front of its lower left corner (75% wide, a fixed 11rem screen at 0.75rem, so typing never grows it). `assets/js/fmdemo.js` plays the story in a loop (the end holds for 6s, then the windows fade, reset and play again, only while the demo is on screen), with a short terminal part: the terminal installs the CLI, answers the file access prompt and connects; the browser comes to the front and opens the Files tab; a file is dragged onto the Documents row and uploads; the terminal comes forward and lists it with `ls`; the browser comes back and downloads the logs folder as a zip.
+
+- **Focus:** the window in use is in front (`.is-browser-front` lifts the browser). It comes forward with a short rise (320ms, scale 0.985 to 1), and the window behind greys its traffic lights (`--ink-200` on the light window, `--mock-line` on the dark one), as macOS does. Both windows are stage artifacts (`--shadow-artifact`) and enter with `mockRise`, the browser first.
+- **Files panel (`.fm`):** a light panel inside the browser page, drawn after the dashboard's Files tab: a 40px toolbar (26px ruled icon buttons, the path in Plex `--ink-500` with the last folder `--ink-950`), a 30px strip where the drop hint crossfades into the selection bar (`--brand-50`, `--brand-700` actions, Delete in a `--danger` mix; Copy to is left out to fit), a mono uppercase column head, and 32px rows split by `--ink-100` rules, folders first. Folders are `--brand-500`; that is product color inside the artifact, not chrome.
+- **States:** a checked row is `--brand-50` with a filled `--brand-600` box. A drop target is `--brand-50` with a 1.5px dashed `--brand-600` outline and a "Drop to upload here" tag after the name. An updated date turns `--brand-700`.
+- **Drag ghost:** a small white file page with `--shadow-md`, its name in a `--brand-600` tag, and a black cursor with a white edge. It moves with the Web Animations API from the panel's lower right and settles on the target row's dates, clear of the tag.
+- **Progress toast:** bottom right, `--ink-950` fill, a 4px `--brand-500` bar on a `--mock-line` track, size and speed in Plex `--mock-dim`. A spinner while it runs, a `--success` check when it is done.
+- **Chrome download:** the toolbar's download button appears when the zip starts, and Chrome's download bubble (white, `--ink-200` rule, `--shadow-lg`) drops below it when the file is saved.
+- **Strings:** labels come from i18n (`fmDemo*`) through data attributes, so the script carries no page copy.
+- **Phones:** the windows stack, terminal first. The Modified column, the Rename and Move to actions, and the Overview and Tunnels tabs are hidden. **Reduced motion:** the end state is drawn at once, browser in front, with no loop.
 
 ---
 

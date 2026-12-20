@@ -1,0 +1,19 @@
+{{/* Product strip: a thin ruled bar of links to every Pinggy product, from
+     data/products.yaml. Goes inside a hero as its last row, so it spans
+     the hero's content rather than the whole frame. `current` is the id
+     of the page's own product: that item is marked as the page you are on.
+
+     Usage: {{< product-nav current="tunnels" >}}
+     See DESIGN_GUIDELINES.md 7.26. */}}
+{{- $current := .Get "current" -}}
+<nav class="prodnav" aria-label="Pinggy products">
+  <ul class="prodnav__list">
+    {{- range hugo.Data.products }}
+    <li>
+      <a class="prodnav__item" href="{{ .url }}" style="--hue: var(--product-{{ .hue }})"{{ if eq .id $current }} aria-current="page"{{ end }}>
+        <i class="bi bi-{{ .icon }}" aria-hidden="true"></i>{{ .name }}
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</nav>

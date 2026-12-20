@@ -20,7 +20,7 @@ languages:
     menus:
       main:
         # Remote Terminal is the second product after tunnels, so it leads
-        # the nav. Home, Compare and Use Cases moved to the footer.
+        # the nav. Home, Compare, Use Cases and Blog moved to the footer.
         - name: Remote Terminal
           identifier: remote-terminal
           pageRef: /remote-terminal
@@ -41,10 +41,6 @@ languages:
           identifier: help
           url: /help/
           weight: 130
-        - name: Blog
-          identifier: blog
-          url: /blog/
-          weight: 140
   es:
     label: "Español"
     weight: 2
@@ -75,10 +71,6 @@ languages:
           identifier: help
           url: /help/
           weight: 130
-        - name: Blog
-          identifier: blog
-          url: /blog/
-          weight: 140
 
 markup:
   highlight:

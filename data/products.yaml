@@ -1,0 +1,34 @@
+# Pinggy products, in the order the product strip (product-nav shortcode)
+# shows them: in the homepage hero, and in the hero of each product
+# landing page, where `current` marks that page's own item.
+#
+# `icon` is a Bootstrap Icons 1.10.5 name without the `bi-` prefix, drawn
+# in the product's own color: `hue` names a --product-<hue> token in
+# assets/css/customization.css (DESIGN_GUIDELINES.md 2.5). Keep
+# names short: the bar has to fit all of them on one line in the hero's
+# content width from 1024px up, or it starts to scroll sideways.
+- id: tunnels
+  name: Tunnels
+  url: /
+  icon: globe2
+  hue: tunnels
+- id: remote-terminal
+  name: Remote Terminals
+  url: /remote-terminal/
+  icon: terminal
+  hue: terminal
+- id: ai-computer-control
+  name: Computer Control for AI
+  url: /ai-computer-control/
+  icon: robot
+  hue: ai
+- id: iot-remote-access
+  name: IoT Remote Access
+  url: /iot-remote-access/
+  icon: cpu
+  hue: iot
+- id: remote-file-management
+  name: Remote File Management
+  url: /remote-file-management/
+  icon: folder2-open
+  hue: files

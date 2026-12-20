@@ -88,6 +88,16 @@
   --warning: #f59e0b;
   --danger: #ef4444;
 
+  /* Product hues: one identifying color per Pinggy product, for that
+     product's icon in the product strip only (DESIGN_GUIDELINES.md 2.5).
+     They mark which product is which, like a logo; never UI color, so
+     buttons, links and the "current" marker stay --brand-600. */
+  --product-tunnels: #3b6fe0;
+  --product-terminal: #10b981;
+  --product-ai: #d97757;
+  --product-iot: #f59e0b;
+  --product-files: #7c5cfa;
+
   /* Radius - page chrome is square. sm..xl stay defined (at 0) so every
      older consumer squares with them. Rounded corners are reserved for
      product artifacts (terminal mocks, screenshots, video) and the pill
@@ -3026,6 +3036,96 @@ a.spec-card:hover {
   }
 }
 
+/* ---- Product strip (product-nav shortcode) ----------------------- */
+/* A thin ruled bar of links to every Pinggy product: the last row of a
+   hero, spanning the hero's content (both columns), not the frame. It is
+   built like the segmented switch: one ruled shell on --paper, options
+   split by rules, the page's own product in --white with a 2px brand rule
+   along the top, facing the hero it belongs to. Each icon wears its
+   product's hue (--hue, set per item from data/products.yaml), so the
+   products are told apart at a glance; the text stays ink. Options take their names'
+   widths and share the spare room; when the names don't fit, the bar
+   scrolls sideways and the next one peeks in. */
+.hero > .prodnav {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  animation: heroFadeUp 400ms var(--ease-out) 300ms both;
+}
+
+/* In a centered landing hero (one narrow column) the bar takes the
+   homepage hero's content width instead, under the launch card. */
+.hero--center > .prodnav {
+  width: 100%;
+  max-width: calc(var(--frame-max) - 2 * var(--space-12));
+  margin-top: var(--space-10);
+}
+
+.prodnav__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--ink-200);
+  background: var(--paper);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.prodnav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.prodnav__list > li {
+  flex: 1 0 auto;
+  scroll-snap-align: start;
+}
+
+.prodnav__list > li + li {
+  border-left: 1px solid var(--ink-200);
+}
+
+.prodnav__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  color: var(--ink-700);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.prodnav__item .bi {
+  font-size: 0.875rem;
+  color: var(--hue, var(--ink-500));
+}
+
+.prodnav__item:hover {
+  background: var(--white);
+  color: var(--ink-950);
+}
+
+.prodnav__item[aria-current="page"] {
+  background: var(--white);
+  color: var(--ink-950);
+  box-shadow: inset 0 2px 0 var(--brand-600);
+}
+
+.prodnav__item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--brand-500);
+}
+
 /* ---- Pillars: ruled grid of feature cells ------------------------ */
 .pillars {
   display: grid;
@@ -4148,11 +4248,13 @@ a.spec-card:hover {
   color: var(--ink-950);
 }
 
-.stage--duo.is-online .duo__view {
+.stage--duo.is-online .duo__view,
+.fmdemo.is-online .duo__view {
   opacity: 1;
 }
 
-.stage--duo.is-online .duo__empty {
+.stage--duo.is-online .duo__empty,
+.fmdemo.is-online .duo__empty {
   opacity: 0;
   visibility: hidden;
 }
@@ -4753,6 +4855,733 @@ a.spec-card:hover {
   .duo__local .duo__screen {
     height: 30.5rem;
   }
+}
+
+/* ---- Split landing hero (/remote-file-management/) -------------- */
+/* .hero--center's parts (headline, lead, points, launch card) move into a
+   copy column beside a product demo, so the headline, the install command
+   and the demo share the first screen. Below 1200px the hero stacks and
+   stays centered like .hero--center, with the demo under the launch card.
+   The product strip stays the last row, at the homepage hero's width. */
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.hero--split .fmdemo {
+  max-width: 36rem;
+  margin-top: var(--space-10);
+}
+
+@media (min-width: 1200px) {
+  .hero--split {
+    display: grid;
+    grid-template-columns: minmax(0, 31rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-8);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+    text-align: left;
+  }
+  .hero--split .hero__copy {
+    align-items: flex-start;
+  }
+  .hero--split #lead2 {
+    max-width: none;
+    margin: var(--space-5) 0 0;
+  }
+  .hero--split .hero__points {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .hero--split .hero__launch {
+    width: 100%;
+    margin-top: var(--space-6);
+  }
+  .hero--split .launch .cmd__text {
+    font-size: 0.875rem;
+  }
+  .hero--split .launch__meta {
+    justify-content: flex-start;
+  }
+  .hero--split .fmdemo {
+    max-width: none;
+    margin-top: 0;
+  }
+  .hero--split > .prodnav {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin-top: var(--space-8);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero--split {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+}
+
+/* ---- Files demo (files-demo shortcode) ------------------------- */
+/* The hero visual on /remote-file-management/: the remote terminal
+   demo's two windows on a desk. The browser sits at the top right and the
+   Pi's terminal in front of its lower left corner; .is-browser-front lifts
+   the browser over it, and the window behind greys its traffic lights, as
+   macOS does. Phones stack the two windows instead. The browser's page
+   holds a light Files panel (.fm) drawn after the dashboard's Files tab: a
+   toolbar with the path, a hint strip that turns into the selection bar,
+   ruled rows, a drag ghost with a cursor, a dark progress toast, and
+   Chrome's download bubble. assets/js/fmdemo.js sets the state classes on
+   .fmdemo. Hue inside the panel (blue folders, the green check) is
+   product, not chrome. */
+.fmdemo {
+  width: 100%;
+  text-align: left;
+}
+
+.fmdemo__desk {
+  display: block;
+  height: 33rem;
+}
+
+.fmdemo__browser {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 88%;
+  animation-delay: 150ms;
+}
+
+.fmdemo__term {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 75%;
+  animation-delay: 350ms;
+}
+
+.fmdemo.is-browser-front .fmdemo__browser {
+  z-index: 3;
+}
+
+.fmdemo .termgif-dot {
+  transition: background-color var(--duration-slow) var(--ease-out);
+}
+
+.fmdemo:not(.is-browser-front) .fmdemo__browser .termgif-dot {
+  background-color: var(--ink-200);
+}
+
+.fmdemo.is-browser-front .fmdemo__term .termgif-dot {
+  background-color: var(--mock-line);
+}
+
+/* A fixed screen height, so typing never grows the window; the newest
+   lines stay in view and the oldest scroll off the top. */
+.fmdemo .duo__screen {
+  height: 11rem;
+  padding: 12px;
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+
+/* The browser runs a little tighter than the stage's, to fit the hero. */
+.fmdemo .chrome-win__bar {
+  gap: 14px;
+  height: 42px;
+  font-size: 0.9375rem;
+}
+
+.fmdemo .duo__device {
+  gap: 10px;
+  height: 42px;
+  padding: 0 14px;
+}
+
+.fmdemo .duo__nav {
+  gap: var(--space-4);
+}
+
+.fm {
+  position: relative;
+  margin: 10px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--ink-200);
+  border-radius: calc(var(--radius-artifact) - 4px);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--ink-950);
+}
+
+.fm__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--ink-200);
+}
+
+.fm__btns {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+
+.fm__btns--end {
+  margin-left: auto;
+}
+
+.fm__btns .bi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--ink-200);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--ink-700);
+}
+
+.fm__path {
+  min-width: 0;
+  padding-left: var(--space-1);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-500);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fm__path b {
+  font-weight: 600;
+  color: var(--ink-950);
+}
+
+/* The hint and the selection bar share one strip and crossfade. */
+.fm__strip {
+  position: relative;
+  height: 30px;
+  border-bottom: 1px solid var(--ink-200);
+  font-size: 0.75rem;
+}
+
+.fm__hint,
+.fm__sel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.fm__hint {
+  color: var(--ink-500);
+}
+
+.fm__sel {
+  opacity: 0;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-weight: 500;
+}
+
+.fm__sel b {
+  font-weight: 600;
+  color: var(--ink-950);
+}
+
+.fm__act {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fm__act--dl {
+  margin: 0 -6px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.fm__act--del {
+  color: color-mix(in srgb, var(--danger) 85%, var(--ink-950));
+}
+
+.fmdemo.is-selected .fm__hint {
+  opacity: 0;
+}
+
+.fmdemo.is-selected .fm__sel {
+  opacity: 1;
+}
+
+.fmdemo.is-pressed .fm__act--dl {
+  background: var(--brand-600);
+  color: var(--white);
+}
+
+.fm__head,
+.fm__row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 6.75rem 3.5rem;
+  align-items: center;
+  column-gap: 10px;
+  padding: 0 12px;
+}
+
+.fm__head {
+  height: 26px;
+  border-bottom: 1px solid var(--ink-200);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.fm__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fm__row {
+  position: relative;
+  height: 32px;
+  border-bottom: 1px solid var(--ink-100);
+  transition: background-color var(--duration-slow) var(--ease-out);
+}
+
+.fm__row:last-child {
+  border-bottom: 0;
+}
+
+.fm__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  background: var(--white);
+  border: 1px solid var(--ink-300);
+  border-radius: 3px;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.fm__box .bi {
+  font-size: 0.625rem;
+  color: var(--white);
+  opacity: 0;
+}
+
+.fm__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fm__name .bi {
+  flex: none;
+  font-size: 0.9375rem;
+  color: var(--ink-500);
+}
+
+.fm__name .bi-folder-fill {
+  color: var(--brand-500);
+}
+
+.fm__mod {
+  overflow: hidden;
+  font-size: 0.75rem;
+  color: var(--ink-500);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color var(--duration-slow) var(--ease-out);
+}
+
+.fm__size {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-500);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fm__head .fm__mod,
+.fm__head .fm__size {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-align: left;
+}
+
+.fm__head .fm__size {
+  text-align: right;
+}
+
+.fm__row.is-checked {
+  background: var(--brand-50);
+}
+
+.fm__row.is-checked .fm__box {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+}
+
+.fm__row.is-checked .fm__box .bi {
+  opacity: 1;
+}
+
+.fm__row.is-fresh .fm__mod {
+  color: var(--brand-700);
+}
+
+/* Drop target: a dashed brand outline and a "Drop to upload here" tag,
+   as the dashboard draws them. */
+.fm__row.is-drop {
+  background: var(--brand-50);
+  outline: 1.5px dashed var(--brand-600);
+  outline-offset: -3px;
+}
+
+.fm__drop {
+  position: absolute;
+  top: 50%;
+  left: 9.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  transform: translateY(-50%);
+  background: var(--brand-600);
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--white);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.fm__row.is-drop .fm__drop {
+  opacity: 1;
+}
+
+/* The dragged file: a page with a CSV mark, its name in a blue tag, and
+   the cursor holding it. fmdemo.js moves it with the Web Animations API. */
+.fm__ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.fm__ghostfile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 38px;
+  background: var(--white);
+  border: 1px solid var(--ink-300);
+  border-radius: 3px 8px 3px 3px;
+  box-shadow: var(--shadow-md);
+  font-size: 1rem;
+  color: var(--success);
+}
+
+.fm__ghostname {
+  padding: 1px 6px;
+  background: var(--brand-600);
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.fm__cursor {
+  position: absolute;
+  top: 22px;
+  left: calc(50% + 6px);
+  width: 14px;
+  height: 19px;
+  fill: var(--ink-950);
+  stroke: var(--white);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* Progress toast: dark, bottom right, as the dashboard shows it. */
+.fm__toast {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(17.5rem, calc(100% - 20px));
+  padding: 10px 12px;
+  background: var(--ink-950);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--paper);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.fmdemo.is-toast .fm__toast {
+  opacity: 1;
+  transform: none;
+}
+
+.fm__toastbody {
+  flex: 1;
+  min-width: 0;
+}
+
+.fm__toast b {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fm__track {
+  display: block;
+  height: 4px;
+  margin: 6px 0 4px;
+  overflow: hidden;
+  background: var(--mock-line);
+  border-radius: 2px;
+}
+
+.fm__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--brand-500);
+}
+
+.fm__meta {
+  display: block;
+  min-height: 1.2em;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--mock-dim);
+  white-space: nowrap;
+}
+
+.fm__spin {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--mock-line);
+  border-top-color: var(--brand-500);
+  border-radius: 50%;
+  animation: fmSpin 0.8s linear infinite;
+}
+
+.fm__ok {
+  display: none;
+  flex: none;
+  font-size: 1rem;
+  color: var(--success);
+}
+
+.fm__toast.is-done .fm__spin {
+  display: none;
+}
+
+.fm__toast.is-done .fm__ok {
+  display: inline-block;
+}
+
+@keyframes fmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Chrome's download button appears in the toolbar when the zip starts,
+   and its bubble drops down once it is saved. */
+.chrome-win__dl {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 -6px;
+  border-radius: 50%;
+  color: var(--ink-700);
+}
+
+.fmdemo.is-downloading .chrome-win__dl {
+  display: inline-flex;
+}
+
+.fmdemo.is-downloaded .chrome-win__dl {
+  background: var(--ink-100);
+  color: var(--brand-600);
+}
+
+.chrome-dl {
+  position: absolute;
+  top: 82px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 15.5rem;
+  padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid var(--ink-200);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--ink-700);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.fmdemo.is-downloaded .chrome-dl {
+  opacity: 1;
+  transform: none;
+}
+
+.chrome-dl__head {
+  font-weight: 500;
+  color: var(--ink-950);
+}
+
+.chrome-dl__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chrome-dl__item b {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-950);
+}
+
+.chrome-dl__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: var(--ink-100);
+  border-radius: 6px;
+  font-size: 1rem;
+  color: var(--ink-700);
+}
+
+.fm__act--copy {
+  display: none;
+}
+
+@media (max-width: 639.98px) {
+  .fmdemo__desk {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: auto;
+  }
+  .fmdemo__browser,
+  .fmdemo__term {
+    position: relative;
+    width: 100%;
+  }
+  .fmdemo__term {
+    order: -1;
+  }
+  .fmdemo .duo__nav span:nth-child(odd) {
+    display: none;
+  }
+  .fm__head,
+  .fm__row {
+    grid-template-columns: 14px minmax(0, 1fr) 3.5rem;
+  }
+  .fm__mod,
+  .fm__head .fm__mod,
+  .fm__act:not(.fm__act--dl):not(.fm__act--del) {
+    display: none;
+  }
+  .fm__drop {
+    left: auto;
+    right: 4.5rem;
+  }
+  .fm__btns--end .bi:not(:first-child) {
+    display: none;
+  }
+}
+
+/* /remote-file-management/ page pieces: dashboard screenshots get the
+   carousel's ink edge, the comparison card sits one step under its head,
+   and the file access prompt wraps instead of scrolling. */
+.spec-card__body > .fm-shot {
+  border: 1px solid var(--ink-950);
+}
+
+.fm-compare {
+  margin-top: var(--space-8);
+}
+
+/* On narrow screens the comparison keeps readable columns and scrolls
+   sideways, with the next column peeking in at the card's edge; the row
+   labels may wrap. */
+@media (max-width: 767.98px) {
+  .fm-compare .spec-table {
+    min-width: 34rem;
+  }
+  .fm-compare .spec-table td:first-child {
+    white-space: normal;
+  }
+}
+
+.cli-code--wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fm-code {
+  margin: 0;
 }
 
 /* Device map (#control on /remote-terminal/): a compact tree in the
