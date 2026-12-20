@@ -3,28 +3,32 @@ title: "Remote Terminal in Your Browser - Pinggy"
 description: "Open a terminal on any Mac, Linux or Windows device from your browser. One install command, no SSH server, no open port. Works behind NAT, CGNAT and firewalls."
 layout: landing
 date: 2026-11-04T12:00:00+05:30
-lastmod: 2026-11-07T12:00:00+05:30
+lastmod: 2026-12-19T12:00:00+05:30
 draft: false
 ---
 
 <!-- Landing page for Pinggy Devices (the remote terminal). Same ruled frame
-     as the homepage: a centered hero, the demo stage, splits, pillars, FAQ,
-     closing CTA. The page-only pieces (launch card, demo, device map,
-     spec table) are in customization.css under "Remote terminal landing"
-     and DESIGN_GUIDELINES.md 7.24. Facts come from content/docs/devices/:
+     as the homepage: a split hero with the demo beside the copy, the
+     full demo stage under it, splits, pillars, FAQ, closing CTA. The page-only pieces (launch card, demo,
+     device map, spec table) are in customization.css under "Remote
+     terminal landing" and DESIGN_GUIDELINES.md 7.24. Facts come from content/docs/devices/:
      keep the two in sync. Keep every HTML block free of blank lines, or
      Goldmark ends the block and renders the rest as Markdown. -->
 
 <main class="frame">
 
-<!-- Hero: one centered column. Headline, a short lead, three points on
-     what it is for, then the launch card: the install command for the
-     visitor's OS, ready to copy (macOS and Linux get their own tabs, though
-     they share the same command). The demo stage right below shows what
-     happens after it runs. Shell lifetime claims follow content/docs/devices/:
-     a shell outlives the browser tab, so say "keeps running", not "forever". -->
-<header class="cell hero hero--center">
+<!-- Hero (.hero--split, DESIGN_GUIDELINES.md 7.27): the copy column
+     (headline, a short lead, three points on what it is for, then the
+     launch card: the install command for the visitor's OS, ready to copy;
+     macOS and Linux get their own tabs, though they share the same
+     command) beside the demo (remote-terminal-demo hero="true"), which
+     shows what happens after it runs, then the product strip. It stacks
+     below 1200px. Shell lifetime claims follow content/docs/devices/: a
+     shell outlives the browser tab, so say "keeps running", not
+     "forever". -->
+<header class="cell hero hero--center hero--split">
   <canvas id="grid-canvas" class="hero__grid" aria-hidden="true" data-scope="parent" data-cell="48" data-base-rgb="21, 21, 21" data-base-alpha="0.07" data-glow-radius="260" data-glow-peak="0.5" data-pulse-max="4" data-head="square"></canvas>
+  <div class="hero__copy">
   <h1 class="biggestheader">Instant Remote Terminals <span class="hero__title-sub">in your browser.</span></h1>
   <p id="lead2">Run one command on any device, then open its shell from your browser. Works behind NAT and firewalls.</p>
   <ul class="hero__points">
@@ -35,7 +39,7 @@ draft: false
   <div class="hero__launch" x-data="{ os: (typeof getOS === 'function' && { windows: 'win', linux: 'linux' }[getOS()]) || 'mac' }">
   <div class="launch">
     <div class="launch__head">
-      <h2 class="launch__title" id="rtLaunchTitle">Start a remote terminal</h2>
+      <h2 class="launch__title" id="rtLaunchTitle">Connect a device</h2>
       <div class="segmented" role="group" aria-label="Operating system of the device">
         <button type="button" aria-pressed="true" :aria-pressed="(os === 'mac').toString()" @click="os = 'mac'"><i class="bi bi-apple" aria-hidden="true"></i>macOS</button>
         <button type="button" aria-pressed="false" :aria-pressed="(os === 'linux').toString()" @click="os = 'linux'"><svg class="icon-linux" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 .6c1.95 0 3.15 1.5 3.15 3.6 0 .95.3 1.65.9 2.5 1.05 1.5 1.75 3 1.75 4.6 0 2.2-2.35 3.45-5.8 3.45s-5.8-1.25-5.8-3.45c0-1.6.7-3.1 1.75-4.6.6-.85.9-1.55.9-2.5C4.85 2.1 6.05.6 8 .6ZM8 6.95c1.5 0 2.85 2.05 2.85 4.35 0 1.6-1.25 2.5-2.85 2.5s-2.85-.9-2.85-2.5c0-2.3 1.35-4.35 2.85-4.35ZM6.8 2.95a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3Zm2.4 0a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3ZM6.75 5h2.5L8 6.25Z"/><path d="M.9 14.35c.45-.85 2.45-1.2 3.75-.55.8.4.85 1.2.15 1.5-1.15.5-3.05.55-3.7.1-.3-.25-.35-.65-.2-1.05Zm14.2 0c-.45-.85-2.45-1.2-3.75-.55-.8.4-.85 1.2-.15 1.5 1.15.5 3.05.55 3.7.1.3-.25.35-.65.2-1.05Z"/></svg>Linux</button>
@@ -50,13 +54,16 @@ draft: false
   </div>
   <p class="launch__meta">
     <span x-text="{ mac: 'Paste it in Terminal on the Mac', linux: 'Paste it in a terminal on the device', win: 'Paste it in PowerShell on the device' }[os]">Paste it in Terminal on the Mac</span>
-    <span>No sudo or admin rights</span>
-    <span>Free for 1 device</span>
   </p>
   </div>
+  </div>
+  {{< remote-terminal-demo hero="true" >}}
   {{< product-nav current="remote-terminal" >}}
 </header>
 
+<!-- The original demo stage, kept under the hero: the same story told in
+     full, with the email sign-in and the live connector through Pinggy
+     between the two windows. -->
 {{< remote-terminal-demo >}}
 
 <!-- Device map beside a video. Left: what you can do with a device, as a
@@ -152,7 +159,7 @@ draft: false
   </div>
   <figure class="spec-card split__media">
     <figcaption class="spec-card__head">
-      <span>Video: Instant remote terminals in your browser</span>
+      <span>Video: Remote terminals</span>
       <span class="spec-card__meta">1:14</span>
     </figcaption>
     <div class="spec-card__body">

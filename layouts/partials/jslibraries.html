@@ -15,6 +15,8 @@
 {{ $tooltips := resources.Get "/js/tooltips.js" }}
 {{ $rtdemo := resources.Get "/js/rtdemo.js" }}
 {{ $fmdemo := resources.Get "/js/fmdemo.js" }}
+{{ $aidemo := resources.Get "/js/aidemo.js" }}
+{{ $iotdemo := resources.Get "/js/iotdemo.js" }}
 
 {{/* Blog articles get a trimmed bundle. The only interactive markup they carry
      comes from the ssh_command, pinggytunnel and tabs shortcodes, which need
@@ -30,13 +32,16 @@
      and, in its parent-scoped mode, the homepage hero grid (the canvas in
      content/_index.md). It returns immediately on pages without a
      #grid-canvas, so the main bundle carries it for the homepage. rtdemo.js
-     (the demo stage on /remote-terminal/ and the homepage) likewise returns at once without its
-     [data-rt-demo] section, and fmdemo.js (the stage on /remote-file-management/)
-     without its [data-fm-demo] section. */}}
+     (the demo stage on the homepage and /remote-terminal/, and the hero demo on /remote-terminal/) likewise returns at once without its
+     [data-rt-demo] section, fmdemo.js (the stage on /remote-file-management/)
+     without its [data-fm-demo] section, aidemo.js (the stage on
+     /ai-computer-control/) without its [data-ai-demo] section, and
+     iotdemo.js (the stage on /iot-remote-access/) without its
+     [data-iot-demo] section. */}}
 {{ $isBlog := eq .Section "blog" }}
 {{ $sources := cond $isBlog
   (slice $jquery $alpine $bootstrap $getos $pinggyshortcode $pinggycommand $cidrvalidation $cursorglow $tooltips)
-  (slice $jquery $alpine $bootstrap $getos $pinggyshortcode $pinggycommand $cidrvalidation $main $clipboard $doc $quickstart $docsearch $cursorglow $tooltips $rtdemo $fmdemo) }}
+  (slice $jquery $alpine $bootstrap $getos $pinggyshortcode $pinggycommand $cidrvalidation $main $clipboard $doc $quickstart $docsearch $cursorglow $tooltips $rtdemo $fmdemo $aidemo $iotdemo) }}
 
 {{ $js := $sources | resources.Concat (cond $isBlog "js/blog-bundle.js" "js/bundle.js") | resources.Minify | resources.Fingerprint }}
 

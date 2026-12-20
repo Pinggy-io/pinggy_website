@@ -18,7 +18,7 @@
      the selection bar's actions) follow content/docs/devices/. Folders come
      first and names sort as the Files tab sorts them. */}}
 {{- $version := (index hugo.Data.cli_releases 0).version -}}
-<div class="fmdemo" data-fm-demo data-cli-version="{{ $version }}" data-up="{{ i18n "fmDemoUploading" }}" data-up-done="{{ i18n "fmDemoUploaded" }}" data-down="{{ i18n "fmDemoDownloading" }}" data-down-done="{{ i18n "fmDemoDownloaded" }}" data-just-now="{{ i18n "fmDemoJustNow" }}">
+<div class="fmdemo hero__demo" data-fm-demo data-cli-version="{{ $version }}" data-up="{{ i18n "fmDemoUploading" }}" data-up-done="{{ i18n "fmDemoUploaded" }}" data-down="{{ i18n "fmDemoDownloading" }}" data-down-done="{{ i18n "fmDemoDownloaded" }}" data-just-now="{{ i18n "fmDemoJustNow" }}">
   <p class="visually-hidden">{{ i18n "fmDemoDesc" }}</p>
   <div class="duo fmdemo__desk" aria-hidden="true">
     <div class="chrome-win fmdemo__browser">

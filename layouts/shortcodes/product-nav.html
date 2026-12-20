@@ -3,6 +3,11 @@
      the hero's content rather than the whole frame. `current` is the id
      of the page's own product: that item is marked as the page you are on.
 
+     Each name is there twice, the full one and the short one for phones;
+     CSS shows one at a time, so screen readers hear one. The last item,
+     Quickstart, is not a product: it shows only when the bar breaks into
+     rows (below 1024px), where it fills the grid's last cell.
+
      Usage: {{< product-nav current="tunnels" >}}
      See DESIGN_GUIDELINES.md 7.26. */}}
 {{- $current := .Get "current" -}}
@@ -11,9 +16,14 @@
     {{- range hugo.Data.products }}
     <li>
       <a class="prodnav__item" href="{{ .url }}" style="--hue: var(--product-{{ .hue }})"{{ if eq .id $current }} aria-current="page"{{ end }}>
-        <i class="bi bi-{{ .icon }}" aria-hidden="true"></i>{{ .name }}
+        <i class="bi bi-{{ .icon }}" aria-hidden="true"></i><span class="prodnav__name">{{ .name }}</span><span class="prodnav__short">{{ .short | default .name }}</span>
       </a>
     </li>
     {{- end }}
+    <li class="prodnav__more">
+      <a class="prodnav__item" href="/quickstart/">
+        <i class="bi bi-lightning-charge" aria-hidden="true"></i>{{ i18n "prodnavQuickstart" }}
+      </a>
+    </li>
   </ul>
 </nav>

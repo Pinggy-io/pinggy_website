@@ -6,29 +6,36 @@
 # in the product's own color: `hue` names a --product-<hue> token in
 # assets/css/customization.css (DESIGN_GUIDELINES.md 2.5). Keep
 # names short: the bar has to fit all of them on one line in the hero's
-# content width from 1024px up, or it starts to scroll sideways.
+# content width from 1024px up. `short` is the name on phones, where the
+# bar is a two-column grid: keep it to 10 characters, so it fits one line
+# in a cell on a 320px screen.
 - id: tunnels
   name: Tunnels
+  short: Tunnels
   url: /
   icon: globe2
   hue: tunnels
 - id: remote-terminal
   name: Remote Terminals
+  short: Terminals
   url: /remote-terminal/
   icon: terminal
   hue: terminal
 - id: ai-computer-control
   name: Computer Control for AI
+  short: AI Control
   url: /ai-computer-control/
   icon: robot
   hue: ai
 - id: iot-remote-access
   name: IoT Remote Access
+  short: IoT Access
   url: /iot-remote-access/
   icon: cpu
   hue: iot
 - id: remote-file-management
   name: Remote File Management
+  short: Files
   url: /remote-file-management/
   icon: folder2-open
   hue: files

@@ -176,7 +176,7 @@ draft: false
     <span class="eyebrow">Compare</span>
     <h2>How it compares with scp, SFTP and cloud sync.</h2>
   </div>
-  <div class="spec-card fm-compare">
+  <div class="spec-card compare-card">
     <div class="spec-card__body">
     <div class="spec-table-wrap">
       <table class="spec-table">
