@@ -1,32 +1,36 @@
 ---
 title: "Remote Terminal in Your Browser - Pinggy"
-description: "Open a terminal on any Mac, Linux or Windows machine from your browser. One install command, no SSH server, no open port. Works behind NAT, CGNAT and firewalls."
+description: "Open a terminal on any Mac, Linux or Windows device from your browser. One install command, no SSH server, no open port. Works behind NAT, CGNAT and firewalls."
 layout: landing
 date: 2026-11-04T12:00:00+05:30
-lastmod: 2026-11-07T12:00:00+05:30
+lastmod: 2026-12-19T12:00:00+05:30
 draft: false
 ---
 
 <!-- Landing page for Pinggy Devices (the remote terminal). Same ruled frame
-     as the homepage: a centered hero, the demo stage, splits, pillars, FAQ,
-     closing CTA. The page-only pieces (launch card, demo, device map,
-     spec table) are in customization.css under "Remote terminal landing"
-     and DESIGN_GUIDELINES.md 7.24. Facts come from content/docs/devices/:
+     as the homepage: a split hero with the demo beside the copy, the
+     full demo stage under it, splits, pillars, FAQ, closing CTA. The page-only pieces (launch card, demo,
+     device map, spec table) are in customization.css under "Remote
+     terminal landing" and DESIGN_GUIDELINES.md 7.24. Facts come from content/docs/devices/:
      keep the two in sync. Keep every HTML block free of blank lines, or
      Goldmark ends the block and renders the rest as Markdown. -->
 
 <main class="frame">
 
-<!-- Hero: one centered column. Headline, a short lead, three points on
-     what it is for, then the launch card: the install command for the
-     visitor's OS, ready to copy (macOS and Linux get their own tabs, though
-     they share the same command). The demo stage right below shows what
-     happens after it runs. Shell lifetime claims follow content/docs/devices/:
-     a shell outlives the browser tab, so say "keeps running", not "forever". -->
-<header class="cell hero hero--center">
+<!-- Hero (.hero--split, DESIGN_GUIDELINES.md 7.27): the copy column
+     (headline, a short lead, three points on what it is for, then the
+     launch card: the install command for the visitor's OS, ready to copy;
+     macOS and Linux get their own tabs, though they share the same
+     command) beside the demo (remote-terminal-demo hero="true"), which
+     shows what happens after it runs, then the product strip. It stacks
+     below 1200px. Shell lifetime claims follow content/docs/devices/: a
+     shell outlives the browser tab, so say "keeps running", not
+     "forever". -->
+<header class="cell hero hero--center hero--split">
   <canvas id="grid-canvas" class="hero__grid" aria-hidden="true" data-scope="parent" data-cell="48" data-base-rgb="21, 21, 21" data-base-alpha="0.07" data-glow-radius="260" data-glow-peak="0.5" data-pulse-max="4" data-head="square"></canvas>
+  <div class="hero__copy">
   <h1 class="biggestheader">Instant Remote Terminals <span class="hero__title-sub">in your browser.</span></h1>
-  <p id="lead2">Run one command on any machine, then open its shell from your browser. Works behind NAT and firewalls.</p>
+  <p id="lead2">Run one command on any device, then open its shell from your browser. Works behind NAT and firewalls.</p>
   <ul class="hero__points">
     <li class="hero__point--no-phone"><span class="hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2" /><path d="M6.5 10l2.5 2-2.5 2M11 15h2.5" /><path class="ac-fill" d="M17 6.9l.75 2.1 2.1.75-2.1.75L17 12.6l-.75-2.1-2.1-.75 2.1-.75z" /></svg></span>Run Claude Code, Codex or any long task</li>
     <li class="hero__point--no-phone"><span class="hero__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dash" d="M4.75 4.75h14.5a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2V6.75a2 2 0 0 1 2-2zM2.75 8.25h18.5" /><path class="ac" d="M1.5 14h5l1.75-3.5 2.5 6.5 2-4.5 1.25 1.5h8.5" /></svg></span>Close the browser, it keeps running</li>
@@ -35,8 +39,8 @@ draft: false
   <div class="hero__launch" x-data="{ os: (typeof getOS === 'function' && { windows: 'win', linux: 'linux' }[getOS()]) || 'mac' }">
   <div class="launch">
     <div class="launch__head">
-      <h2 class="launch__title" id="rtLaunchTitle">Start a remote terminal</h2>
-      <div class="segmented" role="group" aria-label="Operating system of the machine">
+      <h2 class="launch__title" id="rtLaunchTitle">Connect a device</h2>
+      <div class="segmented" role="group" aria-label="Operating system of the device">
         <button type="button" aria-pressed="true" :aria-pressed="(os === 'mac').toString()" @click="os = 'mac'"><i class="bi bi-apple" aria-hidden="true"></i>macOS</button>
         <button type="button" aria-pressed="false" :aria-pressed="(os === 'linux').toString()" @click="os = 'linux'"><svg class="icon-linux" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 .6c1.95 0 3.15 1.5 3.15 3.6 0 .95.3 1.65.9 2.5 1.05 1.5 1.75 3 1.75 4.6 0 2.2-2.35 3.45-5.8 3.45s-5.8-1.25-5.8-3.45c0-1.6.7-3.1 1.75-4.6.6-.85.9-1.55.9-2.5C4.85 2.1 6.05.6 8 .6ZM8 6.95c1.5 0 2.85 2.05 2.85 4.35 0 1.6-1.25 2.5-2.85 2.5s-2.85-.9-2.85-2.5c0-2.3 1.35-4.35 2.85-4.35ZM6.8 2.95a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3Zm2.4 0a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3ZM6.75 5h2.5L8 6.25Z"/><path d="M.9 14.35c.45-.85 2.45-1.2 3.75-.55.8.4.85 1.2.15 1.5-1.15.5-3.05.55-3.7.1-.3-.25-.35-.65-.2-1.05Zm14.2 0c-.45-.85-2.45-1.2-3.75-.55-.8.4-.85 1.2-.15 1.5 1.15.5 3.05.55 3.7.1.3-.25.35-.65.2-1.05Z"/></svg>Linux</button>
         <button type="button" aria-pressed="false" :aria-pressed="(os === 'win').toString()" @click="os = 'win'"><i class="bi bi-windows" aria-hidden="true"></i>Windows</button>
@@ -49,13 +53,17 @@ draft: false
     </div>
   </div>
   <p class="launch__meta">
-    <span x-text="{ mac: 'Paste it in Terminal on the Mac', linux: 'Paste it in a terminal on the machine', win: 'Paste it in PowerShell on the machine' }[os]">Paste it in Terminal on the Mac</span>
-    <span>No sudo or admin rights</span>
-    <span>Free for 1 device</span>
+    <span x-text="{ mac: 'Paste it in Terminal on the Mac', linux: 'Paste it in a terminal on the device', win: 'Paste it in PowerShell on the device' }[os]">Paste it in Terminal on the Mac</span>
   </p>
   </div>
+  </div>
+  {{< remote-terminal-demo hero="true" >}}
+  {{< product-nav current="remote-terminal" >}}
 </header>
 
+<!-- The original demo stage, kept under the hero: the same story told in
+     full, with the email sign-in and the live connector through Pinggy
+     between the two windows. -->
 {{< remote-terminal-demo >}}
 
 <!-- Device map beside a video. Left: what you can do with a device, as a
@@ -151,7 +159,7 @@ draft: false
   </div>
   <figure class="spec-card split__media">
     <figcaption class="spec-card__head">
-      <span>Video: Instant remote terminals in your browser</span>
+      <span>Video: Remote terminals</span>
       <span class="spec-card__meta">1:14</span>
     </figcaption>
     <div class="spec-card__body">
@@ -206,7 +214,7 @@ draft: false
       <h3>Home lab</h3>
       <p class="pillar__sub">NAS boxes, mini PCs, old laptops</p>
       <ul class="featurelist">
-        <li><i class="bi bi-check2-circle me-2"></i><span>All your machines in one list, each with its own page.</span></li>
+        <li><i class="bi bi-check2-circle me-2"></i><span>All your devices in one list, each with its own page.</span></li>
         <li><i class="bi bi-check2-circle me-2"></i><span>Start and stop tunnels to the services they run.</span></li>
       </ul>
     </article>
@@ -216,7 +224,7 @@ draft: false
       <p class="pillar__sub">Help someone on another network</p>
       <ul class="featurelist">
         <li><i class="bi bi-check2-circle me-2"></i><span>Send them one install command with a device token from your dashboard.</span></li>
-        <li><i class="bi bi-check2-circle me-2"></i><span>Their machine shows up in your account. No email or code on their side.</span></li>
+        <li><i class="bi bi-check2-circle me-2"></i><span>Their device shows up in your account. No email or code on their side.</span></li>
         <li><i class="bi bi-check2-circle me-2"></i><span>Delete the device when you're done, and its token stops working.</span></li>
       </ul>
     </article>
@@ -240,14 +248,14 @@ draft: false
     <h2>No open ports, secure by design.</h2>
     <p class="prose">
       The agent makes one outbound connection and accepts none. There is
-      no SSH server to patch and nothing on the machine for a scanner to
+      no SSH server to patch and nothing on the device for a scanner to
       knock on.
     </p>
     <ul class="featurelist">
       <li><i class="bi bi-check2-circle me-2"></i><span>The device token is saved in <code>device.json</code>, readable only by your user on macOS and Linux.</span></li>
       <li><i class="bi bi-check2-circle me-2"></i><span>The agent never logs what you type in a shell.</span></li>
       <li><i class="bi bi-check2-circle me-2"></i><span>The screen copy that redraws a reopened tab stays in memory and is gone when the shell ends.</span></li>
-      <li><i class="bi bi-check2-circle me-2"></i><span>Revoke a machine by deleting it or rotating its token.</span></li>
+      <li><i class="bi bi-check2-circle me-2"></i><span>Revoke a device by deleting it or rotating its token.</span></li>
       <li><i class="bi bi-check2-circle me-2"></i><span>Anyone signed in to your Pinggy account can open a shell on your devices, so turn on 2-factor authentication.</span></li>
     </ul>
     <div class="split__actions">
@@ -287,15 +295,15 @@ draft: false
   <div class="faq__list">
     <div class="accordion" id="accordionRtFaq">
       <div class="accordion-item" x-show="$el.textContent.toLowerCase().includes(searchTerm.toLowerCase())">
-        <h3 class="accordion-header" id="rtFaqH1"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rtFaq1" aria-expanded="false" aria-controls="rtFaq1">Do I need an SSH server on the machine?</button></h3>
+        <h3 class="accordion-header" id="rtFaqH1"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rtFaq1" aria-expanded="false" aria-controls="rtFaq1">Do I need an SSH server on the device?</button></h3>
         <div id="rtFaq1" class="accordion-collapse collapse" aria-labelledby="rtFaqH1" data-bs-parent="#accordionRtFaq">
-          <div class="accordion-body"><p>No. The Pinggy CLI starts the shell itself. Nothing on the machine listens for incoming connections, so there is no <code>sshd</code> to install and no port 22 to open.</p></div>
+          <div class="accordion-body"><p>No. The Pinggy CLI starts the shell itself. Nothing on the device listens for incoming connections, so there is no <code>sshd</code> to install and no port 22 to open.</p></div>
         </div>
       </div>
       <div class="accordion-item" x-show="$el.textContent.toLowerCase().includes(searchTerm.toLowerCase())">
         <h3 class="accordion-header" id="rtFaqH2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rtFaq2" aria-expanded="false" aria-controls="rtFaq2">Does it work behind NAT, CGNAT or a firewall?</button></h3>
         <div id="rtFaq2" class="accordion-collapse collapse" aria-labelledby="rtFaqH2" data-bs-parent="#accordionRtFaq">
-          <div class="accordion-body"><p>Yes, as long as the machine can make outbound connections to Pinggy. The agent dials out and keeps that connection open, and your browser reaches the shell through the dashboard. You don't need a public IP or any router change.</p></div>
+          <div class="accordion-body"><p>Yes, as long as the device can make outbound connections to Pinggy. The agent dials out and keeps that connection open, and your browser reaches the shell through the dashboard. You don't need a public IP or any router change.</p></div>
         </div>
       </div>
       <div class="accordion-item" x-show="$el.textContent.toLowerCase().includes(searchTerm.toLowerCase())">
@@ -307,7 +315,7 @@ draft: false
       <div class="accordion-item" x-show="$el.textContent.toLowerCase().includes(searchTerm.toLowerCase())">
         <h3 class="accordion-header" id="rtFaqH4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rtFaq4" aria-expanded="false" aria-controls="rtFaq4">What happens when I close the browser tab?</button></h3>
         <div id="rtFaq4" class="accordion-collapse collapse" aria-labelledby="rtFaqH4" data-bs-parent="#accordionRtFaq">
-          <div class="accordion-body"><p>The shell keeps running. Open the device's Terminal tab again and the screen is redrawn as you left it. The same happens when the machine's connection drops for a while.</p></div>
+          <div class="accordion-body"><p>The shell keeps running. Open the device's Terminal tab again and the screen is redrawn as you left it. The same happens when the device's connection drops for a while.</p></div>
         </div>
       </div>
       <div class="accordion-item" x-show="$el.textContent.toLowerCase().includes(searchTerm.toLowerCase())">
@@ -317,9 +325,9 @@ draft: false
         </div>
       </div>
       <div class="accordion-item" x-show="$el.textContent.toLowerCase().includes(searchTerm.toLowerCase())">
-        <h3 class="accordion-header" id="rtFaqH6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rtFaq6" aria-expanded="false" aria-controls="rtFaq6">How do I keep the machine connected after I close the terminal?</button></h3>
+        <h3 class="accordion-header" id="rtFaqH6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rtFaq6" aria-expanded="false" aria-controls="rtFaq6">How do I keep the device connected after I close the terminal?</button></h3>
         <div id="rtFaq6" class="accordion-collapse collapse" aria-labelledby="rtFaqH6" data-bs-parent="#accordionRtFaq">
-          <div class="accordion-body"><p>Run <code>pinggy device connect -b</code>. The agent then runs in the background in the Pinggy CLI daemon. It stops with <code>pinggy device stop</code> and when the machine reboots. After a reboot, run the same command again: the token is saved, so it asks nothing.</p></div>
+          <div class="accordion-body"><p>Run <code>pinggy device connect -b</code>. The agent then runs in the background in the Pinggy CLI daemon. It stops with <code>pinggy device stop</code> and when the device reboots. After a reboot, run the same command again: the token is saved, so it asks nothing.</p></div>
         </div>
       </div>
       <div class="accordion-item" x-show="$el.textContent.toLowerCase().includes(searchTerm.toLowerCase())">
@@ -335,9 +343,9 @@ draft: false
         </div>
       </div>
       <div class="accordion-item" x-show="$el.textContent.toLowerCase().includes(searchTerm.toLowerCase())">
-        <h3 class="accordion-header" id="rtFaqH9"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rtFaq9" aria-expanded="false" aria-controls="rtFaq9">How do I take away access to a machine?</button></h3>
+        <h3 class="accordion-header" id="rtFaqH9"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rtFaq9" aria-expanded="false" aria-controls="rtFaq9">How do I take away access to a device?</button></h3>
         <div id="rtFaq9" class="accordion-collapse collapse" aria-labelledby="rtFaqH9" data-bs-parent="#accordionRtFaq">
-          <div class="accordion-body"><p>Delete the device, or rotate its token, in the dashboard. <code>pinggy device remove</code> only deletes the token from the machine, and the device stays in your account.</p></div>
+          <div class="accordion-body"><p>Delete the device, or rotate its token, in the dashboard. <code>pinggy device remove</code> only deletes the token stored on the device. The device stays in your account.</p></div>
         </div>
       </div>
     </div>
@@ -346,10 +354,10 @@ draft: false
 
 <!-- Closing call to action -->
 <section class="cell cta" id="get-started">
-  <h2>Add a machine in one command.<span>Open its terminal from anywhere.</span></h2>
+  <h2>Add a device in one command.<span>Open its terminal from anywhere.</span></h2>
   <div class="cta__actions">
     <div class="cmd">
-      <input class="cmd__text" id="rtCtaCmd" type="text" readonly value="curl -fsSL https://pinggy.io/install.sh | sh" aria-label="Command to add this machine as a Pinggy device" />
+      <input class="cmd__text" id="rtCtaCmd" type="text" readonly value="curl -fsSL https://pinggy.io/install.sh | sh" aria-label="Command to add this device to Pinggy" />
       <button class="cmd__copy" type="button" aria-label="Copy command to clipboard" onclick="copytoclipboard(this,'#rtCtaCmd')"><i class="bi bi-clipboard"></i></button>
     </div>
     <a class="btn btn-outline-pinggy btn-lg" href="/docs/devices/">
