@@ -1,9 +1,10 @@
 ---
 title: "Remote Terminal in Your Browser - Pinggy"
 description: "Open a terminal on any Mac, Linux or Windows device from your browser. One install command, no SSH server, no open port. Works behind NAT, CGNAT and firewalls."
+og_image: "/assets/og/remote-terminal.jpg"
 layout: landing
 date: 2026-11-04T12:00:00+05:30
-lastmod: 2026-12-19T12:00:00+05:30
+lastmod: 2026-12-20T12:00:00+05:30
 draft: false
 ---
 

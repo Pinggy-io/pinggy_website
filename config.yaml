@@ -19,11 +19,12 @@ languages:
       ogLocale: "en_US"
     menus:
       main:
-        # Remote Terminal is the second product after tunnels, so it leads
-        # the nav. Home, Compare, Use Cases and Blog moved to the footer.
-        - name: Remote Terminal
-          identifier: remote-terminal
-          pageRef: /remote-terminal
+        # Products leads the nav: a dropdown of every Pinggy product, which
+        # layouts/partials/navbar.html builds from data/products.yaml (the
+        # product strip's list), so it needs no URL here. Home, Compare,
+        # Use Cases and Blog moved to the footer.
+        - name: Products
+          identifier: products
           weight: 95
         - name: Download
           identifier: download
@@ -49,11 +50,10 @@ languages:
       ogLocale: "es_ES"
     menus:
       main:
-        # /remote-terminal/ is English only, so this links by URL: a pageRef
-        # would not resolve on the Spanish site.
-        - name: Terminal remota
-          identifier: remote-terminal
-          url: /remote-terminal/
+        # The products dropdown (see the English menu). Its pages are
+        # English only; the data file links them by URL.
+        - name: Productos
+          identifier: products
           weight: 95
         - name: Descargar
           identifier: download

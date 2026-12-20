@@ -5,13 +5,23 @@
 <meta property="og:locale:alternate" content="{{ .Site.Params.ogLocale }}" />
 {{ end }}
 <meta property="og:type" content="website" />
+{{- /* Share title: the page title, with " - Pinggy" added only when the
+     title doesn't name Pinggy already (the landing pages' titles end in
+     it, which used to read "... - Pinggy - Pinggy"). */}}
+{{- $shareTitle := "Pinggy - Simple Localhost Tunnels" }}
+{{- if not .IsHome }}
+{{- $shareTitle = .Page.Title }}
+{{- if and $shareTitle (not (strings.Contains $shareTitle .Site.Title)) }}
+{{- $shareTitle = printf "%s - %s" $shareTitle .Site.Title }}
+{{- end }}
+{{- end }}
 <meta
   name="twitter:title"
-  content="{{ if .IsHome }}Pinggy - Simple Localhost Tunnels{{ else }}{{ if .Page.Title }}{{ .Page.Title }} - {{.Site.Title}}{{ end }}{{ end }}"
+  content="{{ $shareTitle }}"
 />
 <meta
   property="og:title"
-  content="{{ if .IsHome }}Pinggy - Simple Localhost Tunnels{{ else }}{{ if .Page.Title }}{{ .Page.Title }} - {{.Site.Title}}{{ end }}{{ end }}"
+  content="{{ $shareTitle }}"
 />
 <meta
   name="description"
@@ -27,7 +37,10 @@
 />
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:site_name" content="Pinggy" />
-<meta property="og:image" content="https://pinggy.io/assets/pinggy_og_img.jpg" />
+{{- /* og_image in front matter (a path under static/, such as
+     /assets/og/remote-terminal.jpg) gives a page its own share image;
+     the rest share the site's. */}}
+<meta property="og:image" content="{{ with .Params.og_image }}{{ . | absURL }}{{ else }}https://pinggy.io/assets/pinggy_og_img.jpg{{ end }}" />
 <meta name="author" content="Pinggy" />
 <meta name="twitter:creator" content="Pinggy" />
 <meta name="twitter:card" content="summary_large_image" />

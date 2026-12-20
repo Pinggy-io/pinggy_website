@@ -1,9 +1,10 @@
 ---
 title: "Computer Control for AI Apps - Pinggy"
-description: "With Pinggy, Claude, ChatGPT or Gemini can work on all your devices from one chat. It can run your app on a Windows PC, check it from a Linux laptop and share it with a link, on only the devices you choose and with no SSH keys or open ports."
+description: "Connect Claude, ChatGPT or Gemini to your Windows, Mac and Linux devices through an MCP server. One chat can run commands and share apps, with no open ports."
+og_image: "/assets/og/ai-computer-control.jpg"
 layout: landing
 date: 2026-12-19T12:00:00+05:30
-lastmod: 2026-12-19T12:00:00+05:30
+lastmod: 2026-12-20T12:00:00+05:30
 draft: false
 ---
 
