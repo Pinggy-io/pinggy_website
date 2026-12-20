@@ -1796,18 +1796,24 @@ body.has-frame:not(.is-scrolled) .navbar.navbar-expand-lg {
 }
 
 /* ---- Hero ------------------------------------------------ */
-/* No top padding: the announcement tag sits in the first 48px row, right
-   under the navbar, and the columns start one row gap (48px) below it.
-   The copy centers vertically on the configurator, and on wide screens the
-   pair is inset by two grid cells (96px) a side, so the two columns read
-   as one compact block instead of spreading to the frame rules. */
+/* The columns start one grid cell (48px) under the navbar, on the hero
+   grid's first line. When an announcement tag (7.3) is in the hero it
+   takes that first 48px row instead, right under the navbar, and the
+   columns start one row gap below it. The copy centers vertically on the
+   configurator, and on wide screens the pair is inset by two grid cells
+   (96px) a side, so the two columns read as one compact block instead of
+   spreading to the frame rules. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   grid-template-rows: minmax(var(--space-8), auto);
   align-items: center;
   gap: var(--space-6) var(--space-8);
-  padding: 0 var(--cell-pad-x) var(--space-8);
+  padding: var(--space-8) var(--cell-pad-x);
+}
+
+.hero:has(> .tag) {
+  padding-top: 0;
 }
 
 @media (min-width: 1280px) {
@@ -3132,6 +3138,44 @@ a.spec-card:hover {
   box-shadow: inset 0 0 0 2px var(--brand-500);
 }
 
+/* "New" on a product that just launched (`new: true` in the data file):
+   a small chip in the cell's top right corner, 4px in from its rules:
+   the chip's tint (7.15) with --brand-700 text (5.9:1) and a 1px
+   --brand-600 border all round. On the current product it drops 2px,
+   under the brand rule. */
+.prodnav__item {
+  position: relative;
+}
+
+.prodnav__new {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--brand-600);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+}
+
+.prodnav__item[aria-current="page"] .prodnav__new {
+  top: calc(var(--space-1) + 2px);
+}
+
+/* In the bar and its rows the names are centered, so a cell with a
+   badge keeps 40px on its right, the badge's width and a gap: the name
+   centers in the room left of the badge. (The phone grid sets names
+   left, where they end well before it.) */
+@media (min-width: 768px) {
+  .prodnav__item--new {
+    padding-right: calc(var(--space-5) + var(--space-4));
+  }
+}
+
 /* The short names (phones) and the Quickstart cell (rows) wait for the
    breakpoints below. */
 .prodnav__short,
@@ -3139,12 +3183,12 @@ a.spec-card:hover {
   display: none;
 }
 
-/* Below lg the names no longer fit on one line. Instead of scrolling,
-   the bar breaks into rows so every product stays in view: the first
-   three over the rest, with Quickstart joining the second row so both
-   rows hold three (the ::after is a zero-height line break placed after
-   the third), each row filling the width. */
-@media (max-width: 1023.98px) {
+/* Below xl the names and the room kept for their badges no longer fit
+   on one line. Instead of scrolling, the bar breaks into rows so every product stays in view:
+   the first three over the rest, with Quickstart joining the second row
+   so both rows hold three (the ::after is a zero-height line break placed
+   after the third), each row filling the width. */
+@media (max-width: 1199.98px) {
   .prodnav__list {
     flex-wrap: wrap;
     overflow: visible;
@@ -3171,10 +3215,12 @@ a.spec-card:hover {
   }
 }
 
-/* Phones: a ruled two-column grid of six cells, the five products and
-   Quickstart. Each shows its short name (data/products.yaml) on one line,
-   left after its icon, so every cell is the same height. */
-@media (max-width: 639.98px) {
+/* Phones and small tablets: a ruled two-column grid of six cells, the
+   five products and Quickstart. Each shows its short name
+   (data/products.yaml) on one line, left after its icon, so every cell is
+   the same height. It starts below md, not sm: from 640 to about 700px
+   the second row of three, with its badges' room, no longer fits. */
+@media (max-width: 767.98px) {
   .prodnav__list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3218,6 +3264,16 @@ a.spec-card:hover {
 
   .prodnav__short {
     display: inline;
+  }
+}
+
+/* Below 390px the longer short names reach under the corner badge, so
+   the cells grow to 52px and every name sits 12px lower (badge or not,
+   so a row's names stay level), clear of it. */
+@media (max-width: 389.98px) {
+  .prodnav__item {
+    min-height: 52px;
+    padding-top: var(--space-3);
   }
 }
 

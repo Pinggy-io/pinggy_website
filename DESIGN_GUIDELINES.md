@@ -223,11 +223,11 @@ Bootstrap components are squared outside the blog (`.btn`, `.card`, `.form-contr
 
 ### 7.3 Announcement tag
 
-`.tag`: square, `--white`, 1px `--ink-200`, Plex `--text-ui`, padding `10px 18px`; border turns `--ink-950` on hover. A `.tag__new` label inside: `--brand-600` fill, white, 11px uppercase. Used once, in its own row at the top of the hero, centered across both columns. In the hero it is slimmer (padding `7px 16px`, about 36px tall) and sits inside the first 48px hero-grid row, a few px under the navbar, the way the old full-width notice did.
+`.tag`: square, `--white`, 1px `--ink-200`, Plex `--text-ui`, padding `10px 18px`; border turns `--ink-950` on hover. A `.tag__new` label inside: `--brand-600` fill, white, 11px uppercase. Not on any page right now; when there is an announcement it goes in its own row at the top of the homepage hero, centered across both columns. In the hero it is slimmer (padding `7px 16px`, about 36px tall) and sits inside the first 48px hero-grid row, a few px under the navbar, the way the old full-width notice did.
 
 ### 7.4 Hero
 
-- Top row: the centered tag (§7.3).
+- Top: 48px of padding, so the columns start on the hero grid's first line. With an announcement tag (§7.3) the tag takes that first 48px row instead and the columns start one row gap below it (`.hero:has(> .tag)` drops the padding).
 - Left: h1 (max about 14ch), muted mono subhead, `#lead2` prose (sans 17px, `--ink-700`), trial block, `#trynow` ruled link.
 - Right: the configurator spec card (§7.8).
 - Bottom row: the product strip (§7.26) across both columns.
@@ -411,9 +411,10 @@ A download page with a fixed structure, kept from before the redesign: a two-col
 
 - **Shape:** built like the segmented switch (§7.24): one 1px `--ink-200` shell on `--paper`, options split by rules, 44px tall. Each option is a link: a 14px Bootstrap icon in its product's hue (§2.5, set per item from `hue` in the data file) and the name in Plex `--text-ui`/500, `--ink-700`, centered, on one line. Options take their names' widths and share the spare room.
 - **Current product:** `--white` fill, `--ink-950` text, a 2px `--brand-600` inset rule along the top (facing the hero it belongs to). The rule stays brand on every page, whatever the product's hue.
+- **New badge:** a product with `new: true` in the data file gets a small "New" chip (`.prodnav__new`, i18n `prodnavNew`) in its cell's top right corner, 4px in from the rules: the `.chip` tint (§7.15) with `--brand-700` text (5.9:1) and a 1px `--brand-600` border all round, Plex 10px/600 uppercase with eyebrow tracking, 12px line, `0 4px` padding. On the current product it drops 2px, under the brand rule. From 768px, where names are centered, a cell with a badge keeps 40px on its right (`.prodnav__item--new`), so its name centers in the room left of the badge. Below 390px the longer short names reach under the badge, so the cells grow to 52px and every name sits 12px lower. A solid `--brand-600` fill is too loud four times over in the hero, the chip's own `--brand-100` border too faint, and a badge on a cell's top rule is ambiguous once the bar breaks into rows. Take the flag off once a product has been out a while.
 - **Hover:** `--white` fill, text `--ink-950`. Icons keep their hue in every state. No motion. **Focus:** a 2px `--brand-500` inset ring.
 - **Entrance:** `heroFadeUp` after the rest of the hero (300ms delay).
-- **Narrow widths:** the bar never scrolls; every product stays in view. Below `lg` (1024px) it breaks into two rows of three, each filling the width and split from the next by a rule: the first three products, then the other two and a Quickstart link (`/quickstart/`, icon in `--ink-500`, since it is not a product). Below `sm` (640px) it becomes a ruled two-column grid of the same six cells, each name left after its icon on one line, so every cell is the same height. Phones show each product's `short` name from `data/products.yaml` (10 characters at most, so it fits a cell at 320px).
+- **Narrow widths:** the bar never scrolls; every product stays in view. Below `xl` (1200px), where the names and the badges' room no longer fit one line, it breaks into two rows of three, each filling the width and split from the next by a rule: the first three products, then the other two and a Quickstart link (`/quickstart/`, icon in `--ink-500`, since it is not a product). Below `md` (768px, since from 640 to about 700px the second row, with the badges' room, no longer fits) it becomes a ruled two-column grid of the same six cells, each name left after its icon on one line, so every cell is the same height. The grid shows each product's `short` name from `data/products.yaml` (10 characters at most, so it fits a cell at 320px).
 - **Centered heroes:** in a `.hero--center` landing hero the bar sits under the launch card, `--space-10` below it, at the homepage hero's content width (`--frame-max` less the hero's side padding). In a split hero (§7.27) it spans both columns, `--space-8` below them.
 
 ### 7.27 Split hero and files demo (`/remote-file-management/`)
