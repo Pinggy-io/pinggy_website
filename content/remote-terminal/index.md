@@ -158,18 +158,15 @@ draft: false
       </ol>
     </div>
   </div>
-  <figure class="spec-card split__media">
-    <figcaption class="spec-card__head">
-      <span>Video: Remote terminals</span>
-      <span class="spec-card__meta">1:14</span>
-    </figcaption>
-    <div class="spec-card__body">
-      <div class="videocontainer ratio ratio-16x9">
-        <button type="button" class="videoplay" data-yt="dL8CL37-cSo" aria-label="Play video: Get instant remote terminals in your browser" onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+this.dataset.yt+'?autoplay=1&amp;rel=0';f.title='Get Instant Remote Terminals in your browser - Pinggy Remote Terminals';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;this.parentNode.classList.add('is-playing');this.replaceWith(f);f.focus();">
-          <img src="/assets/remote-terminal-launch-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-        </button>
-      </div>
+  <figure class="shot shot--ruled split__media">
+    <div class="videocontainer ratio ratio-16x9">
+      <button type="button" class="videoplay" data-yt="dL8CL37-cSo" aria-label="Play video: Get instant remote terminals in your browser" onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+this.dataset.yt+'?autoplay=1&amp;rel=0';f.title='Get Instant Remote Terminals in your browser - Pinggy Remote Terminals';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;this.parentNode.classList.add('is-playing');this.replaceWith(f);f.focus();">
+        <img src="/assets/remote-terminal-launch-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+      </button>
     </div>
+    <figcaption class="shot__caption">
+      <b>Video: Remote terminals</b>
+    </figcaption>
   </figure>
 </section>
 
