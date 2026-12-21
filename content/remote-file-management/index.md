@@ -81,18 +81,16 @@ draft: false
       </a>
     </div>
   </div>
-  <figure class="spec-card split__media">
-    <figcaption class="spec-card__head">
-      <span>Pinggy Devices: Files tab</span>
-      <span class="spec-card__meta">dashboard.pinggy.io</span>
+  <figure class="shot split__media">
+    <img src="/assets/files/files_tab.webp" alt="Files tab of a Pinggy device in the dashboard, with the home folder's list and the details of the selected Downloads folder" width="1395" height="679" loading="lazy" decoding="async" />
+    <figcaption class="shot__caption">
+      <b>Pinggy Devices: Files tab</b>
+      <span>dashboard.pinggy.io</span>
     </figcaption>
-    <div class="spec-card__body">
-      <img class="fm-shot" src="/assets/files/files_tab.webp" alt="Files tab of a Pinggy device in the dashboard, with the home folder's list and the details of the selected Downloads folder" width="1400" height="681" loading="lazy" decoding="async" />
-    </div>
   </figure>
 </section>
 
-<!-- Upload and download: two screenshots in the TUI carousel's card -->
+<!-- Upload and download: two screenshots as shot slides -->
 <section class="cell split split--flip" id="transfer">
   <div class="split__text">
     <span class="eyebrow">Upload and download</span>
@@ -106,29 +104,22 @@ draft: false
       <li><i class="bi bi-check2-circle me-2"></i><span>Uploads never replace an existing file.</span></li>
     </ul>
   </div>
-  <div class="spec-card split__media tui-card">
-    <div class="spec-card__head">
-      <span>Uploads and downloads</span>
+  <figure id="carouselFmTransfer" class="shot split__media carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner">
+      <div class="carousel-item active"><img src="/assets/files/files_upload_drop.webp" alt="Three files dragged onto the Documents folder in the Pinggy Devices Files tab, with the row marked Drop to upload here" width="1395" height="679" loading="lazy" decoding="async" /></div>
+      <div class="carousel-item"><img src="/assets/files/files_transfer_tray.webp" alt="Downloads and uploads tray in the Pinggy Devices Files tab, with 3 files uploading to Documents, their progress and speed, and a Cancel button" width="1395" height="679" loading="lazy" decoding="async" /></div>
+    </div>
+    <figcaption class="shot__caption shot__caption--slides">
+      <span class="carousel-indicators shot__steps">
+        <span class="active" aria-current="true" data-bs-target="#carouselFmTransfer" data-bs-slide-to="0"><b>1.</b> Three files dropped on the Documents folder</span>
+        <span data-bs-target="#carouselFmTransfer" data-bs-slide-to="1"><b>2.</b> The tray, with progress and speed for each transfer</span>
+      </span>
       <span class="tui-card__nav">
         <button class="tui-card__btn" type="button" data-bs-target="#carouselFmTransfer" data-bs-slide="prev" aria-label="Previous screenshot"><i class="bi bi-chevron-left"></i></button>
         <button class="tui-card__btn" type="button" data-bs-target="#carouselFmTransfer" data-bs-slide="next" aria-label="Next screenshot"><i class="bi bi-chevron-right"></i></button>
       </span>
-    </div>
-    <div class="spec-card__body">
-      <div id="carouselFmTransfer" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="/assets/files/files_upload_drop.webp" alt="Three files dragged onto the Documents folder in the Pinggy Devices Files tab, with the row marked Drop to upload here" width="1400" height="681" loading="lazy" decoding="async" />
-            <p class="tui-card__caption"><span>01</span>Three files dropped on the Documents folder</p>
-          </div>
-          <div class="carousel-item">
-            <img src="/assets/files/files_transfer_tray.webp" alt="Downloads and uploads tray in the Pinggy Devices Files tab, with 3 files uploading to Documents, their progress and speed, and a Cancel button" width="1400" height="681" loading="lazy" decoding="async" />
-            <p class="tui-card__caption"><span>02</span>The tray, with progress and speed for each transfer</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    </figcaption>
+  </figure>
 </section>
 
 <!-- Organize: actions menu and the changes tray -->
@@ -145,29 +136,22 @@ draft: false
       <li><i class="bi bi-check2-circle me-2"></i><span>System folders and mounted disks are protected.</span></li>
     </ul>
   </div>
-  <div class="spec-card split__media tui-card">
-    <div class="spec-card__head">
-      <span>File actions</span>
+  <figure id="carouselFmOrganize" class="shot split__media carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner">
+      <div class="carousel-item active"><img src="/assets/files/files_actions_menu.webp" alt="Actions menu on a folder row in the Pinggy Devices Files tab, with Rename, Copy to, Move to, Download, Copy path and Delete" width="1395" height="679" loading="lazy" decoding="async" /></div>
+      <div class="carousel-item"><img src="/assets/files/files_changes_tray.webp" alt="Changes tray in the Pinggy Devices Files tab, showing a folder moving to a backup drive" width="1395" height="679" loading="lazy" decoding="async" /></div>
+    </div>
+    <figcaption class="shot__caption shot__caption--slides">
+      <span class="carousel-indicators shot__steps">
+        <span class="active" aria-current="true" data-bs-target="#carouselFmOrganize" data-bs-slide-to="0"><b>1.</b> The actions menu on a folder row</span>
+        <span data-bs-target="#carouselFmOrganize" data-bs-slide-to="1"><b>2.</b> A folder moving to a backup drive</span>
+      </span>
       <span class="tui-card__nav">
         <button class="tui-card__btn" type="button" data-bs-target="#carouselFmOrganize" data-bs-slide="prev" aria-label="Previous screenshot"><i class="bi bi-chevron-left"></i></button>
         <button class="tui-card__btn" type="button" data-bs-target="#carouselFmOrganize" data-bs-slide="next" aria-label="Next screenshot"><i class="bi bi-chevron-right"></i></button>
       </span>
-    </div>
-    <div class="spec-card__body">
-      <div id="carouselFmOrganize" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="/assets/files/files_actions_menu.webp" alt="Actions menu on a folder row in the Pinggy Devices Files tab, with Rename, Copy to, Move to, Download, Copy path and Delete" width="1400" height="681" loading="lazy" decoding="async" />
-            <p class="tui-card__caption"><span>01</span>The actions menu on a folder row</p>
-          </div>
-          <div class="carousel-item">
-            <img src="/assets/files/files_changes_tray.webp" alt="Changes tray in the Pinggy Devices Files tab, showing a folder moving to a backup drive" width="1400" height="681" loading="lazy" decoding="async" />
-            <p class="tui-card__caption"><span>02</span>A folder moving to a backup drive</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    </figcaption>
+  </figure>
 </section>
 
 <!-- Compare: what each way of moving files needs. Keep the claims about
