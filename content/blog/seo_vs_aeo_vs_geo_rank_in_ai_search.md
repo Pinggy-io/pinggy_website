@@ -43,7 +43,7 @@ AEO, answer engine optimization, dates from at least 2018, the featured-snippet 
 
 Google's generative AI optimization guide, published May 15, 2026, defines both and then says: "From Google Search's perspective, optimizing for generative AI search is optimizing for the search experience, and thus still SEO."
 
-The difference is the output. SEO competes for a position in a list and counts clicks. AEO and GEO compete to be one of the few sources a model cites, and count citations and mentions. The machinery underneath is the same: crawl -> index -> retrieve -> rank, with a language model at the end.
+The difference is the output. SEO competes for a position in a list and counts clicks. {{< link href="https://www.safaridigital.com.au/ai-seo-agency/" >}}Ranking in AEO and GEO{{< /link >}} means competing to be one of the few sources a model cites, and counting citations and mentions. The machinery underneath is the same: crawl -> index -> retrieve -> rank, with a language model at the end.
 
 ## How an AI answer picks the pages it cites
 
