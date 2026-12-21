@@ -2118,6 +2118,132 @@ a.spec-card:hover {
   overflow: hidden;
 }
 
+/* ---- Shot ---------------------------------------------------- */
+/* A product screenshot shown as itself, with no card around it: the
+   picture already draws its own window, so a frame would be a second
+   frame. Square like the rest of the chrome, with no shadow; the image
+   file is squared first (the window's edge line trimmed, its rounded
+   corners filled with the window's own background), so its edges are
+   clean. An optional caption sits under its left edge:
+   the name in Plex --text-ui/500 --ink-950, then a short note in
+   --ink-500. */
+.shot {
+  margin: 0;
+}
+
+.shot > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-ui);
+  line-height: 1.5;
+  color: var(--ink-500);
+}
+
+.shot__caption b {
+  font-weight: 500;
+  color: var(--ink-950);
+}
+
+/* Video shot: the video card's player and "Watch the demo" button with
+   no card around them, square. The homepage recording is full-screen
+   Windows, so its bottom 4.4% is the light taskbar, which would fade
+   into the page: the box is cut to 1600:856 (4px of margin, so rounding
+   never shows a sliver of it) and the video (and its poster) pins to
+   the top, so the taskbar falls outside. */
+.shot > .shot__video {
+  --bs-aspect-ratio: calc(856 / 1600 * 100%);
+}
+
+.shot__video > video {
+  object-position: 50% 0;
+}
+
+/* Ruled shot: light media whose edges are close to the page (the
+   /remote-terminal/ video poster, a light grey vignette) get a 1px
+   --ink-200 rule, the site's own rule, drawn over their edge (an inset
+   outline, so the box doesn't grow) instead of a card. */
+.shot--ruled > img,
+.shot--ruled > .videocontainer {
+  outline: 1px solid var(--ink-200);
+  outline-offset: -1px;
+}
+
+/* Slides: the figure is a Bootstrap carousel of shots. Its caption bar
+   carries the current slide's caption on the left (each caption is a
+   carousel indicator, so Bootstrap marks the current one .active and
+   only that one shows) and the carousel's square prev/next buttons
+   (.tui-card__btn) on the right. */
+.shot .carousel-item > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot__caption--slides {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.shot .shot__steps {
+  position: static;
+  z-index: auto;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.shot .shot__steps [data-bs-target] {
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 1;
+  text-indent: 0;
+  cursor: default;
+  transition: none;
+}
+
+.shot .shot__steps [data-bs-target]:not(.active) {
+  display: none;
+}
+
+.shot__caption--slides .tui-card__nav {
+  flex: none;
+}
+
+/* Beside text (a split from 1024px up), the caption hangs under the
+   image outside the grid row, so the text centers on the image itself
+   rather than on image + caption. It lands in the cell's bottom padding.
+   Stacked, it stays in the flow. */
+@media (min-width: 1024px) {
+  .split > .shot {
+    position: relative;
+  }
+
+  .split > .shot > .shot__caption {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
 /* ---- Configurator (hero right) ----------------------------- */
 #bigcodecolumn {
   padding: 0;
@@ -2571,15 +2697,11 @@ a.spec-card:hover {
   }
 }
 
-/* ---- Terminal UI carousel ----------------------------------- */
-/* A spec card holding a Bootstrap carousel of the two TUI screenshots.
-   Prev/next sit in the card head as small square ghost buttons; each
-   slide carries its own numbered caption. */
-.tui-card .spec-card__head {
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
-
+/* ---- Screenshot carousel controls -------------------------- */
+/* Left from the retired screenshot carousel card: the small square
+   ghost prev/next buttons, which shot slides (.shot__caption--slides)
+   use, and the numbered step caption, which the /iot-remote-access/
+   steps use. */
 .tui-card__nav {
   display: flex;
   gap: 4px;
@@ -2607,14 +2729,6 @@ a.spec-card:hover {
 .tui-card__btn:focus-visible {
   outline: none;
   box-shadow: var(--shadow-focus);
-}
-
-.tui-card .carousel-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--ink-950);
-  border-radius: calc(var(--radius-artifact) - 4px);
 }
 
 .tui-card__caption {
@@ -6120,13 +6234,8 @@ a.spec-card:hover {
 }
 
 /* Landing page pieces (/remote-file-management/, /ai-computer-control/):
-   dashboard screenshots get the carousel's ink edge, the comparison card
-   (.compare-card) sits one step under its head, and a CLI prompt
-   quoted in a card wraps instead of scrolling. */
-.spec-card__body > .fm-shot {
-  border: 1px solid var(--ink-950);
-}
-
+   the comparison card (.compare-card) sits one step under its head, and
+   a CLI prompt quoted in a card wraps instead of scrolling. */
 .compare-card {
   margin-top: var(--space-8);
 }

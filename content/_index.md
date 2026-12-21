@@ -1,6 +1,6 @@
 ---
 title: "Pinggy - Simple Localhost Tunnels"
-lastmod: 2026-12-19T12:00:00+05:30
+lastmod: 2026-12-20T12:00:00+05:30
 ---
 
 <main class="frame">
@@ -264,24 +264,21 @@ lastmod: 2026-12-19T12:00:00+05:30
       </a>
     </div>
   </div>
-  <figure class="spec-card split__media">
-    <figcaption class="spec-card__head">
-      <span>Video: How to share a local app</span>
-      <span class="spec-card__meta">1:51</span>
-    </figcaption>
-    <div class="spec-card__body">
-      <div class="videocontainer ratio ratio-16x9">
-        <video
-          preload="none"
-          onclick="if(this.paused && !this.controls){ this.controls=true; this.play(); this.parentNode.classList.add('is-playing') }"
-          poster="/assets/tunnelvideoposter.webp"
-          aria-label="Screen recording: sharing a local Next.js app with Pinggy"
-        >
-          <source src="/assets/pinggy_demo.webm" type="video/webm" />
-          Your browser does not support HTML video.
-        </video>
-      </div>
+  <figure class="shot split__media">
+    <div class="videocontainer ratio shot__video">
+      <video
+        preload="none"
+        onclick="if(this.paused && !this.controls){ this.controls=true; this.play(); this.parentNode.classList.add('is-playing') }"
+        poster="/assets/tunnelvideoposter.webp"
+        aria-label="Screen recording: sharing a local Next.js app with Pinggy"
+      >
+        <source src="/assets/pinggy_demo.webm" type="video/webm" />
+        Your browser does not support HTML video.
+      </video>
     </div>
+    <figcaption class="shot__caption">
+      <b>Video: How to share a local app</b>
+    </figcaption>
   </figure>
 </section>
 
@@ -305,26 +302,26 @@ lastmod: 2026-12-19T12:00:00+05:30
       </a>
     </div>
   </div>
-  <figure class="spec-card split__media">
-    <figcaption class="spec-card__head">
-      <span>Web Debugger</span>
-      <span class="spec-card__meta">dashboard.pinggy.io</span>
+  <figure class="shot split__media">
+    <img
+      src="/assets/webdebugger-square.webp"
+      alt="Pinggy web debugger screenshot"
+      width="2046"
+      height="1247"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="shot__caption">
+      <b>Web Debugger</b>
+      <span>dashboard.pinggy.io</span>
     </figcaption>
-    <div class="spec-card__body">
-      <img
-        src="/assets/webdebugger.webp"
-        alt="Pinggy web debugger screenshot"
-        width="2048"
-        height="1249"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
   </figure>
 </section>
 
 <!-- Feature: terminal interface: copy on the left, the two TUI screenshots
-     sliding on the right (Bootstrap carousel, prev/next in the card head). -->
+     sliding on the right as a frameless shot. The figure is the Bootstrap
+     carousel; its caption bar holds the slide captions (as carousel
+     indicators, so Bootstrap shows the current one) and prev/next. -->
 <section class="cell split" id="feature-tui">
   <div class="split__text">
     <span class="eyebrow">Terminal UI</span>
@@ -340,43 +337,40 @@ lastmod: 2026-12-19T12:00:00+05:30
       </a>
     </div>
   </div>
-  <div class="spec-card split__media tui-card">
-    <div class="spec-card__head">
-      <span>Pinggy terminal UI</span>
+  <figure id="carouselTUI" class="shot split__media carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img
+          src="/assets/tui1-square.webp"
+          alt="Pinggy terminal user interface (TUI) screenshot showing list of requests"
+          width="1496"
+          height="893"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="carousel-item">
+        <img
+          src="/assets/tui2-square.webp"
+          alt="Pinggy terminal user interface (TUI) screenshot showing request and response headers of an HTTP request"
+          width="1496"
+          height="893"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+    <figcaption class="shot__caption shot__caption--slides">
+      <span class="carousel-indicators shot__steps">
+        <span class="active" aria-current="true" data-bs-target="#carouselTUI" data-bs-slide-to="0"><b>1.</b> Live request log, with bandwidth and request counters</span>
+        <span data-bs-target="#carouselTUI" data-bs-slide-to="1"><b>2.</b> Request and response headers of a single request</span>
+      </span>
       <span class="tui-card__nav">
         <button class="tui-card__btn" type="button" data-bs-target="#carouselTUI" data-bs-slide="prev" aria-label="Previous screenshot"><i class="bi bi-chevron-left"></i></button>
         <button class="tui-card__btn" type="button" data-bs-target="#carouselTUI" data-bs-slide="next" aria-label="Next screenshot"><i class="bi bi-chevron-right"></i></button>
       </span>
-    </div>
-    <div class="spec-card__body">
-      <div id="carouselTUI" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img
-              src="/assets/tui1.webp"
-              alt="Pinggy terminal user interface (TUI) screenshot showing list of requests"
-              width="1500"
-              height="944"
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="tui-card__caption"><span>01</span>Live request log, with bandwidth and request counters</p>
-          </div>
-          <div class="carousel-item">
-            <img
-              src="/assets/tui2.webp"
-              alt="Pinggy terminal user interface (TUI) screenshot showing request and response headers of an HTTP request"
-              width="1500"
-              height="944"
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="tui-card__caption"><span>02</span>Request and response headers of a single request</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    </figcaption>
+  </figure>
 </section>
 
 <!-- Private network -->
