@@ -58,7 +58,7 @@ Some owners go further with [a proactive email assistant](https://pinggy.io/blog
 
 ### 3. Take scheduling and paperwork off the site manager's plate
 
-{{< link href="https://www.ressiosoftware.com/" >}}Construction management software{{< /link >}} like Ressio, built for custom home builders and remodelers, feeds a single estimate into the schedule, change orders and invoices. Its built-in AI assistant can draft a daily log or update a schedule task when a delivery slips. For a 6-person builder, that paperwork usually lands on whoever runs the jobs, after dark.
+{{< link href="https://www.ressiosoftware.com/" >}}Construction management software{{< /link >}} like Ressio, built for custom home builders and remodelers, feeds a single estimate into the schedule, change orders and invoices. Its built-in AI assistant can draft a daily log or update a schedule task when a delivery slips. The hours saved on paperwork can go into winning the next project, which for custom home builders and remodelers usually starts with steady {{< link href="https://comradeweb.com/blog/marketing-strategies-for-home-builders/" >}}home builder marketing{{< /link >}}. For a 6-person builder, that paperwork usually lands on whoever runs the jobs, after dark. Some firms also log crew hours with Apploye's {{< link href="https://apploye.com/idle-time-tracking-software" >}}idle time tracking software{{< /link >}} so timesheets are ready before the daily log is written.
 
 {{< image "small_businesses_use_ai_to_save_time/contractor_with_tablet.webp" "A contractor in a white hard hat, safety glasses and an orange high-visibility vest checks a tablet in front of a building under construction" >}}
 
