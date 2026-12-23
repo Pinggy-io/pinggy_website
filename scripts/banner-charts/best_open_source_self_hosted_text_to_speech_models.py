@@ -48,28 +48,28 @@ plt.rcParams.update({
 elo_labels = ["Qwen-Audio\n3.1 TTS Plus", "Eleven v4", "Fish Audio\nDrama 3", "Breeze\nTTS 2",
               "Eleven v3", "Ming 3.0\nTTS", "Phonon\n31M", "Fish Audio\nS2 Pro",
               "Step Audio\nEditX", "Voxtral\nTTS", "Magpie\n357M", "Kokoro\n82M",
-              "Maya1", "Higgs\nAudio V3", "Chatter-\nbox", "Zonos\nv0.1"]
+              "Maya1", "Higgs\nAudio V3"]
 elo_vals = [1365, 1345, 1281, 1234, 1198, 1175, 1105, 1101, 1099, 1095, 1061, 1060,
-            1048, 1031, 1021, 1000]
-elo_prop = [True, True, False, False, True] + [False] * 11
+            1048, 1031]
+elo_prop = [True, True, False, False, True] + [False] * 9
 
 # Panel 2: parameters as stated by each vendor, in millions (open weights only).
 # Log scale - the range is 31M to 35B. Drama 3 is a mixture of experts with 3B
 # active per token; the bar shows the total, which is what has to fit in memory.
 size_labels = ["Phonon\n31M", "Kokoro\n82M", "Magpie\n357M", "Ming 3.0\nTTS",
-               "Chatterbox", "Zonos\nv0.1", "Breeze\nTTS 2", "Voxtral\nTTS",
+               "Breeze\nTTS 2", "Voxtral\nTTS",
                "Fish Audio\nS2 Pro", "Fish Audio\nDrama 3"]
-size_vals = [31, 82, 357, 500, 500, 1600, 3000, 4000, 4400, 35000]
+size_vals = [31, 82, 357, 500, 3000, 4000, 4400, 35000]
 
 # Panel 3: hosted API price, USD per 1M characters, as listed on the Artificial
 # Analysis leaderboard. Open weights (crimson) vs proprietary (amber) - this is
 # what you pay someone *else* to run them; self-hosting trades it for hardware.
 # Sorted ascending by price, proprietary interleaved where it falls.
-price_labels = ["Kokoro\n82M", "OpenVoice\nv2", "Fish Audio\nDrama 3",
-                "Voxtral\nTTS", "Qwen-Audio\n3.1 TTS Plus", "Zonos\nv0.1", "Chatterbox",
+price_labels = ["Kokoro\n82M", "Fish Audio\nDrama 3",
+                "Voxtral\nTTS", "Qwen-Audio\n3.1 TTS Plus",
                 "Breeze\nTTS 2", "Eleven v4", "Eleven v3"]
-price_vals = [0.65, 8.33, 15.0, 16.0, 19.31, 20.0, 25.0, 34.0, 80.0, 100.0]
-price_prop = [False, False, False, False, True, False, False, False, True, True]
+price_vals = [0.65, 15.0, 16.0, 19.31, 34.0, 80.0, 100.0]
+price_prop = [False, False, False, True, False, True, True]
 
 
 def bar_panel(ax, labels, vals, title, ymax, yticks, prop=None, fmt="{:,.0f}",
@@ -155,7 +155,7 @@ ax3 = fig.add_subplot(gs[1, 1])
 # Elo is an interval scale with no meaningful zero, so this panel starts at 900
 # (below the lowest bar) rather than 0. Labelled on the axis title to be explicit.
 bar_panel(ax1, elo_labels, elo_vals, "Speech Arena Elo (axis starts at 900)",
-          1440, [900, 1000, 1100, 1200, 1300, 1400], prop=elo_prop, tickfs=8.2, ymin=900)
+          1440, [900, 1000, 1100, 1200, 1300, 1400], prop=elo_prop, tickfs=9, ymin=900)
 bar_panel(ax2, size_labels, size_vals, "Model size (M parameters, log)",
           90000, [100, 1000, 10000], tickfs=7.5, ymin=15, log=True, rot=40, valfs=9.5)
 dot_panel(ax3, price_labels, price_vals, "Hosted API price (USD / 1M chars)",

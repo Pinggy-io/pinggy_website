@@ -11,7 +11,7 @@ eyebrow: "Tecnología"
 tags: ["text to speech", "self-hosted AI", "Kokoro TTS", "voice cloning", "local AI"]
 categories: ["Technology", "AI Tools", "Self-Hosting"]
 og_image: "images/best_open_source_self_hosted_text_to_speech_models/best_open_source_self_hosted_text_to_speech_models_banner.webp"
-schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJBcnRpY2xlIiwKICAiaGVhZGxpbmUiOiAiTG9zIG1lam9yZXMgbW9kZWxvcyBkZSB0ZXh0byBhIHZveiBkZSBjw7NkaWdvIGFiaWVydG8gcGFyYSBzZWxmLWhvc3RpbmcgZW4gMjAyNyIsCiAgImRlc2NyaXB0aW9uIjogIkxvcyBtZWpvcmVzIG1vZGVsb3MgZGUgdGV4dG8gYSB2b3ogZGUgcGVzb3MgYWJpZXJ0b3MgcXVlIHB1ZWRlcyBlamVjdXRhciBlbiB0dSBwcm9waW8gaGFyZHdhcmUgZW4gMjAyNywgb3JkZW5hZG9zIHBvciBwcnVlYmFzIGRlIGVzY3VjaGEgYSBjaWVnYXMuIENvbXBhcmFtb3MgY2FsaWRhZCBkZSB2b3osIGNsb25hY2nDs24sIGxpY2VuY2lhcyB5IGxhIEdQVSBxdWUgbmVjZXNpdGEgY2FkYSB1bm8sIHBhcmEgcXVlIGVsaWphcyB1bm8geSBsbyBzaXJ2YXMgZGVzZGUgdHUgcHJvcGlhIG3DoXF1aW5hLiIsCiAgImRhdGVQdWJsaXNoZWQiOiAiMjAyNi0wNy0xNFQxMDowMDowMCswNTozMCIsCiAgImRhdGVNb2RpZmllZCI6ICIyMDI2LTEyLTIyVDEwOjAwOjAwKzA1OjMwIiwKICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2Jlc3Rfb3Blbl9zb3VyY2Vfc2VsZl9ob3N0ZWRfdGV4dF90b19zcGVlY2hfbW9kZWxzL2Jlc3Rfb3Blbl9zb3VyY2Vfc2VsZl9ob3N0ZWRfdGV4dF90b19zcGVlY2hfbW9kZWxzX2Jhbm5lci53ZWJwIiwKICAiYXJ0aWNsZVNlY3Rpb24iOiBbCiAgICAiVGVjbm9sb2fDrWEiLAogICAgIkhlcnJhbWllbnRhcyBkZSBJQSIsCiAgICAiU2VsZi1Ib3N0aW5nIgogIF0sCiAgImtleXdvcmRzIjogWwogICAgInRleHRvIGEgdm96IiwKICAgICJUVFMgZGUgY8OzZGlnbyBhYmllcnRvIiwKICAgICJJQSBhdXRvYWxvamFkYSIsCiAgICAiRmlzaCBBdWRpbyBEcmFtYSAzIiwKICAgICJCcmVlemUgVFRTIDIiLAogICAgIk1pbmcgMy4wIFRUUyIsCiAgICAiUGhvbm9uIFRUUyIsCiAgICAiRmlzaCBBdWRpbyBTMiBQcm8iLAogICAgIlN0ZXAgQXVkaW8gRWRpdFgiLAogICAgIlZveHRyYWwgVFRTIiwKICAgICJRd2VuMy1UVFMiLAogICAgIlZveENQTTIiLAogICAgIkdMTS1UVFMiLAogICAgIkhpZ2dzIEF1ZGlvIFYzIiwKICAgICJLb2tvcm8gVFRTIiwKICAgICJNYXlhMSIsCiAgICAiTWFncGllIFRUUyIsCiAgICAiQ2hhdHRlcmJveCIsCiAgICAiWm9ub3MiLAogICAgIlZpYmVWb2ljZSIsCiAgICAiRGVlcFNlZWsgVFRTIiwKICAgICJjbG9uYWNpw7NuIGRlIHZveiIsCiAgICAidkxMTSIsCiAgICAiTG9jYWxBSSIsCiAgICAiT2xsYW1hIFRUUyIsCiAgICAibGxhbWEuY3BwIgogIF0KfQo8L3NjcmlwdD4K"
+schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAdHlwZSI6ICJBcnRpY2xlIiwKICAiaGVhZGxpbmUiOiAiTG9zIG1lam9yZXMgbW9kZWxvcyBkZSB0ZXh0byBhIHZveiBkZSBjw7NkaWdvIGFiaWVydG8gcGFyYSBzZWxmLWhvc3RpbmcgZW4gMjAyNyIsCiAgImRlc2NyaXB0aW9uIjogIkxvcyBtZWpvcmVzIG1vZGVsb3MgZGUgdGV4dG8gYSB2b3ogZGUgcGVzb3MgYWJpZXJ0b3MgcXVlIHB1ZWRlcyBlamVjdXRhciBlbiB0dSBwcm9waW8gaGFyZHdhcmUgZW4gMjAyNywgb3JkZW5hZG9zIHBvciBwcnVlYmFzIGRlIGVzY3VjaGEgYSBjaWVnYXMuIENvbXBhcmFtb3MgY2FsaWRhZCBkZSB2b3osIGNsb25hY2nDs24sIGxpY2VuY2lhcyB5IGxhIEdQVSBxdWUgbmVjZXNpdGEgY2FkYSB1bm8sIHBhcmEgcXVlIGVsaWphcyB1bm8geSBsbyBzaXJ2YXMgZGVzZGUgdHUgcHJvcGlhIG3DoXF1aW5hLiIsCiAgImRhdGVQdWJsaXNoZWQiOiAiMjAyNi0wNy0xNFQxMDowMDowMCswNTozMCIsCiAgImRhdGVNb2RpZmllZCI6ICIyMDI2LTEyLTIyVDEwOjAwOjAwKzA1OjMwIiwKICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2Jlc3Rfb3Blbl9zb3VyY2Vfc2VsZl9ob3N0ZWRfdGV4dF90b19zcGVlY2hfbW9kZWxzL2Jlc3Rfb3Blbl9zb3VyY2Vfc2VsZl9ob3N0ZWRfdGV4dF90b19zcGVlY2hfbW9kZWxzX2Jhbm5lci53ZWJwIiwKICAiYXJ0aWNsZVNlY3Rpb24iOiBbCiAgICAiVGVjbm9sb2fDrWEiLAogICAgIkhlcnJhbWllbnRhcyBkZSBJQSIsCiAgICAiU2VsZi1Ib3N0aW5nIgogIF0sCiAgImtleXdvcmRzIjogWwogICAgInRleHRvIGEgdm96IiwKICAgICJUVFMgZGUgY8OzZGlnbyBhYmllcnRvIiwKICAgICJJQSBhdXRvYWxvamFkYSIsCiAgICAiRmlzaCBBdWRpbyBEcmFtYSAzIiwKICAgICJCcmVlemUgVFRTIDIiLAogICAgIk1pbmcgMy4wIFRUUyIsCiAgICAiUGhvbm9uIFRUUyIsCiAgICAiRmlzaCBBdWRpbyBTMiBQcm8iLAogICAgIlN0ZXAgQXVkaW8gRWRpdFgiLAogICAgIlZveHRyYWwgVFRTIiwKICAgICJRd2VuMy1UVFMiLAogICAgIlZveENQTTIiLAogICAgIkdMTS1UVFMiLAogICAgIkhpZ2dzIEF1ZGlvIFYzIiwKICAgICJLb2tvcm8gVFRTIiwKICAgICJNYXlhMSIsCiAgICAiTWFncGllIFRUUyIsCiAgICAiRGVlcFNlZWsgVFRTIiwKICAgICJjbG9uYWNpw7NuIGRlIHZveiIsCiAgICAidkxMTSIsCiAgICAiTG9jYWxBSSIsCiAgICAiT2xsYW1hIFRUUyIsCiAgICAibGxhbWEuY3BwIgogIF0KfQo8L3NjcmlwdD4K"
 outputs:
   - HTML
   - AMP
@@ -32,35 +32,23 @@ Esta guía repasa los modelos TTS de pesos abiertos que merece la pena alojar t�
 {{% tldr %}}
 
 **Los mejores modelos TTS de pesos abiertos, en el orden en que los colocan los oyentes a ciegas:**
-1. **Fish Audio Drama 3** - escenas con hasta 16 locutores, clonación, más de 80 idiomas, gratis para empresas pequeñas - <a target="_blank" href="https://huggingface.co/fishaudio/drama-3">Hugging Face</a>
-2. **Breeze TTS 2** - clonación, diseño y dirección de voz, **no comercial** - <a target="_blank" href="https://huggingface.co/BreezeBlue/Breeze-TTS-2">Hugging Face</a>
-3. **Ming 3.0 TTS** - el mejor modelo abierto para clonar voces, MIT, la mejor opción que puedes usar en un producto - <a target="_blank" href="https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B">Hugging Face</a>
-4. **Phonon 31M** - inglés en una CPU, un móvil o el navegador, Apache 2.0 - <a target="_blank" href="https://huggingface.co/gradium/phonon-31m-en">Hugging Face</a>
-5. **Fish Audio S2 Pro** - prosodia con `[tag]` en línea, más de 80 idiomas, **no comercial** - <a target="_blank" href="https://fish.audio/s2/">fish.audio/s2</a>
+1. **Fish Audio Drama 3** - escenas con hasta 16 locutores, gratis para empresas pequeñas - <a target="_blank" href="https://huggingface.co/fishaudio/drama-3">Hugging Face</a>
+2. **Breeze TTS 2** - clonación y diseño de voz, **no comercial** - <a target="_blank" href="https://huggingface.co/BreezeBlue/Breeze-TTS-2">Hugging Face</a>
+3. **Ming 3.0 TTS** - el mejor modelo abierto para clonar, MIT - <a target="_blank" href="https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B">Hugging Face</a>
+4. **Phonon 31M** - inglés en una CPU o un móvil, Apache 2.0 - <a target="_blank" href="https://huggingface.co/gradium/phonon-31m-en">Hugging Face</a>
+5. **Fish Audio S2 Pro** - prosodia con `[tag]` en línea, **no comercial** - <a target="_blank" href="https://fish.audio/s2/">fish.audio/s2</a>
 6. **Step Audio EditX** - edición de emociones, Apache 2.0 - <a target="_blank" href="https://stepaudiollm.github.io/step-audio-editx/">Página del proyecto</a>
 7. **Voxtral TTS** - clonación con tres segundos de audio, **no comercial** - <a target="_blank" href="https://mistral.ai/news/voxtral-tts/">Mistral</a>
 8. **Magpie-Multilingual 357M** - 12 idiomas, seguro para uso comercial - <a target="_blank" href="https://build.nvidia.com/nvidia/magpie-tts-multilingual/modelcard">NVIDIA</a>
-9. **Kokoro 82M v1.0** - 8 idiomas en CPU, Apache 2.0, sin clonación - <a target="_blank" href="https://github.com/hexgrad/kokoro">GitHub</a>
+9. **Kokoro 82M v1.0** - 8 idiomas en CPU, Apache 2.0 - <a target="_blank" href="https://github.com/hexgrad/kokoro">GitHub</a>
 10. **Maya1** - diseña una voz a partir de texto, Apache 2.0 - <a target="_blank" href="https://www.mayaresearch.ai/">mayaresearch.ai</a>
-11. **Higgs Audio V3 TTS** - más de 100 idiomas con tasas de error publicadas, gratis para creadores, en lo demás **no comercial** - <a target="_blank" href="https://huggingface.co/bosonai/higgs-audio-v3-tts-4b">Hugging Face</a>
-12. **Chatterbox** - MIT, 23 idiomas, control de emociones, ya sin mantenimiento - <a target="_blank" href="https://www.resemble.ai/learn/models/chatterbox">resemble.ai</a>
-13. **Zonos-v0.1** - Apache 2.0, 44kHz, 6GB de VRAM - <a target="_blank" href="https://www.zyphra.com/our-work/beta-release-of-zonos-v0-1">Zyphra</a>
+11. **Higgs Audio V3 TTS** - más de 100 idiomas, **no comercial** salvo para creadores - <a target="_blank" href="https://huggingface.co/bosonai/higgs-audio-v3-tts-4b">Hugging Face</a>
 
-**Tres que el Speech Arena no ha puntuado**, dos de ellos Apache 2.0:
-- **Qwen3-TTS** - Apache 2.0, 0.6B/1.7B, 10 idiomas, millones de descargas al mes - <a target="_blank" href="https://github.com/QwenLM/Qwen3-TTS">GitHub</a>
-- **VoxCPM2** - Apache 2.0, 2B, 30 idiomas, 48kHz, funciona en CPU - <a target="_blank" href="https://github.com/OpenBMB/VoxCPM">GitHub</a>
-- **GLM-TTS** - pesos MIT, chino/inglés - <a target="_blank" href="https://github.com/zai-org/GLM-TTS">GitHub</a>
+**Buenos modelos que el Speech Arena no ha puntuado:** <a target="_blank" href="https://github.com/QwenLM/Qwen3-TTS">Qwen3-TTS</a>, <a target="_blank" href="https://github.com/OpenBMB/VoxCPM">VoxCPM2</a> y <a target="_blank" href="https://github.com/zai-org/GLM-TTS">GLM-TTS</a>.
 
-**Fíjate en la licencia, no en el marketing.** Drama 3 solo es gratis mientras tu empresa facture menos de $500,000 al año, y el #2, el #5, el #7 y el #11 son no comerciales. Ming 3.0 TTS (#3) es el modelo mejor clasificado que puedes usar en un producto sin condiciones de ese tipo.
+**Fíjate en la licencia.** Drama 3 solo es gratis mientras tu empresa facture menos de $500,000 al año. Ming 3.0 TTS es el modelo mejor clasificado que puedes usar en un producto sin una condición así.
 
-**No existe ningún modelo TTS de DeepSeek.** Qwen3-TTS, GLM-TTS y Ming 3.0 TTS son los modelos TTS abiertos de laboratorios chinos que deberías mirar en su lugar.
-
-**Las mejores herramientas para self-hosting:**
-- <a target="_blank" href="https://docs.ollama.com/capabilities/speech">Ollama</a> - un solo comando para tener un modelo que habla, aunque de momento con pocos modelos
-- <a target="_blank" href="https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal/tts.md">llama.cpp</a> - Qwen3-TTS, Phonon, Kokoro, VoxCPM2, Drama 3 y más en GGUF, sin PyTorch
-- <a target="_blank" href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> - servicio en GPU para producción con los TTS de nueva generación
-- <a target="_blank" href="https://github.com/mudler/LocalAI">LocalAI</a> - la mayor cobertura de modelos, compatible con OpenAI
-- <a target="_blank" href="https://github.com/remsky/Kokoro-FastAPI">Kokoro-FastAPI</a> - el camino más rápido hacia un endpoint de Kokoro
+**Las mejores herramientas para self-hosting:** <a target="_blank" href="https://docs.ollama.com/capabilities/speech">Ollama</a> para empezar rápido, <a target="_blank" href="https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal/tts.md">llama.cpp</a> para modelos GGUF sin PyTorch, <a target="_blank" href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> para GPU en producción, <a target="_blank" href="https://github.com/mudler/LocalAI">LocalAI</a> para tener más modelos y <a target="_blank" href="https://github.com/remsky/Kokoro-FastAPI">Kokoro-FastAPI</a> para Kokoro.
 
 {{% /tldr %}}
 
@@ -114,11 +102,6 @@ El arena principal, **Provider Voices**, deja que cada modelo compita con sus pr
   <td style="border:1px solid #ddd;padding:0.5em;">Higgs Audio V3 TTS</td>
   <td style="border:1px solid #ddd;padding:0.5em;">1,031</td>
   <td style="border:1px solid #ddd;padding:0.5em;">965</td>
-</tr>
-<tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;">Chatterbox</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">1,021</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">935</td>
 </tr>
 </tbody>
 </table>
@@ -216,58 +199,10 @@ Ming 3.0 TTS sube al primer puesto cuando todos los modelos clonan las mismas vo
   <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0</td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;">OpenAudio S1 Mini</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Fish Audio</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">1,043</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">CC BY-NC-SA 4.0</td>
-</tr>
-<tr style="background:#f9fbfd;">
   <td style="border:1px solid #ddd;padding:0.5em;"><strong>Higgs Audio V3 TTS</strong></td>
   <td style="border:1px solid #ddd;padding:0.5em;">Boson AI</td>
   <td style="border:1px solid #ddd;padding:0.5em;">1,031</td>
   <td style="border:1px solid #ddd;padding:0.5em;">Investigación (no comercial)</td>
-</tr>
-<tr>
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Chatterbox</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Resemble AI</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">1,021</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MIT</td>
-</tr>
-<tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Zonos-v0.1</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Zyphra</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">1,000</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0</td>
-</tr>
-<tr>
-  <td style="border:1px solid #ddd;padding:0.5em;">VibeVoice 1.5B</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Microsoft</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">957</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MIT</td>
-</tr>
-<tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;">OpenVoice v2</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MyShell</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">955</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MIT</td>
-</tr>
-<tr>
-  <td style="border:1px solid #ddd;padding:0.5em;">XTTS v2</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Coqui</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">915</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">CPML (no comercial)</td>
-</tr>
-<tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;">StyleTTS 2</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Li et al.</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">885</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MIT + condiciones</td>
-</tr>
-<tr>
-  <td style="border:1px solid #ddd;padding:0.5em;">MetaVoice v1</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MetaVoice</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">839</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0</td>
 </tr>
 </tbody>
 </table>
@@ -467,7 +402,7 @@ Ten en cuenta también el límite de 20 segundos por inferencia en modo estánda
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/kokoro.webp" "Repositorio de GitHub de Kokoro 82M TTS" >}}
 
-{{< link href="https://github.com/hexgrad/kokoro" >}}Kokoro{{< /link >}} es un modelo multilingüe pequeño que lee texto con una voz decente en casi cualquier ordenador. Con **82M parámetros** sigue puntuando por encima de Maya1 (3B), Higgs Audio V3 (4B) y Chatterbox. Usa una arquitectura StyleTTS 2 con un vocoder ISTFTNet, sin difusión. Funciona con **menos de 2GB de VRAM**, o solo con CPU en unos 4GB de RAM mediante ONNX, y es Apache 2.0. Además es el modelo TTS más descargado de Hugging Face, con **más de 13 millones de descargas al mes**.
+{{< link href="https://github.com/hexgrad/kokoro" >}}Kokoro{{< /link >}} es un modelo multilingüe pequeño que lee texto con una voz decente en casi cualquier ordenador. Con **82M parámetros** sigue puntuando por encima de Maya1 (3B) y Higgs Audio V3 (4B). Usa una arquitectura StyleTTS 2 con un vocoder ISTFTNet, sin difusión. Funciona con **menos de 2GB de VRAM**, o solo con CPU en unos 4GB de RAM mediante ONNX, y es Apache 2.0. Además es el modelo TTS más descargado de Hugging Face, con **más de 13 millones de descargas al mes**.
 
 La contrapartida es tajante: **ni clonación de voz ni control de emociones.** Tienes 54 voces predefinidas en 8 idiomas, y ese es todo el menú. Si tu caso de uso es "lee este texto con una voz decente, barato y a escala" (audiolibros, notificaciones, accesibilidad, el narrador de una app), Kokoro lo hace bien. Solo para inglés, los oyentes prefieren Phonon, que es todavía más pequeño. Si necesitas la voz de una persona concreta o una lectura con una emoción concreta, ninguno de los dos puede hacerlo.
 
@@ -526,45 +461,6 @@ Boson no publica **ninguna cifra de VRAM** en ningún canal oficial, lo que para
 - **Elo en Speech Arena:** 1,031 provider-voice / 965 controlled-voice
 - **Self-hosting:** SGLang-Omni o vLLM-Omni; sin mínimo de VRAM publicado
 
-### 12. Chatterbox (Resemble AI) - MIT, 23 idiomas, ya sin mantenimiento
-
-{{< image "best_open_source_self_hosted_text_to_speech_models/chatterbox.webp" "Chatterbox, el TTS de código abierto de Resemble AI" >}}
-
-{{< link href="https://www.resemble.ai/learn/models/chatterbox" >}}Chatterbox{{< /link >}} es una familia completa con licencia permisiva: MIT, 0.5B parámetros, clonación a partir de ~5 segundos de audio y un control para **exagerar** la emoción. Sigue siendo uno de los modelos TTS más descargados de Hugging Face, así que es fácil encontrar guías e integraciones.
-
-Pero debes saber esto antes de construir algo encima: **Resemble AI ha retirado el proyecto.** El README dice que "ya no se mantiene", y la empresa ahora se dedica a la detección de deepfakes. El código y los pesos siguen siendo públicos con licencia MIT, así que continúa funcionando, pero nadie va a arreglar tu bug. Para un proyecto nuevo, Ming 3.0 TTS te da la misma libertad con mejor puntuación de clonación.
-
-Si lo usas, elige bien la versión. Multilingual V3 cubre 23 idiomas. **Chatterbox Turbo** es un modelo de inglés de 350M para agentes de voz en tiempo real, con etiquetas como `[laugh]` y `[cough]`. **Chatterbox Nano** es un modelo de inglés de 110M que funciona en CPU.
-
-Otra cosa a tener en cuenta: toda salida de Chatterbox lleva **marca de agua neuronal PerTh**, incrustada durante la generación. Es una ventaja si te importa la procedencia, y una limitación si no quieres una señal inaudible en tu audio. No hay cifra oficial de VRAM.
-
-#### Especificaciones clave
-
-- **Arquitectura:** backbone de 0.5B estilo Llama, entrenado con ~500k horas
-- **Licencia:** MIT
-- **Idiomas:** 23 (Multilingual V3), inglés en Turbo y Nano
-- **Elo en Speech Arena:** 1,021 provider-voice / 935 controlled-voice
-- **Self-hosting:** `pip install chatterbox-tts`; Nano funciona en CPU; sin mínimo de VRAM publicado
-- **Limitaciones:** sin actualizaciones ni soporte de Resemble AI
-
-### 13. Zonos-v0.1 (Zyphra) - Apache 2.0, 44kHz, funciona con 6GB
-
-{{< image "best_open_source_self_hosted_text_to_speech_models/zonos.webp" "Lanzamiento beta de Zonos-v0.1 de Zyphra" >}}
-
-{{< link href="https://www.zyphra.com/our-work/beta-release-of-zonos-v0-1" >}}Zonos-v0.1{{< /link >}} es un modelo de clonación Apache 2.0 para GPU pequeñas. Zyphra publicó dos variantes de 1.6B, un transformer puro y un híbrido SSM basado en Mamba2, las dos con salida nativa a **44kHz**.
-
-Clona a partir de una muestra de 10-30 segundos con controles de condicionamiento para velocidad de habla, tono, frecuencia máxima y emoción, funciona con **6GB+ de VRAM** con una interfaz Gradio y Docker, y alcanza aproximadamente 2x tiempo real en una 4090. La variante híbrida necesita una RTX serie 3000 o más reciente. Nunca pasó de la beta v0.1, y los idiomas más allá del inglés, japonés, chino, francés y alemán no funcionan de forma fiable.
-
-Para un proyecto nuevo, mira antes a su sucesor. {{< link href="https://huggingface.co/Zyphra/ZONOS3-Mini" >}}ZONOS3-Mini{{< /link >}} también es Apache 2.0, cubre 43 idiomas, clona voces y solo usa unos 100M parámetros a la vez, así que funciona en tiempo real en portátiles y móviles. No encontramos una puntuación suya en Artificial Analysis, pero Zyphra tiene una versión que corre en tu navegador, así que puedes escucharlo tú mismo.
-
-#### Especificaciones clave
-
-- **Arquitectura:** transformer de 1.6B o híbrido SSM Mamba2 de 1.6B, salida a 44kHz
-- **Licencia:** Apache 2.0
-- **Idiomas:** inglés, japonés, chino, francés, alemán (los demás, poco fiables)
-- **Elo en Speech Arena:** 1,000
-- **Self-hosting:** 6GB+ de VRAM; el híbrido necesita una RTX serie 3000 o más reciente; ~2x tiempo real en una 4090
-
 ## Modelos abiertos sólidos que el Speech Arena no ha puntuado
 
 La tabla de Elo de arriba es la mejor señal en TTS, pero no es un censo. Tres buenos modelos de pesos abiertos no están en ella, y dos son Apache 2.0, así que merece la pena probarlos junto a Ming 3.0 TTS si vas a lanzar un producto.
@@ -605,31 +501,6 @@ Conviene decirlo claramente, porque es una búsqueda habitual y la respuesta es 
 
 Si buscabas un modelo TTS abierto de un laboratorio chino, mira Ming 3.0 TTS, Qwen3-TTS y GLM-TTS, más arriba. Si quieres DeepSeek para el texto y una voz encima, combínalo con Kokoro o Qwen3-TTS detrás del mismo servidor compatible con OpenAI.
 
-## Historia y callejones sin salida
-
-Dos cosas que conviene saber antes de ir de compras por la mitad inferior de la clasificación.
-
-### VibeVoice 7B - el que Microsoft retiró
-
-{{< image "best_open_source_self_hosted_text_to_speech_models/vibevoice.webp" "Página del proyecto VibeVoice de Microsoft con el aviso de retirada" >}}
-
-Microsoft publicó {{< link href="https://microsoft.github.io/VibeVoice/" >}}VibeVoice{{< /link >}} como un modelo de difusión next-token capaz de generar **90 minutos de audio con 4 locutores distintos**, muy por encima de todo lo demás en ese momento. En menos de dos semanas retiró la versión 7B y el código TTS, alegando un uso "incompatible con la intención declarada".
-
-No sirvió de nada. El modelo tenía **licencia MIT**, así que los mirrors de la comunidad son totalmente legales y siguen disponibles. El VibeVoice 1.5B, más pequeño, sigue en la página de Hugging Face de Microsoft, y es la versión que clasifica Artificial Analysis, con 957.
-
-Si lo que buscabas era audio largo con varios locutores, Drama 3 ya lo hace, y a los oyentes les suena mucho mejor.
-
-Una trampa si te pones a buscarlo: la gama actual de Microsoft incluye **VibeVoice-ASR, que es reconocimiento de voz, no TTS.** Si buscas "VibeVoice 7B" es fácil acabar ahí.
-
-### Cuatro modelos que puedes saltarte
-
-La parte baja de la clasificación es un cementerio. Ninguno de estos repos está archivado, así que tienes que mirar las fechas de los commits en lugar de fiarte de la etiqueta de archivado.
-
-- **{{< link href="https://github.com/myshell-ai/OpenVoice" >}}OpenVoice v2{{< /link >}}** (MIT) - tiene un conversor de timbre desacoplado, así que puedes clonar en cualquier idioma y hablar en seis. Pero la calidad está limitada por su locutor base de MeloTTS, y las dos capas están paradas.
-- **{{< link href="https://github.com/idiap/coqui-ai-TTS" >}}XTTS v2{{< /link >}}** - 17 idiomas, clonación a partir de unos segundos, y todavía con millones de descargas al mes. Su licencia es un lío, que explicamos en la siguiente sección. Si lo usas, usa el fork de Idiap.
-- **{{< link href="https://github.com/yl4579/StyleTTS2" >}}StyleTTS 2{{< /link >}}** - importa como antepasado: **Kokoro está construido directamente sobre él.** Sus propios pesos son solo en inglés y la licencia es más turbia de lo que sugiere la etiqueta "MIT".
-- **{{< link href="https://github.com/metavoiceio/metavoice-src" >}}MetaVoice v1{{< /link >}}** (Apache 2.0) - sáltatelo. Kokoro te da Apache 2.0 con 82M, mejor resultado y una sexta parte de la VRAM.
-
 ## "Pesos abiertos" y "código abierto" no son lo mismo aquí
 
 Lee la licencia, no la landing page. El TTS es peor en esto que el mundo de los LLM: **de los dos primeros modelos de la tabla, uno tiene un tope de facturación y el otro es no comercial.**
@@ -638,9 +509,7 @@ Fish Audio es un buen ejemplo, porque tiene dos licencias para dos modelos. **Dr
 
 Hay otro truco que merece la pena aprender a detectar. **Breeze TTS 2** y **Higgs Audio V3** publican su *código de inferencia* bajo Apache 2.0 y sus *pesos* bajo una licencia propia de investigación y uso no comercial. La barra lateral de GitHub dice "Apache-2.0" en ambos repos, y un vistazo rápido al repo te llevará a la conclusión equivocada. **La licencia que te obliga es la de los pesos**, y tienes que abrir la ficha del modelo para encontrarla.
 
-El caso que sirve de advertencia es **XTTS v2**. Su código es MPL-2.0, pero sus pesos están bajo la Coqui Public Model License, que permite "solo el uso no comercial de un modelo de machine learning y de sus resultados", y Coqui, la empresa, {{< link href="https://x.com/_josh_meyer_/status/1742522906041635166" >}}cerró{{< /link >}} sin cambiarles la licencia. Los pesos son ahora no comerciales para siempre, sin **nadie que pueda venderte una licencia comercial**. El {{< link href="https://github.com/idiap/coqui-ai-TTS" >}}fork de Idiap{{< /link >}} mantiene vivo el código (paquete pip `coqui-tts`), pero un fork no puede cambiar la licencia de unos pesos que no entrenó.
-
-Si necesitas uso comercial, las opciones seguras son **Ming 3.0 TTS** (MIT), **Phonon 31M** (Apache 2.0, solo el modelo de inglés), **Step Audio EditX** (Apache 2.0), **Qwen3-TTS** (Apache 2.0), **VoxCPM2** (Apache 2.0), **Kokoro** (Apache 2.0), **Maya1** (Apache 2.0), **GLM-TTS** (pesos MIT), **Chatterbox** (MIT), **Zonos** (Apache 2.0) y **NVIDIA Magpie** (NVIDIA Open Model License, que sí permite el uso comercial).
+Si necesitas uso comercial, las opciones seguras son **Ming 3.0 TTS** (MIT), **Phonon 31M** (Apache 2.0, solo el modelo de inglés), **Step Audio EditX** (Apache 2.0), **Qwen3-TTS** (Apache 2.0), **VoxCPM2** (Apache 2.0), **Kokoro** (Apache 2.0), **Maya1** (Apache 2.0), **GLM-TTS** (pesos MIT) y **NVIDIA Magpie** (NVIDIA Open Model License, que sí permite el uso comercial).
 
 El mejor de estos en Artificial Analysis es **Ming 3.0 TTS**, y es tercero en total, así que una licencia permisiva ya no te cuesta mucha calidad. Si tu empresa está por debajo del tope de facturación, Drama 3 también es una opción.
 
@@ -654,9 +523,9 @@ ollama run phonon "Hello from Ollama."
 
 También responde en el endpoint `POST /v1/audio/speech` de OpenAI, así que casi cualquier app que permita configurar la URL base puede usarlo. La limitación es la lista de modelos: están Phonon y los {{< link href="https://ollama.com/library/lfm3-audio" >}}modelos de audio LFM3{{< /link >}} de Liquid AI, pero no Drama 3, Breeze, Ming ni Kokoro.
 
-Para tener más donde elegir sin Python, usa **llama.cpp**. Su herramienta `llama-tts` y `llama-server` ejecutan Qwen3-TTS, Phonon, Kokoro, Chatterbox, VoxCPM2, ZONOS3, Fish S2 Pro y Drama 3 desde archivos GGUF. Algunos tienes que convertirlos tú antes.
+Para tener más donde elegir sin Python, usa **llama.cpp**. Su herramienta `llama-tts` y `llama-server` ejecutan Qwen3-TTS, Phonon, Kokoro, VoxCPM2, Fish S2 Pro y Drama 3 desde archivos GGUF. Algunos tienes que convertirlos tú antes.
 
-Hugging Face Transformers está menos completo. Incluye Phonon, ZONOS3-Mini, VibeVoice, Higgs Audio v2, CSM, Dia, Bark y VITS, pero **ni Kokoro, ni XTTS, ni Chatterbox**. Esos siguen viviendo en sus propios repos con su propia ruta de inferencia.
+Hugging Face Transformers está menos completo. Incluye Phonon, pero Kokoro sigue viviendo en su propio repo con su propia ruta de inferencia.
 
 ### Los servidores que merece la pena usar
 
@@ -672,7 +541,7 @@ Hugging Face Transformers está menos completo. Incluye Phonon, ZONOS3-Mini, Vib
 <tr style="background:#f9fbfd;">
   <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/mudler/LocalAI">LocalAI</a></td>
   <td style="border:1px solid #ddd;padding:0.5em;">La mayor cobertura, un solo servidor para TTS + LLM + más</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Qwen3-TTS, Kokoro, Chatterbox, VoxCPM, Magpie, OmniVoice, VibeVoice, fish-speech, Piper</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Qwen3-TTS, Kokoro, VoxCPM, Magpie y muchos modelos más antiguos</td>
 </tr>
 <tr>
   <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a></td>
@@ -682,12 +551,12 @@ Hugging Face Transformers está menos completo. Incluye Phonon, ZONOS3-Mini, Vib
 <tr style="background:#f9fbfd;">
   <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td>
   <td style="border:1px solid #ddd;padding:0.5em;">GGUF en CPU, Metal, CUDA o Vulkan, sin PyTorch</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Qwen3-TTS, Phonon, Kokoro, Chatterbox, VoxCPM2, ZONOS3, Fish S2 Pro, Drama 3</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Qwen3-TTS, Phonon, Kokoro, VoxCPM2, Fish S2 Pro, Drama 3</td>
 </tr>
 <tr>
   <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/sgl-project/sglang-omni">SGLang-Omni</a></td>
   <td style="border:1px solid #ddd;padding:0.5em;">Servir Drama 3 y otros modelos grandes a muchos usuarios</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Drama 3, Fish S2 Pro, Higgs Audio V3, Ming 3.0 TTS, Qwen3-TTS, Voxtral TTS, ZONOS3-Mini</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Drama 3, Fish S2 Pro, Higgs Audio V3, Ming 3.0 TTS, Qwen3-TTS, Voxtral TTS</td>
 </tr>
 <tr style="background:#f9fbfd;">
   <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://docs.ollama.com/capabilities/speech">Ollama</a></td>
@@ -712,7 +581,6 @@ Hugging Face Transformers está menos completo. Incluye Phonon, ZONOS3-Mini, Vib
 Algunas minas más que conviene conocer:
 
 - **openedai-speech está archivado y muerto**, y uno de los cuatro sucesores que recomienda su README lleva mucho tiempo muerto también. No empieces por aquí.
-- **Piper cambió de organización.** `rhasspy/piper` está archivado; el proyecto activo es {{< link href="https://github.com/OHF-Voice/piper1-gpl" >}}OHF-Voice/piper1-gpl{{< /link >}}. Varios proyectos de servidor siguen enlazando el repo antiguo.
 - **{{< link href="https://github.com/speaches-ai/speaches" >}}Speaches{{< /link >}}** se presenta como "Ollama, pero para TTS/STT", pero solo ejecuta Kokoro y Piper y su rama `master` se ha quedado parada.
 - **Drama 3 es más seguro en SGLang-Omni.** vLLM-Omni tiene una receta para él, pero su propia lista de modelos marca como no validado el servicio en el motor actual.
 
@@ -792,7 +660,7 @@ Eso imprime una URL HTTPS pública como `https://abc123.a.pinggy.link` que apunt
 <tr style="background:#f9fbfd;">
   <td style="border:1px solid #ddd;padding:0.5em;">La máxima fidelidad de audio</td>
   <td style="border:1px solid #ddd;padding:0.5em;">VoxCPM2</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Salida nativa a 48kHz, por encima de los 44kHz de Drama 3, Ming y Zonos</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Salida nativa a 48kHz, por encima de los 44kHz de Drama 3 y Ming</td>
 </tr>
 <tr>
   <td style="border:1px solid #ddd;padding:0.5em;">Sin GPU</td>
