@@ -172,7 +172,7 @@ There's no single "right" setup. What a business needs depends heavily on its si
 
 **Stage 2: Growing.** Customers, staff and transactions go up, and manual work starts to pile up. This is usually when a business adds a proper CRM, connects sales and accounting, and starts automating repetitive tasks. Integration becomes as important as the tools themselves.
 
-**Stage 3: Scaling.** The business operates across several teams, locations or channels. It needs a clear source of truth for core data, formal security policies, named system owners and reporting that leadership can trust. Many companies bring in dedicated technology staff or a trusted partner at this point.
+**Stage 3: Scaling.** The business operates across several teams, locations or channels. It needs a clear source of truth for core data, formal security policies, named system owners and reporting that leadership can trust. Many companies bring in dedicated technology staff or a trusted partner at this point. For growing firms in the Pacific Northwest, that partner is often a provider of {{< link href="https://www.interplayit.com/service-location/seattle/" >}}managed IT services in Seattle{{< /link >}} that takes over support, security and backups so the team can focus on the business.
 
 **Stage 4: Optimising.** With solid foundations in place, the focus shifts to advanced analytics, deeper automation, AI-assisted workflows and continuous improvement. Infrastructure becomes a competitive advantage instead of just a support function.
 

@@ -15,7 +15,7 @@ outputs:
 
 Run `ssh -p 443 -R0:localhost:3000 free.pinggy.io` on a laptop behind carrier-grade NAT, and a public HTTPS URL starts serving whatever listens on port 3000. You didn't change a router rule or open an inbound port. The command dialled out, the way a client behind a forward proxy does, but the endpoint it created accepts requests on behalf of a server. That's a reverse proxy's job.
 
-That overlap is why the reverse proxy vs forward proxy question confuses people who work with tunnels. The two terms describe which side of the conversation the proxy represents. They say nothing about who opened the TCP connection, and a localhost tunnel separates those two things on purpose.
+That overlap is why the reverse proxy vs forward proxy question confuses people who work with tunnels. The two terms describe which side of the conversation the proxy represents. For example, when a client routes an outgoing request through a forward proxy, it can use {{< link href="https://www.flash.io/products/residential" >}}residential proxies{{< /link >}} to send the request through a residential IP address. The terms say nothing about who opened the TCP connection, and a localhost tunnel separates those two things on purpose.
 
 {{% tldr %}}
 - **A forward proxy acts for the client.** The client is configured to use it, and over HTTPS it only relays encrypted bytes through `CONNECT`, so it can't add headers.

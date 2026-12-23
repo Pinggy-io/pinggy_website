@@ -158,7 +158,7 @@ Every public resolver goes down eventually, including the fast ones. In one inci
 A second operator can keep lookups working through a provider outage. For unfiltered DNS, one possible pair is Cloudflare's `1.1.1.1` and Google's `8.8.8.8`. If your home network relies on family filtering, use two addresses from the same filtering profile. A device can query either address, so adding an unfiltered alternate leaves a way around the filter.
 
 #### 3. Security
-DNSSEC lets a resolver verify records for signed domains and reject answers that fail validation. Encrypted DNS protects the lookup between your device and the resolver. Threat filtering is a separate choice. A resolver can block a known phishing domain even when its DNS records have valid signatures.
+DNSSEC lets a resolver verify records for signed domains and reject answers that fail validation. Encrypted DNS protects the lookup between your device and the resolver. It only helps if your queries actually reach that resolver, so after switching it's worth running a {{< link href="https://nodemaven.com/tools/dns-leak-test/?utm_source=pinggy.io&utm_medium=backlinks&utm_campaign=pinggy.io_link1_18.12.2026" >}}DNS leak test{{< /link >}} to confirm your system isn't still falling back to your ISP's servers. Threat filtering is a separate choice. A resolver can block a known phishing domain even when its DNS records have valid signatures.
 
 #### 4. Customization Options
 Advanced users often prefer DNS services that support custom filtering, allowlists, blocklists, and profile-based settings.
