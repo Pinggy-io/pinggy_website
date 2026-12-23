@@ -73,7 +73,7 @@ Someone has to look after the VPN, and the list of jobs is long:
 - Helping users when the connection fails
 - Buying bigger servers or more licenses when the team grows
 
-The vendors also change things. Fortinet, for example, removed SSL VPN tunnel mode from FortiOS 7.6.3, so teams that used it had to move every user to IPsec VPN before they could upgrade.
+The vendors also change things. Fortinet, for example, removed SSL VPN tunnel mode from FortiOS 7.6.3, so teams that used it had to move every user to IPsec VPN before they could upgrade. Comparing how different {{< link href="https://nordlayer.com/learn/vpn/types-and-protocols/" >}}VPN technologies{{< /link >}} handle tunneling and encryption makes it easier to plan these protocol switches without disrupting daily work.
 
 ### Poor User Experience
 
