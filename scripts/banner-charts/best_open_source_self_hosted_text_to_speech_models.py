@@ -41,37 +41,39 @@ plt.rcParams.update({
 })
 
 # ---- data (all values cited in the post) ----------------------------------
-# Panel 1 (PRIMARY): Artificial Analysis Speech Arena Elo, provider-voice,
-# August 2026 snapshot. Amber bars are proprietary reference points: Cartesia
-# Sonic 3.6 (1,283) leads the overall board, and ElevenLabs Eleven v3 (1,177) is
-# placed in Elo order to show that Breeze TTS 2 now outranks it.
-elo_labels = ["Cartesia\nSonic 3.6", "Breeze\nTTS 2", "Eleven v3", "Fish Audio\nS2 Pro",
-              "Step Audio\nEditX", "Voxtral\nTTS", "Magpie-Multi\n357M",
-              "Kokoro\n82M v1.0", "Maya1", "Higgs Audio\nV3 TTS", "Chatterbox",
-              "Zonos\nv0.1"]
-elo_vals = [1283, 1215, 1177, 1125, 1102, 1082, 1066, 1060, 1045, 1042, 1020, 1000]
-elo_prop = [True, False, True, False, False, False, False, False, False, False,
-            False, False]
+# Panel 1 (PRIMARY): Artificial Analysis Speech Arena Elo, provider-voice board.
+# Amber bars are proprietary reference points in Elo order: Qwen-Audio-3.1-TTS-Plus
+# leads the overall board, Eleven v4 is ElevenLabs' current flagship, and Eleven v3
+# shows which open models outrank a $100-per-million-character API.
+elo_labels = ["Qwen-Audio\n3.1 TTS Plus", "Eleven v4", "Fish Audio\nDrama 3", "Breeze\nTTS 2",
+              "Eleven v3", "Ming 3.0\nTTS", "Phonon\n31M", "Fish Audio\nS2 Pro",
+              "Step Audio\nEditX", "Voxtral\nTTS", "Magpie\n357M", "Kokoro\n82M",
+              "Maya1", "Higgs\nAudio V3", "Chatter-\nbox", "Zonos\nv0.1"]
+elo_vals = [1365, 1345, 1281, 1234, 1198, 1175, 1105, 1101, 1099, 1095, 1061, 1060,
+            1048, 1031, 1021, 1000]
+elo_prop = [True, True, False, False, True] + [False] * 11
 
-# Panel 2: total parameters, in millions (open weights only). Log scale - the
-# range is 82M to ~9B. Shows Kokoro punching far above its weight class.
-size_labels = ["Kokoro\n82M v1.0", "Magpie-Multi\n357M", "Chatterbox", "Zonos\nv0.1",
-               "Breeze\nTTS 2", "Voxtral\nTTS", "Fish Audio\nS2 Pro", "VibeVoice\n7B"]
-size_vals = [82, 357, 500, 1600, 3000, 4000, 4400, 9000]
+# Panel 2: parameters as stated by each vendor, in millions (open weights only).
+# Log scale - the range is 31M to 35B. Drama 3 is a mixture of experts with 3B
+# active per token; the bar shows the total, which is what has to fit in memory.
+size_labels = ["Phonon\n31M", "Kokoro\n82M", "Magpie\n357M", "Ming 3.0\nTTS",
+               "Chatterbox", "Zonos\nv0.1", "Breeze\nTTS 2", "Voxtral\nTTS",
+               "Fish Audio\nS2 Pro", "Fish Audio\nDrama 3"]
+size_vals = [31, 82, 357, 500, 500, 1600, 3000, 4000, 4400, 35000]
 
 # Panel 3: hosted API price, USD per 1M characters, as listed on the Artificial
 # Analysis leaderboard. Open weights (crimson) vs proprietary (amber) - this is
 # what you pay someone *else* to run them; self-hosting trades it for hardware.
 # Sorted ascending by price, proprietary interleaved where it falls.
-price_labels = ["Kokoro\n82M v1.0", "StyleTTS 2", "OpenVoice\nv2", "Fish Audio\nS2 Pro",
-                "Voxtral\nTTS", "Zonos\nv0.1", "Chatterbox", "Breeze\nTTS 2",
-                "Eleven v3\nConversational", "Eleven v3"]
-price_vals = [0.7, 2.8, 8.3, 15.0, 16.0, 20.0, 25.0, 34.0, 50.0, 100.0]
-price_prop = [False, False, False, False, False, False, False, False, True, True]
+price_labels = ["Kokoro\n82M", "OpenVoice\nv2", "Fish Audio\nDrama 3",
+                "Voxtral\nTTS", "Qwen-Audio\n3.1 TTS Plus", "Zonos\nv0.1", "Chatterbox",
+                "Breeze\nTTS 2", "Eleven v4", "Eleven v3"]
+price_vals = [0.65, 8.33, 15.0, 16.0, 19.31, 20.0, 25.0, 34.0, 80.0, 100.0]
+price_prop = [False, False, False, False, True, False, False, False, True, True]
 
 
 def bar_panel(ax, labels, vals, title, ymax, yticks, prop=None, fmt="{:,.0f}",
-              tickfs=10.5, ymin=0, log=False, rot=0):
+              tickfs=10.5, ymin=0, log=False, rot=0, valfs=11.5):
     x = list(range(len(vals)))
     prop = prop or [False] * len(vals)
     # hatch can't be passed as a list, so draw each bar on its own
@@ -83,7 +85,7 @@ def bar_panel(ax, labels, vals, title, ymax, yticks, prop=None, fmt="{:,.0f}",
     for xi, v in zip(x, vals):
         off = v * 0.06 if log else (ymax - ymin) * 0.015
         ax.text(xi, v + off, fmt.format(v), ha="center", va="bottom",
-                fontsize=11.5, fontweight="bold")
+                fontsize=valfs, fontweight="bold")
     ax.set_title(title, fontsize=16, fontweight="bold", pad=12)
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, fontsize=tickfs, rotation=rot,
@@ -108,8 +110,8 @@ def dot_panel(ax, labels, vals, title, ymax, yticks, prop=None, tickfs=10.5):
         ax.scatter([xi], [v], s=130, color=PROP_EDGE if p else DOT_COLOR, zorder=4,
                    edgecolor="white", linewidth=1.2)
     for xi, v in zip(x, vals):
-        ax.text(xi, v + ymax * 0.03, "${:g}".format(v), ha="center", va="bottom",
-                fontsize=10, fontweight="bold")
+        ax.text(xi, v + ymax * 0.03, "${:.4g}".format(v), ha="center", va="bottom",
+                fontsize=9, fontweight="bold")
     ax.set_title(title, fontsize=16, fontweight="bold", pad=12)
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, fontsize=tickfs, rotation=40, ha="right")
@@ -124,20 +126,20 @@ def dot_panel(ax, labels, vals, title, ymax, yticks, prop=None, tickfs=10.5):
 
 fig = plt.figure(figsize=(12.4, 12.6), dpi=100)
 fig.patch.set_facecolor("white")
-fig.suptitle("Best Open Source Self-Hosted\nText-to-Speech Models in 2026",
+fig.suptitle("Best Open Source Self-Hosted\nText-to-Speech Models in 2027",
              fontsize=29, fontweight="bold", y=0.985, va="top")
 
 # source note + legend between title and panels
 fig.text(0.5, 0.88,
          "Open weights vs proprietary reference points  ·  primary metric: "
-         "Artificial Analysis Speech Arena Elo  ·  August 2026",
+         "Artificial Analysis Speech Arena Elo",
          fontsize=12, color="#666666", ha="center")
 
 open_patch = mpatches.Patch(facecolor=BAR_FACE, edgecolor=BAR_EDGE,
                             hatch=BAR_HATCH, label="Open weight")
 prop_patch = mpatches.Patch(facecolor=PROP_FACE, edgecolor=PROP_EDGE,
                             hatch=PROP_HATCH,
-                            label="Proprietary reference (Cartesia Sonic 3.6, Eleven v3)")
+                            label="Proprietary reference (Qwen-Audio 3.1, Eleven v4, Eleven v3)")
 fig.legend(handles=[open_patch, prop_patch], loc="upper center",
            bbox_to_anchor=(0.5, 0.86), ncol=2, frameon=False, fontsize=12.5)
 
@@ -153,9 +155,9 @@ ax3 = fig.add_subplot(gs[1, 1])
 # Elo is an interval scale with no meaningful zero, so this panel starts at 900
 # (below the lowest bar) rather than 0. Labelled on the axis title to be explicit.
 bar_panel(ax1, elo_labels, elo_vals, "Speech Arena Elo (axis starts at 900)",
-          1360, [900, 1000, 1100, 1200, 1300], prop=elo_prop, tickfs=8.5, ymin=900)
+          1440, [900, 1000, 1100, 1200, 1300, 1400], prop=elo_prop, tickfs=8.2, ymin=900)
 bar_panel(ax2, size_labels, size_vals, "Model size (M parameters, log)",
-          20000, [100, 1000, 10000], tickfs=8, ymin=50, log=True, rot=40)
+          90000, [100, 1000, 10000], tickfs=7.5, ymin=15, log=True, rot=40, valfs=9.5)
 dot_panel(ax3, price_labels, price_vals, "Hosted API price (USD / 1M chars)",
           120, [0, 40, 80, 120], prop=price_prop, tickfs=7.5)
 
