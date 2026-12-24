@@ -16,9 +16,9 @@ outputs:
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/best_open_source_self_hosted_text_to_speech_models_banner.webp" "Speech Arena ranking, model size, and hosted API pricing for open-weight text-to-speech models" >}}
 
-Text-to-speech is one of those things every project ends up needing at some point: narration for a video, a voice for an agent, notifications that don't need a screen. Open-weight models are now good enough to do this on your own machine, with no fee per character and no text sent to somebody's API.
+Text-to-speech has become one of those quiet requirements almost every project runs into sooner or later: narration for a video, a voice for an agent, spoken notifications that never needed a screen. Until recently the easiest answer was to send the text to a hosted API and pay per character, because the models you could run on your own machine sounded like a satnav.
 
-We compare the best ones to self-host below, from **Fish Audio Drama 3**, which needs a large GPU, to **Phonon**, which runs on a laptop CPU. The ranking is primarily based on the scores from the {{< link href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice/open-weights" >}}Artificial Analysis Speech Arena{{< /link >}}.
+Open-weight models have changed that. Below we compare the ones worth self-hosting, from **Fish Audio Drama 3**, a large model that needs a serious GPU, down to **Phonon**, which speaks English on a laptop CPU or in a browser tab, and the ranking follows blind listeners on the {{< link href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice/open-weights" >}}Artificial Analysis Speech Arena{{< /link >}}.
 
 {{% tldr %}}
 
@@ -43,7 +43,7 @@ We compare the best ones to self-host below, from **Fish Audio Drama 3**, which 
 
 ## Where open weights stand today
 
-The ranking comes from the Artificial Analysis Speech Arena. Listeners hear two clips of the same text, don't know which model made each one, and pick the better one. That is still the most useful signal in TTS, because it measures whether the output sounds good to a human rather than a metric a vendor can train against. **Fish Audio Drama 3 is clearly ahead of every other open model**, Breeze TTS 2 comes second and Ming 3.0 TTS third. After that there's a gap, and then four models, from Phonon down to Voxtral TTS, that listeners rate almost the same. Size tells you very little about quality: Drama 3 is huge at 35B parameters, but Ming 3.0 TTS has only a 0.5B backbone, and tiny Phonon scores about the same as models with four billion parameters. We can get good speech with a small card, or with no GPU at all.
+The ranking comes from the Artificial Analysis Speech Arena, where a listener hears two clips of the same text without knowing which model produced either one and then picks the better clip. It's still the most useful signal in TTS because it measures how the output sounds to a person rather than a number a vendor can train against. **Fish Audio Drama 3 leads every open model**, with Breeze TTS 2 second and Ming 3.0 TTS third. After those three comes a gap, and then four models from Phonon down to Voxtral TTS that listeners score almost level with one another. Size explains very little of it: Drama 3 carries 35B parameters, Ming 3.0 TTS takes third place with a 0.5B backbone, and tiny Phonon scores about the same as models with four billion parameters. We can get decent speech from a small card, or from no GPU at all.
 
 ### Open-weight leaderboard
 
@@ -124,7 +124,7 @@ The ranking comes from the Artificial Analysis Speech Arena. Listeners hear two 
 </tbody>
 </table>
 
-> Two proprietary models are included as reference points: Qwen-Audio-3.1-TTS-Plus, the overall leader, and ElevenLabs Eleven v4. The board also has a separate entry for an earlier preview of Drama 3. For the current scores and the full list, visit the {{< link href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice/open-weights" >}}Speech Arena leaderboard{{< /link >}} directly.
+> Two proprietary models are included as reference points: Qwen-Audio-3.1-TTS-Plus, the overall leader, and ElevenLabs Eleven v4. The board also lists an earlier preview of Drama 3 separately. For current scores and the full list, open the {{< link href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice/open-weights" >}}Speech Arena leaderboard{{< /link >}}.
 
 ## Best Open Source TTS Models
 
@@ -132,14 +132,14 @@ The ranking comes from the Artificial Analysis Speech Arena. Listeners hear two 
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/drama_3.webp" "Fish Audio Drama 3 model card on Hugging Face showing 83 languages and 36B parameters" >}}
 
-{{< link href="https://huggingface.co/fishaudio/drama-3" >}}Drama 3{{< /link >}} is a text-to-speech model built for scenes with several characters and for long audio. If you want an audiobook where every character has their own voice, a podcast-style dialogue or a scene for a game, this is the one we'd try first. You mark who is speaking with a tag, and write directions into the text where they should happen:
+{{< link href="https://huggingface.co/fishaudio/drama-3" >}}Drama 3{{< /link >}} is a text-to-speech model built for scenes with several characters and for long audio. If you want an audiobook where every character has a different voice, a podcast-style dialogue, or a scene for a game, we would reach for it first. Speaker turns are marked with a tag, and directions sit inline in the text where the delivery should change:
 
 ```
 <|speaker:0|> Did you remember to buy the bread?
 <|speaker:1|> [sighs] Of course I did, it is on the kitchen table.
 ```
 
-One text can have up to 16 speakers. The model also clones voices from a short reference clip, and it can redo one line to match an earlier take. The catch is size: all 35B parameters have to fit in memory, so the vLLM-Omni recipe asks for a single GPU with at least **48GB**. An int4 version cuts the main weights from 37GB to about 21GB.
+One text can carry up to 16 speakers, and the model clones voices from a short reference clip. It can also redo a single line so the new take matches the one before it. The catch is size, since all 35B parameters have to fit in memory at once and the vLLM-Omni recipe asks for a single GPU with at least **48GB**; an int4 build cuts the main weights from 37GB to about 21GB.
 
 #### Key Specs
 
@@ -152,9 +152,9 @@ One text can have up to 16 speakers. The model also clones voices from a short r
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/breeze_tts_2.webp" "Breeze TTS 2 model card on Hugging Face showing the 3B parameter count" >}}
 
-{{< link href="https://huggingface.co/BreezeBlue/Breeze-TTS-2" >}}Breeze TTS 2{{< /link >}} is a 3B model for people who want to direct a voice, not only have text read out. There are three ways to get a voice: **cloning** from reference audio, **Voice Design**, which builds a speaker from a written description, and **Voice Direction**, which clones a voice *and* steers its tone, emotion and pace. Vocal events go inline as `(laugh)`, `(cough)` or `(sigh)`.
+{{< link href="https://huggingface.co/BreezeBlue/Breeze-TTS-2" >}}Breeze TTS 2{{< /link >}} is a 3B model aimed at people who want to direct a performance rather than just have text read aloud. There are three ways to get a voice: **cloning** from reference audio, **Voice Design**, which builds a speaker from a written description, and **Voice Direction**, which copies a voice *and* steers its tone, emotion and pace at once. Vocal events go inline as `(laugh)`, `(cough)` or `(sigh)`.
 
-It uses **about 7.7GiB of VRAM** in the normal mode, so a 12GB card is the stated minimum. We'd note two caveats. {{< link href="https://breezeblue.ai/breeze-tts-2" >}}breezeblue.ai{{< /link >}} advertises 51 languages, but the Hugging Face model card lists only English and Mandarin, so treat the rest as untested. And its high rank comes partly from its built-in voices: when every model clones the same voices, Ming 3.0 TTS and Drama 3 score higher.
+Normal mode uses **about 7.7GiB of VRAM**, so the listed minimum is a 12GB card. We'd flag two caveats. {{< link href="https://breezeblue.ai/breeze-tts-2" >}}breezeblue.ai{{< /link >}} advertises 51 languages, yet the Hugging Face model card documents only English and Mandarin, so treat the rest as untested. Its high rank also owes something to the built-in voices, because when every model clones the same voice, Ming 3.0 TTS and Drama 3 score higher.
 
 #### Key Specs
 
@@ -168,9 +168,9 @@ It uses **about 7.7GiB of VRAM** in the normal mode, so a 12GB card is the state
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/ming_3_tts.webp" "Ming-3.0-tts-0.5B model card on Hugging Face showing seven languages and voice cloning" >}}
 
-{{< link href="https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B" >}}Ming 3.0 TTS{{< /link >}} is a small multilingual model that can clone a voice from a short clip. It has the best score of any open model on the {{< link href="https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice" >}}Controlled Voice leaderboard{{< /link >}}, where every model clones the same voices, so start here if cloning is what you need. You can also describe a new voice in plain language, pick one of the built-in English and Chinese voices, or set the emotion, speed, pitch and volume.
+{{< link href="https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B" >}}Ming 3.0 TTS{{< /link >}} is a small multilingual model that clones a voice from a short clip, and it holds the best score of any open model on the {{< link href="https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice" >}}Controlled Voice leaderboard{{< /link >}}, where every model clones the same voices. That makes it the natural place to start when cloning is the job. You can also describe a new voice in plain language, pick one of the built-in English and Chinese voices, or set emotion, speed, pitch and volume by hand.
 
-The whole download is about 3GB, though the project publishes no VRAM figure. It covers seven languages: Chinese, English, German, Spanish, French, Korean and Japanese. The Hugging Face page holds only the weights, so you also clone the {{< link href="https://github.com/inclusionAI/Ming-3.0-tts" >}}GitHub repo{{< /link >}} to run it.
+The whole download is about 3GB, though the project publishes no VRAM figure. It covers seven languages: Chinese, English, German, Spanish, French, Korean and Japanese. The Hugging Face page holds only the weights, so you'll also need to clone the {{< link href="https://github.com/inclusionAI/Ming-3.0-tts" >}}GitHub repo{{< /link >}} to run it.
 
 #### Key Specs
 
@@ -183,13 +183,13 @@ The whole download is about 3GB, though the project publishes no VRAM figure. It
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/phonon.webp" "Phonon 31M English model card on Hugging Face showing 41M parameters and GGUF weights" >}}
 
-{{< link href="https://huggingface.co/gradium/phonon-31m-en" >}}Phonon{{< /link >}} is a very small English model for apps that need a good voice on ordinary hardware: a screen reader, spoken alerts or a voice inside a mobile app. The weights file is 64.5MB, and it runs on a laptop CPU, on a phone or in the browser. We can try it with one command:
+{{< link href="https://huggingface.co/gradium/phonon-31m-en" >}}Phonon{{< /link >}} is a tiny English model for apps that need a good voice on ordinary hardware: a screen reader, spoken alerts, or the voice inside a mobile app. The weights file is 64.5MB and it runs on a laptop CPU, on a phone, or in a browser tab. We can try it with one command:
 
 ```bash
 uvx ptts --lang en --quant q8 --voice Easton "Hello from Phonon." -o speech.wav
 ```
 
-For its size the quality is a surprise. It scores above Kokoro, which is more than twice as big, and level with Fish S2 Pro and Step Audio EditX. The limits are clear, though. It speaks **English only**, you choose from about 40 voices, and there is **no voice cloning** in the open release.
+For its size the quality is a surprise, with a score above Kokoro at more than twice the parameter count and level with Fish S2 Pro and Step Audio EditX. The limits are clear: it speaks **English only**, offers about 40 voices to choose from, and has **no voice cloning** in the open release.
 
 #### Key Specs
 
@@ -203,14 +203,14 @@ For its size the quality is a surprise. It scores above Kokoro, which is more th
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/fish_audio.webp" "Fish Audio S2 Pro product page" >}}
 
-{{< link href="https://fish.audio/s2/" >}}Fish Audio S2 Pro{{< /link >}} is the smaller model from the makers of Drama 3, and the one to look at if you like how Drama 3 works but can't fit it on your GPU. You write prosody directly into the text as free-form tags:
+{{< link href="https://fish.audio/s2/" >}}Fish Audio S2 Pro{{< /link >}} comes from the same team as Drama 3, at a size that fits on a GPU the bigger model cannot use. If you like how Drama 3 handles direction but have no room for 48GB of weights, this is the one to look at. Prosody goes straight into the text as free-form tags:
 
 ```
 [clears throat] Hey chat, how do I solve merge conflicts again?
 [whisper in small voice] I definitely knew the answer yesterday. [exhale]
 ```
 
-There are 15,000+ recognized tags, and they accept plain descriptions, so `[pitch up]` and `[flirty]` both work. It covers 80+ languages, with Japanese, English and Chinese in the top tier, and on a single H200 the first audio arrives in about 100ms. Fish doesn't publish a VRAM minimum.
+The tag vocabulary runs past 15,000 entries and accepts ordinary descriptions, so `[pitch up]` and `[flirty]` work the same way. It supports more than 80 languages, with Japanese, English and Chinese rated in the top tier, and on a single H200 the first audio comes back in about 100ms. Fish publishes no VRAM minimum, so we would measure it on our own card before planning around it.
 
 #### Key Specs
 
@@ -224,9 +224,9 @@ There are 15,000+ recognized tags, and they accept plain descriptions, so `[pitc
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/step_audio_editx.webp" "Step Audio EditX project page by StepFun" >}}
 
-{{< link href="https://stepaudiollm.github.io/step-audio-editx/" >}}Step Audio EditX{{< /link >}} is an audio editing model that also does TTS. It suits you if you often like a take except for the mood, because you can adjust the emotion of a clip instead of generating it again from zero. It also has tags for breathing, laughter and sighing, zero-shot cloning, and tools to remove noise and trim silence.
+{{< link href="https://stepaudiollm.github.io/step-audio-editx/" >}}Step Audio EditX{{< /link >}} began as an audio editing model and also does text-to-speech, which makes it the odd one out here. It earns its place when you like a take except for the mood, since you can change the emotion of a clip you already have instead of generating the line again from scratch. It also has inline tags for breathing, laughter and sighing, zero-shot cloning from a reference clip, and tools for removing noise and trimming silence.
 
-It's designed for clips under 30 seconds, so long narration means splitting the text yourself. Language coverage is narrow too: Mandarin, English, Japanese, Korean and two Chinese dialects. StepFun's newer TTS models are API-only, so don't expect a v2.
+Its clips are short by design, under 30 seconds each, so long narration means splitting the text yourself. Language coverage is narrow too, covering Mandarin, English, Japanese, Korean and two Chinese dialects, and StepFun has moved its newer TTS models to a closed API, so don't hold out for a v2.
 
 #### Key Specs
 
@@ -239,9 +239,9 @@ It's designed for clips under 30 seconds, so long narration means splitting the 
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/voxtral.webp" "Mistral Voxtral TTS announcement page" >}}
 
-{{< link href="https://mistral.ai/news/voxtral-tts/" >}}Voxtral TTS{{< /link >}} is a multilingual model with easy voice cloning, and one of the most straightforward here to actually run: a single GPU with **16GB VRAM**, served through vLLM-Omni. It clones from **about three seconds of reference audio with no transcript required**, which is useful when all you have is a short voice note.
+{{< link href="https://mistral.ai/news/voxtral-tts/" >}}Voxtral TTS{{< /link >}} is the model to pick if you want multilingual speech and easy voice cloning with as little setup as possible: it fits on a single GPU with **16GB of VRAM** and serves through vLLM-Omni. The cloning is unusually forgiving, because **around three seconds of reference audio is enough and no transcript is required**, which matters when all you have is a short voice memo.
 
-In blind tests of cloned voices, Ming 3.0 TTS and Drama 3 score higher. Mistral also publishes no word error rate or speaker-similarity numbers, and its newer Voxtral TTS 3.1 is closed.
+Blind listeners still put Ming 3.0 TTS and Drama 3 ahead of it on cloned voices. Mistral publishes no word error rate or speaker-similarity numbers, and the newer Voxtral TTS 3.1 is closed source.
 
 #### Key Specs
 
@@ -254,9 +254,9 @@ In blind tests of cloned voices, Ming 3.0 TTS and Drama 3 score higher. Mistral 
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/magpie.webp" "NVIDIA Magpie TTS Multilingual model card" >}}
 
-{{< link href="https://build.nvidia.com/nvidia/magpie-tts-multilingual/modelcard" >}}Magpie-TTS Multilingual{{< /link >}} is a 357M model that covers **12 languages**. It's aimed at voice agents and narration, where you want one consistent voice. You get 5 fixed speakers, and NVIDIA has **removed voice cloning** on purpose. If you need cloning, that's a separate model, Magpie TTS Zeroshot.
+{{< link href="https://build.nvidia.com/nvidia/magpie-tts-multilingual/modelcard" >}}Magpie-TTS Multilingual{{< /link >}} packs **12 languages** into 357M parameters and is aimed at voice agents and narration, the kind of job where one steady voice matters more than a large cast of characters. NVIDIA gives you 5 fixed speakers and has **removed voice cloning** on purpose; if cloning is what you need, that lives in a separate model, Magpie TTS Zeroshot.
 
-Each run is capped at 20 seconds in standard mode, and longer text needs the long-form mode. The score on Artificial Analysis is for the older `v2602` checkpoint, so listen to the latest one, `v2607`, yourself.
+Standard mode caps each run at 20 seconds, so longer text has to go through the long-form mode. The Artificial Analysis score belongs to the older `v2602` checkpoint, so listen to the current `v2607` yourself before you commit to it.
 
 #### Key Specs
 
@@ -270,29 +270,21 @@ Each run is capped at 20 seconds in standard mode, and longer text needs the lon
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/kokoro.webp" "Kokoro 82M TTS GitHub repository" >}}
 
-{{< link href="https://github.com/hexgrad/kokoro" >}}Kokoro{{< /link >}} is a small multilingual model that reads text in a decent voice on almost any computer. It runs in **under 2GB of VRAM**, or on a CPU with about 4GB of RAM, and it still scores above Maya1 and Higgs Audio V3, which are far bigger. It's also the most downloaded TTS model on Hugging Face, with **more than 13 million downloads a month**.
+{{< link href="https://github.com/hexgrad/kokoro" >}}Kokoro{{< /link >}} is the model most people have already heard without knowing it: 82M parameters, **under 2GB of VRAM** or a CPU with about 4GB of RAM, and still ahead of Maya1 and Higgs Audio V3 on the Arena, both of which are much larger. With **more than 13 million downloads a month** on Hugging Face, it is also the most downloaded TTS model on the platform.
 
-The tradeoff is **no voice cloning and no emotion control**. You get 54 preset voices across 8 languages, which works well for audiobooks, notifications or an app's narrator. The original repo no longer changes, so run it through {{< link href="https://github.com/thewh1teagle/kokoro-onnx" >}}kokoro-onnx{{< /link >}} or {{< link href="https://github.com/remsky/Kokoro-FastAPI" >}}Kokoro-FastAPI{{< /link >}}.
+What you give up is control, because there is **no voice cloning and no emotion setting**. The 54 preset voices across 8 languages are plenty for audiobooks, alerts and a product narrator, and since the original repo no longer changes, run it through {{< link href="https://github.com/thewh1teagle/kokoro-onnx" >}}kokoro-onnx{{< /link >}} or {{< link href="https://github.com/remsky/Kokoro-FastAPI" >}}Kokoro-FastAPI{{< /link >}}.
 
-#### Key Specs
-
-- **Architecture:** StyleTTS 2 + ISTFTNet vocoder, decoder-only, 82M params
-- **Languages:** 8 languages, 54 preset voices
-- **Speech Arena Elo:** 1,060
-- **Self-hosting:** Under 2GB VRAM, or CPU-only via ONNX; Apple Silicon MPS supported
-- **Limits:** No voice cloning, no emotion control
-
-We have a full walkthrough of running Kokoro on free hardware: [Self-Hosting Text-to-Speech AI for Free on Google Colab](/blog/self_hosting_text_to_speech_ai_on_google_colab/).
+We've got a full walkthrough of running Kokoro on free hardware: [Self-Hosting Text-to-Speech AI for Free on Google Colab](/blog/self_hosting_text_to_speech_ai_on_google_colab/).
 
 ### 10. Maya1 - describe the voice you want in words
 
 {{< image "best_open_source_self_hosted_text_to_speech_models/maya1.webp" "Maya Research homepage" >}}
 
-{{< link href="https://www.mayaresearch.ai/" >}}Maya1{{< /link >}} is an English model that builds a voice from a description. Instead of cloning from a reference clip, you *describe* the voice you want:
+{{< link href="https://www.mayaresearch.ai/" >}}Maya1{{< /link >}} is an English model that builds a speaker from a written description rather than from a sample. Instead of cloning someone out of a reference clip, you *describe* the voice you want:
 
 `<description="40-year-old male, warm, low pitch, conversational">`
 
-You're not copying anyone, so there is no consent problem to manage. It has 20+ inline emotion tags, streams at a claimed sub-100ms latency on vLLM, and wants 16GB+ of VRAM. Ming 3.0 TTS, Breeze TTS 2, Qwen3-TTS VoiceDesign and VoxCPM2 can design a voice from text as well, so try them alongside Maya1.
+Because nobody's voice is being copied, there's no consent problem to manage. It carries 20+ inline emotion tags, streams at a claimed sub-100ms latency on vLLM, and asks for 16GB+ of VRAM. Ming 3.0 TTS, Breeze TTS 2, Qwen3-TTS VoiceDesign and VoxCPM2 can all design a voice from text too, so try a few of them on the same prompt.
 
 #### Key Specs
 
@@ -303,9 +295,9 @@ You're not copying anyone, so there is no consent problem to manage. It has 20+ 
 
 ### 11. Higgs Audio V3 TTS (Boson AI) - 100+ languages with the error rates published
 
-{{< link href="https://huggingface.co/bosonai/higgs-audio-v3-tts-4b" >}}Higgs Audio V3 TTS{{< /link >}} is a 4B model with the widest tested language coverage in this ranking. If you need to dub a video or read an article in a language the others skip, look here. Boson AI evaluated 111 languages and reports single-digit error rates for 102 of them. It also calls the model "Higgs TTS 3"; it's the same one.
+{{< link href="https://huggingface.co/bosonai/higgs-audio-v3-tts-4b" >}}Higgs Audio V3 TTS{{< /link >}} is a 4B model with the broadest tested language coverage in this ranking, which makes it the first thing we would try if you need to dub footage or read an article in a language the smaller models skip. Boson AI evaluated 111 languages and reports single-digit error rates for 102 of them. The company also markets the same weights under the name "Higgs TTS 3", so do not be thrown if you see both names.
 
-Controls go inline: emotion tags, styles such as singing, shouting and whispering, sound effects, speed, pitch and pauses. It also clones from a reference clip. Boson publishes **no VRAM figure**, so you'll have to measure it. For serving, use {{< link href="https://github.com/sgl-project/sglang-omni" >}}SGLang-Omni{{< /link >}} or vLLM-Omni.
+Everything is directed inline: emotion tags, styles such as singing, shouting and whispering, sound effects, speed, pitch and pauses, plus cloning from a reference clip. Boson publishes **no VRAM figure**, so you'll have to measure it on your hardware, and you serve it with {{< link href="https://github.com/sgl-project/sglang-omni" >}}SGLang-Omni{{< /link >}} or vLLM-Omni.
 
 #### Key Specs
 
@@ -316,39 +308,39 @@ Controls go inline: emotion tags, styles such as singing, shouting and whisperin
 
 ## Strong open models the Speech Arena hasn't scored
 
-Three more good open-weight models are worth testing. They have no blind-listening score yet, so we can't rank them, and it's best to try them on your own text.
+Three more open-weight models deserve a place on your shortlist even though no blind-listening score exists for them yet, which means we cannot rank them and you should judge them on your own text.
 
 ### Qwen3-TTS - one of the most downloaded TTS families
 
-{{< link href="https://github.com/QwenLM/Qwen3-TTS" >}}Qwen3-TTS{{< /link >}} (Alibaba) is one of the models people are actually running: the 1.7B base checkpoint alone has **more than four million Hugging Face downloads a month**. It covers ten languages and comes in several versions. Use Base for cloning, CustomVoice for ready-made speakers, and VoiceDesign to describe the voice you want.
+{{< link href="https://github.com/QwenLM/Qwen3-TTS" >}}Qwen3-TTS{{< /link >}} (Alibaba) is among the TTS models people actually run at scale, with the 1.7B base checkpoint alone pulling **more than four million Hugging Face downloads a month**. Ten languages are covered, and the family splits into three versions: Base for cloning, CustomVoice for ready-made speakers and VoiceDesign for describing a voice in words.
 
-It runs on vLLM-Omni, LocalAI and llama.cpp. The repo has gone quiet, though, and Alibaba's newer Qwen-Audio speech models are closed. The "Qwen3 TTS" on the Artificial Analysis leaderboard is a hosted model that isn't marked as open weights, so don't judge this one by that score.
+We'd say the tooling is there, covering vLLM-Omni, LocalAI and llama.cpp, though the repo has gone quiet and Alibaba's newer Qwen-Audio speech models are closed. Note that the "Qwen3 TTS" entry on the Artificial Analysis leaderboard is a hosted model that is not marked open weights, so that score tells you nothing about this release.
 
 ### VoxCPM2 - 30 languages, 48kHz, and it runs on a CPU
 
-{{< link href="https://github.com/OpenBMB/VoxCPM" >}}VoxCPM2{{< /link >}} (OpenBMB) is the one to look at if you need more languages than Ming offers. It's a 2B model covering **30 languages** plus nine Chinese dialects, and it outputs at **48kHz**, the highest sample rate in this guide. You can describe a voice in text, clone one from a reference clip, or add a transcript of the clip for a closer copy.
+{{< link href="https://github.com/OpenBMB/VoxCPM" >}}VoxCPM2{{< /link >}} (OpenBMB) is our pick when seven languages are not enough: a 2B model covering **30 languages** plus nine Chinese dialects, outputting at **48kHz**, the highest sample rate in this guide. It can describe a voice from text, clone one from a reference clip, or take a transcript of that clip for a closer match.
 
-It needs about **8GB of VRAM**, and llama.cpp can run it on a CPU without PyTorch. On an Apple M4 Pro that is still slower than real time, so use it for audio you prepare in advance, not for live conversation.
+The footprint is modest at about **8GB of VRAM**, and llama.cpp can run it on a CPU without PyTorch at all. On an Apple M4 Pro that is still slower than real time, so plan around jobs you render in advance rather than live conversation.
 
 ### GLM-TTS - Zhipu's RL-tuned cloner
 
-{{< link href="https://github.com/zai-org/GLM-TTS" >}}GLM-TTS{{< /link >}} (Zhipu AI) is worth a look if you mainly need Chinese speech. Zhipu tuned it with **reinforcement learning** for speaker similarity, accuracy, emotion and laughter, and reports fewer errors on Chinese than the same model without it.
+{{< link href="https://github.com/zai-org/GLM-TTS" >}}GLM-TTS{{< /link >}} (Zhipu AI) is worth trying if Chinese is the main language you need. Zhipu trained it with **reinforcement learning** aimed at speaker similarity, accuracy, emotion and laughter, and reports fewer errors on Chinese than the base model without that tuning.
 
-It clones from 3 to 10 seconds of audio, and you can mix phonemes into the text to control pronunciation. It's **Chinese and English only**, with no published VRAM figure and a much smaller community than the other two.
+Cloning takes 3 to 10 seconds of audio, and you can mix phonemes into the text to steer pronunciation. It handles **Chinese and English only**, publishes no VRAM figure, and has a much smaller community than the other two.
 
 ## How to self-host these models
 
-Self-hosting a TTS model used to mean a seperate Python repo for every model. It's much easier now, and **Ollama can do it too**. We can install a voice and hear it with one command:
+Running a TTS model yourself used to mean a seperate Python repo per model, each with its own install instructions. Today it's considerably less work, and **Ollama can do it too**. Installing a voice and hearing it takes one command:
 
 ```bash
 ollama run phonon "Hello from Ollama."
 ```
 
-It also answers on OpenAI's `POST /v1/audio/speech` endpoint, so most apps with a custom base URL setting can use it. The limitation is the list of models: Phonon and Liquid AI's {{< link href="https://ollama.com/library/lfm3-audio" >}}LFM3 audio models{{< /link >}} are there, but Drama 3, Breeze, Ming and Kokoro are not.
+Ollama also exposes OpenAI's `POST /v1/audio/speech` endpoint, so most apps that let you set a custom base URL will talk to it. What limits it is the model list: Phonon and Liquid AI's {{< link href="https://ollama.com/library/lfm3-audio" >}}LFM3 audio models{{< /link >}} are available, while Drama 3, Breeze, Ming and Kokoro are not.
 
-For a wider choice without Python, we'd use **llama.cpp**. Its `llama-tts` tool and `llama-server` run Qwen3-TTS, Phonon, Kokoro, VoxCPM2, Fish S2 Pro and Drama 3 from GGUF files. Some of these you have to convert yourself first.
+When you want more choice and still no Python, we'd reach for **llama.cpp**. Its `llama-tts` tool and `llama-server` run Qwen3-TTS, Phonon, Kokoro, VoxCPM2, Fish S2 Pro and Drama 3 from GGUF files, though a couple of those you have to convert yourself first.
 
-Hugging Face Transformers is less complete. It includes Phonon, but Kokoro still lives in its own repo with its own inference path.
+Hugging Face Transformers covers less ground than you might expect: Phonon is included, but Kokoro still lives in its own repository with its own inference path.
 
 ### The servers worth using
 
@@ -399,25 +391,25 @@ Hugging Face Transformers is less complete. It includes Phonon, but Kokoro still
 </tbody>
 </table>
 
-**On vLLM specifically, the detail matters:** text-to-speech lives in a separate official subproject, **{{< link href="https://github.com/vllm-project/vllm-omni" >}}vLLM-Omni{{< /link >}}**, which is where you'll find `/v1/audio/speech`, `/v1/audio/voices`, batch endpoints and a WebSocket streaming endpoint. If a tutorial tells you to serve Fish S2 Pro or Voxtral TTS from plain vLLM, it's out of date.
+**On vLLM specifically, the detail matters:** text-to-speech lives in a separate official subproject, **{{< link href="https://github.com/vllm-project/vllm-omni" >}}vLLM-Omni{{< /link >}}**, and that is where `/v1/audio/speech`, `/v1/audio/voices`, the batch endpoints and a WebSocket streaming endpoint actually live. If a tutorial tells you to serve Fish S2 Pro or Voxtral TTS from plain vLLM, it is out of date.
 
-We'd also steer clear of a few landmines:
+A few landmines are worth steering around:
 
-- **openedai-speech is archived and dead**, and one of the four successors its README reccomends is itself long dead. Don't start here.
-- **{{< link href="https://github.com/speaches-ai/speaches" >}}Speaches{{< /link >}}** bills itself as "Ollama, but for TTS/STT", but it only runs Kokoro and Piper and its `master` branch has gone quiet.
+- **openedai-speech is archived and dead**, and one of the four successors its README reccomends is itself long dead. Do not start here.
+- **{{< link href="https://github.com/speaches-ai/speaches" >}}Speaches{{< /link >}}** bills itself as "Ollama, but for TTS/STT", yet it only runs Kokoro and Piper, and its `master` branch has gone quiet.
 - **Drama 3 is safer on SGLang-Omni.** vLLM-Omni has a recipe for it, but its own model list marks serving on the current engine as unvalidated.
 
-For the wider self-hosting picture, our guides on [self-hosting any LLM](/blog/how_to_self_host_any_llm_step_by_step_guide/) and [picking hardware for local models](/blog/best_hardware_for_self_hosting_local_llms/) cover the GPU, quantization, and driver groundwork that applies here too.
+If you are still setting up the machine, our guides on [self-hosting any LLM](/blog/how_to_self_host_any_llm_step_by_step_guide/) and [picking hardware for local models](/blog/best_hardware_for_self_hosting_local_llms/) cover the GPU, quantization and driver groundwork that applies here too.
 
 ### Getting to your TTS server from outside your network
 
-Once your model is serving on `localhost:8880` or wherever, you'll usually want to reach it from somewhere else - a phone, a staging app, a teammate, or an AI agent that needs a voice. A Pinggy tunnel is a one-liner for that:
+Once the model is serving on `localhost:8880` or wherever you put it, chances are you'll want to reach it from somewhere else: a phone, a staging app, a teammate, or an AI agent that needs a voice. A Pinggy tunnel gets you there in one line:
 
 ```bash
 ssh -p 443 -R0:localhost:8880 free.pinggy.io
 ```
 
-That prints a public HTTPS URL like `https://abc123.a.pinggy.link` pointing at your local endpoint, so an OpenAI-compatible client can hit `/v1/audio/speech` on it from anywhere without you opening a port or configuring a reverse proxy. We've written this up in more depth for [Voicebox, a local-first AI voice studio](/blog/self_host_voicebox_with_pinggy/), and for [Kokoro running on a free Colab GPU](/blog/self_hosting_text_to_speech_ai_on_google_colab/).
+That prints a public HTTPS URL such as `https://abc123.a.pinggy.link` that forwards to your local endpoint, so an OpenAI-compatible client can hit `/v1/audio/speech` on it from anywhere without you opening a port or configuring a reverse proxy. We've written this up in more depth for [Voicebox, a local-first AI voice studio](/blog/self_host_voicebox_with_pinggy/), and for [Kokoro running on a free Colab GPU](/blog/self_hosting_text_to_speech_ai_on_google_colab/).
 
 ## Self-hosting quick decision guide
 
@@ -490,4 +482,4 @@ That prints a public HTTPS URL like `https://abc123.a.pinggy.link` pointing at y
 
 ## Conclusion
 
-Open-weight speech models are now good enough for most projects. If we had a large GPU, we'd start with **Fish Audio Drama 3**. For cloning a voice, we'd use **Ming 3.0 TTS**, and for English on a normal computer, **Phonon** is one Ollama command away. Whichever you choose, listen to a few samples of your own text before you decide.
+Open-weight speech models are now good enough that most projects don't need a hosted API at all. With a large GPU in the machine, we'd start with **Fish Audio Drama 3**. If cloning is the job, **Ming 3.0 TTS** is the pick, and for English on ordinary hardware, **Phonon** is one Ollama command away. Whichever you choose, generate a few samples of your own text and listen before you commit.
