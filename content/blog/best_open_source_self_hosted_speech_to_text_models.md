@@ -14,9 +14,9 @@ outputs:
 
 {{< image "best_open_source_self_hosted_speech_to_text_models/best_open_source_self_hosted_speech_to_text_models_banner.webp" "Best self-hosted speech-to-text models, average WER on the Open ASR Leaderboard: Cohere Transcribe 2 4.97, SOV-Transcribe-1 5.96, Nemotron 3.5 Transcribe 6.13, Qwen3-ASR-1.7B 6.15, Whisper large-v3 8.24, above the waveform of jfk.wav and the JSON transcript whisper large-v3-turbo returned for it" >}}
 
-Speech-to-text sits underneath a lot of everyday software, from meeting notes and video subtitles to voice agents and the dictation button in your editor. The easy route is a cloud API billed per minute, though the open models are now accurate enough to do the same job on your own hardware, and your recordings never have to leave your network.
+Speech-to-text now sits under a lot of everyday software, from meeting notes and video subtitles to voice agents and the dictation button in your editor. The easy way is still a cloud API that bills by the minute, but open models are now accurate enough to do the same work on your own hardware, with recordings that never leave your network.
 
-We compare the best open-weight models to self-host below, from Cohere Transcribe 2, which is the most accurate, down to small ones that run on a phone, and the ranking comes primarily from the scores on the Open ASR Leaderboard.
+Below we compare the best open-weight models to self-host, from Cohere Transcribe 2, the most accurate of the group, to small models that run on a phone, and the ranking comes primarily from the scores on the Open ASR Leaderboard.
 
 {{% tldr %}}
 
@@ -30,13 +30,13 @@ We compare the best open-weight models to self-host below, from Cohere Transcrib
 
 ## Speech-to-text models compared
 
-The {{< link href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" >}}Open ASR Leaderboard{{< /link >}} from Hugging Face runs every model on the same English recordings and counts the mistakes. The score is called **WER** (word error rate), which is the share of words a model gets wrong, so lower is better. The chart below shows how many words a model gets wrong out of 100, and how long it needs for 100 hours of audio.
+The {{< link href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" >}}Open ASR Leaderboard{{< /link >}} from Hugging Face runs every model on the same English recordings and counts the mistakes: **WER** (word error rate) is the share of words a model gets wrong, so lower is better. The chart below shows how many words a model gets wrong out of 100, alongside the time it needs for 100 hours of audio.
 
 {{< image "best_open_source_self_hosted_speech_to_text_models/open_asr_wer_vs_rtfx.webp" "Bar chart of seven self-hosted speech-to-text models. Mistakes per 100 words: Cohere Transcribe 2 5.0, Cohere Nano 5.8, SOV-Transcribe-1 6.0, Qwen3-ASR-1.7B 6.2, Parakeet v3 7.0, Granite TurboCTC 7.4, Whisper turbo 8.8. Time for 100 hours of audio runs from 17 seconds for Granite TurboCTC to 10 minutes for SOV-Transcribe-1" >}}
 
-*Cohere Transcribe 2 makes the fewest mistakes of the seven, and it takes less than a minute. The times are worked out from the leaderboard's speed scores on one NVIDIA H200, so a smaller GPU will need longer. Data: {{< link href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" >}}Open ASR Leaderboard{{< /link >}}.*
+*Cohere Transcribe 2 makes the fewest mistakes of the seven and finishes in under a minute. The times come from the leaderboard's speed scores on one NVIDIA H200, so a smaller GPU will need longer. Data: {{< link href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" >}}Open ASR Leaderboard{{< /link >}}.*
 
-And here are all ten models with what each one is best for:
+And here are all ten models, with what each one is best for:
 
 <div style="overflow-x:auto;">
 <table style="width:100%;min-width:620px;border-collapse:collapse;table-layout:fixed;">
@@ -131,17 +131,17 @@ And here are all ten models with what each one is best for:
 </table>
 </div>
 
-For reference, the closed model Zoom Scribe v2.1 Pro scores 4.87, so the best open model is now very close to it. The current Moonshine models have no score on this leaderboard. The board changes its test recordings from time to time, so don't compare these scores with the ones on an older model card.
+For reference, the closed model Zoom Scribe v2.1 Pro scores 4.87, which puts the top open model very close to it. The current Moonshine models have no score on this leaderboard, and because the board changes its test recordings from time to time, don't compare these scores with the ones on an older model card.
 
 ## Best open source speech-to-text models
 
-The first eight are in order of accuracy on the leaderboard. The last two are for live audio and small devices.
+The first eight appear in order of accuracy on the leaderboard; the last two cover live audio and small devices.
 
 ### 1. Cohere Transcribe 2
 
-{{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" >}}Cohere Transcribe 2{{< /link >}} is the most accurate model on this list. It detects the language by itself, gives you a timestamp for each word, and can leave out repeated words and fillers like "uh". If you want to subtitle your videos or transcribe a folder of interviews, we'd try this one first.
+{{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" >}}Cohere Transcribe 2{{< /link >}} is the most accurate model on this list: it detects the language by itself, returns a timestamp for each word, and can drop repeated words and fillers like "uh". If subtitling videos or transcribing a folder of interviews is the job, we'd try this one first.
 
-There is also a {{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" >}}Nano version{{< /link >}} that is a little less accurate but small enough for a laptop. Neither of them labels speakers or works on live audio.
+A {{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" >}}Nano version{{< /link >}} is also available that is slightly less accurate but small enough for a laptop, though neither model labels speakers or works on live audio.
 
 - **Best for:** subtitles, interviews and long recordings
 - **Languages:** 14, including English, French, German, Spanish, Arabic, Chinese and Japanese
@@ -153,7 +153,7 @@ There is also a {{< link href="https://huggingface.co/CohereLabs/cohere-transcri
 
 ### 2. SOV-Transcribe-1
 
-{{< link href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Transcribe-1" >}}SOV-Transcribe-1{{< /link >}} from Salesforce is a large language model that can listen, so you can tell it in plain words how to write the transcript. You can give it names, technical words or a short description of the topic, which helps on a medical dictation or an engineering call. It takes up to 30 minutes of audio at a time and needs a large GPU.
+{{< link href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Transcribe-1" >}}SOV-Transcribe-1{{< /link >}} from Salesforce is a large language model that can listen, so you can describe in plain words how the transcript should be written. It accepts names, technical words or a short topic description, which pays off on a medical dictation or an engineering call, and one run takes up to 30 minutes of audio and needs a large GPU.
 
 - **Best for:** dictation and calls full of special terms
 - **Languages:** 7 European languages
@@ -165,7 +165,7 @@ There is also a {{< link href="https://huggingface.co/CohereLabs/cohere-transcri
 
 ### 3. Nemotron 3.5 Transcribe
 
-{{< link href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B" >}}Nemotron 3.5 Transcribe{{< /link >}} from NVIDIA follows instructions in the same way, but it covers more languages and recordings of up to an hour. It can also translate and tag who is speaking. NVIDIA recommends an 80 GB H100 for the full model, and lists a compressed NVFP4 version for the RTX 5090.
+{{< link href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B" >}}Nemotron 3.5 Transcribe{{< /link >}} from NVIDIA follows instructions the same way, with broader language coverage and recordings of up to an hour, and it can also translate and tag who is speaking. NVIDIA recommends an 80 GB H100 for the full model and lists a compressed NVFP4 build for the RTX 5090.
 
 - **Best for:** custom transcripts in many languages
 - **Languages:** 40
@@ -177,7 +177,7 @@ There is also a {{< link href="https://huggingface.co/CohereLabs/cohere-transcri
 
 ### 4. Qwen3-ASR-1.7B
 
-{{< link href="https://github.com/QwenLM/Qwen3-ASR" >}}Qwen3-ASR{{< /link >}} from Alibaba is the one to pick for Chinese. If your recordings switch between Mandarin, Cantonese and a regional dialect, start here. It can handle singing as well. For timestamps you have to run a second model next to it, Qwen3-ForcedAligner-0.6B, which works for 11 langauges.
+{{< link href="https://github.com/QwenLM/Qwen3-ASR" >}}Qwen3-ASR{{< /link >}} from Alibaba is the choice for Chinese: if recordings move between Mandarin, Cantonese and a regional dialect, we'd start here, and it can handle singing too. Timestamps require a second model beside it, Qwen3-ForcedAligner-0.6B, which works for 11 langauges.
 
 - **Best for:** Chinese and its dialects
 - **Languages:** 30, plus 22 Chinese dialects
@@ -189,7 +189,7 @@ There is also a {{< link href="https://huggingface.co/CohereLabs/cohere-transcri
 
 ### 5. Granite Speech 5.0
 
-{{< link href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b" >}}Granite Speech 5.0{{< /link >}} from IBM is good with names. You can give it a list of up to 2,000 words to watch for, such as product names, drug names or the people in your company. It works best on pieces of up to about two minutes, so split longer recordings first. IBM also has a smaller {{< link href="https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc" >}}TurboCTC{{< /link >}} version, which is the fastest model in the chart above.
+{{< link href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b" >}}Granite Speech 5.0{{< /link >}} from IBM is strong with names: you can hand it a list of up to 2,000 words to watch for, such as product names, drug names or the people at your company, though it works best on clips of about two minutes or less, so split longer recordings first. IBM also ships a smaller {{< link href="https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc" >}}TurboCTC{{< /link >}} version, the fastest model in the chart above.
 
 - **Best for:** long lists of names and product words
 - **Languages:** English, French, German, Spanish, Portuguese and Japanese
@@ -201,9 +201,9 @@ There is also a {{< link href="https://huggingface.co/CohereLabs/cohere-transcri
 
 ### 6. MOSS-Transcribe-Diarize
 
-{{< link href="https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize" >}}MOSS-Transcribe-Diarize{{< /link >}} writes down the words, who said them and when, all in one pass. Most meeting setups need three separate models for that. It takes recordings of up to 90 minutes, and you can give it the names and terms that will come up.
+{{< link href="https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize" >}}MOSS-Transcribe-Diarize{{< /link >}} writes down the words, who spoke them and when, all in a single pass, where most meeting setups need three separate models for those jobs. It handles recordings of up to 90 minutes and accepts the names and terms that are likely to come up.
 
-If the audio doesn't have to stay on your own hardware, a hosted {{< link href="https://krisp.ai/meeting-transcription/" >}}AI meeting transcription{{< /link >}} tool gives you speaker-separated transcripts without managing a GPU, and you can save self-hosting for the recordings that can't leave your network.
+If the audio doesn't have to stay on your own hardware, a hosted {{< link href="https://krisp.ai/meeting-transcription/" >}}AI meeting transcription{{< /link >}} tool delivers speaker-separated transcripts without a GPU to manage, leaving self-hosting for the recordings that cannot leave your network.
 
 - **Best for:** meetings with speaker labels
 - **Languages:** more than 50
@@ -215,7 +215,7 @@ If the audio doesn't have to stay on your own hardware, a hosted {{< link href="
 
 ### 7. Parakeet TDT 0.6B v3
 
-{{< link href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" >}}Parakeet TDT v3{{< /link >}} from NVIDIA is many times faster than Whisper on the same GPU, so it suits a big archive of calls or podcasts. It detects the language and adds word timestamps. One pass takes up to 24 minutes of audio, or about three hours with its lighter attention setting.
+{{< link href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" >}}Parakeet TDT v3{{< /link >}} from NVIDIA runs many times faster than Whisper on the same GPU, which makes it a good fit for a large archive of calls or podcasts. It detects the language and adds word timestamps, and one pass covers up to 24 minutes of audio, or around three hours with the lighter attention setting.
 
 - **Best for:** big archives of calls or podcasts
 - **Languages:** 25 European languages
@@ -227,9 +227,9 @@ If the audio doesn't have to stay on your own hardware, a hosted {{< link href="
 
 ### 8. Whisper large-v3-turbo
 
-Many newer models are more accurate than OpenAI's {{< link href="https://huggingface.co/openai/whisper-large-v3-turbo" >}}Whisper{{< /link >}}, but none of them is supported in as many places. It runs on CPUs, Macs and NVIDIA GPUs, and inside many desktop apps. Turbo wasn't trained for translation, so use the bigger large-v3 for that. There is also a fine-tuned version called {{< link href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" >}}TheWhisper{{< /link >}} that makes fewer mistakes.
+Many newer models beat OpenAI's {{< link href="https://huggingface.co/openai/whisper-large-v3-turbo" >}}Whisper{{< /link >}} on accuracy, yet none is supported in as many places: it runs on CPUs, Macs and NVIDIA GPUs and inside a long list of desktop apps. Turbo was never trained for translation, so reach for the larger large-v3 when you need that, and a fine-tuned variant called {{< link href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" >}}TheWhisper{{< /link >}} makes fewer mistakes.
 
-If your language isn't one of the 99, look at Meta's {{< link href="https://github.com/facebookresearch/omnilingual-asr" >}}Omnilingual ASR{{< /link >}}, which supports more than 1,600.
+If your language isn't among the 99 Whisper covers, take a look at Meta's {{< link href="https://github.com/facebookresearch/omnilingual-asr" >}}Omnilingual ASR{{< /link >}}, which supports more than 1,600.
 
 - **Best for:** an easy setup on almost any machine
 - **Languages:** 99
@@ -241,9 +241,9 @@ If your language isn't one of the 99, look at Meta's {{< link href="https://gith
 
 ### 9. Nemotron 3.5 ASR Streaming
 
-The models above wait for the whole clip. {{< link href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b" >}}Nemotron 3.5 ASR Streaming{{< /link >}} from NVIDIA writes while the person is still talking, which is what a voice agent or live captions need. If you only need English, the {{< link href="https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b" >}}English-only version{{< /link >}} is clearly more accurate.
+The models above wait for the complete clip; {{< link href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b" >}}Nemotron 3.5 ASR Streaming{{< /link >}} from NVIDIA writes while the person is still speaking, which is what a voice agent or live captions need, and for English-only work the {{< link href="https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b" >}}English-only version{{< /link >}} is clearly more accurate.
 
-Mistral's {{< link href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602" >}}Voxtral Mini 4B Realtime{{< /link >}} is the other good option. It is bigger and covers 13 languages, and it lets you choose the delay, where a longer delay gives you a better transcript.
+Mistral's {{< link href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602" >}}Voxtral Mini 4B Realtime{{< /link >}} is the other solid option: larger, covering 13 languages, and it lets you choose the delay, with longer delays producing a better transcript.
 
 - **Best for:** voice agents and live captions
 - **Languages:** 40 languages and regional variants
@@ -255,7 +255,7 @@ Mistral's {{< link href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realti
 
 ### 10. Moonshine
 
-{{< link href="https://github.com/moonshine-ai/moonshine" >}}Moonshine{{< /link >}} makes small models that transcribe as you speak, without a GPU. If you are adding voice commands to an app or a Raspberry Pi project, start with this one. For something even smaller, {{< link href="https://cactuscompute.com/blog/whistle" >}}Whistle{{< /link >}} from Cactus Compute is a single 16.9 MB file, though expect more mistakes from it.
+{{< link href="https://github.com/moonshine-ai/moonshine" >}}Moonshine{{< /link >}} builds small models that transcribe as you speak without a GPU, so it's the place to start if you're adding voice commands to an app or a Raspberry Pi project. For something even smaller, {{< link href="https://cactuscompute.com/blog/whistle" >}}Whistle{{< /link >}} from Cactus Compute is a single 16.9 MB file, though expect more mistakes from it.
 
 - **Best for:** phones and small devices
 - **Languages:** English, Spanish, German, Japanese, Arabic and a few more
@@ -267,11 +267,11 @@ Mistral's {{< link href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realti
 
 ## How to self-host a speech-to-text model
 
-Whisper is the easiest one to start with, so we use it in the steps below.
+Whisper is the easiest place to begin, so we use it in the steps below.
 
 ### Run Whisper on your own machine
 
-Say you want a private transcription endpoint at home that a phone app, a script or an agent can call; whisper.cpp with large-v3-turbo is the shortest path:
+Suppose you want a private transcription endpoint at home for a phone app, a script or an agent to call; whisper.cpp with large-v3-turbo is the shortest route:
 
 ```bash
 brew install whisper.cpp
@@ -281,7 +281,7 @@ whisper-server -m ggml-large-v3-turbo-q5_0.bin --port 8080 \
   --inference-path /v1/audio/transcriptions
 ```
 
-On Linux, build from the {{< link href="https://github.com/ggml-org/whisper.cpp" >}}repo{{< /link >}} with CMake; in my tests the server decoded WAV and FLAC but rejected M4A with `Invalid request`, and `--convert` adds ffmpeg conversion. Test it with the 11-second `samples/jfk.wav` clip from the repo:
+On Linux, build from the {{< link href="https://github.com/ggml-org/whisper.cpp" >}}repo{{< /link >}} with CMake; in my tests the server decoded WAV and FLAC but turned down M4A with `Invalid request`, and `--convert` adds ffmpeg conversion. Try it on the 11-second `samples/jfk.wav` clip from the repo:
 
 ```bash
 curl http://localhost:8080/v1/audio/transcriptions \
@@ -292,17 +292,17 @@ curl http://localhost:8080/v1/audio/transcriptions \
 {"text":" And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n"}
 ```
 
-On an M3 Pro, warm requests took about 0.85 seconds for the 11-second clip on the Metal GPU.
+On an M3 Pro, warm requests for the 11-second clip took about 0.85 seconds on the Metal GPU.
 
 ### Reach it from anywhere
 
-The server listens on localhost only, so to reach it from outside without opening a router port, start a {{< link href="https://pinggy.io/docs/http_tunnels/key_auth/" >}}Pinggy tunnel with key authentication{{< /link >}} so strangers can't use your GPU:
+The server binds to localhost only, so reaching it from outside without opening a router port means starting a {{< link href="https://pinggy.io/docs/http_tunnels/key_auth/" >}}Pinggy tunnel with key authentication{{< /link >}} to keep strangers off your GPU:
 
 ```bash
 ssh -p 443 -R0:localhost:8080 -t free.pinggy.io k:stt-demo-key
 ```
 
-It prints an `https://<random>.run.pinggy-free.link` URL, and Pinggy blocks any request without `Authorization: Bearer stt-demo-key` before it reaches your machine. That's exactly the header the OpenAI SDK sends from `api_key`, so the standard client works unchanged:
+It prints an `https://<random>.run.pinggy-free.link` URL, and Pinggy blocks any request without `Authorization: Bearer stt-demo-key` before it reaches your machine; that's exactly the header the OpenAI SDK sends from `api_key`, so the standard client works unchanged:
 
 ```python
 from openai import OpenAI
@@ -315,11 +315,11 @@ with open("jfk.wav", "rb") as f:
 
 {{< image "best_open_source_self_hosted_speech_to_text_models/stt_endpoint_through_pinggy.webp" "Sequence diagram: an OpenAI SDK client sends POST /v1/audio/transcriptions with a bearer key to a Pinggy URL, Pinggy forwards it through the SSH tunnel to whisper-server on port 8080, the JSON transcript comes back, and a request without the key is blocked at Pinggy" >}}
 
-whisper-server ignores the `model` field, so any value works, and its README warns against running it with admin privileges. Free tunnels close after 60 minutes and get a new URL on restart; a Pro token keeps one URL. On an NVIDIA box, we'd swap whisper-server for vLLM serving Cohere Transcribe 2 and keep the client as is, and for the other half of a voice loop, see our {{< link href="/blog/best_open_source_self_hosted_text_to_speech_models/" >}}self-hosted text-to-speech guide{{< /link >}}.
+whisper-server ignores the `model` field, so any value is accepted, and its README warns against running it with admin privileges. Free tunnels close after 60 minutes and receive a new URL on restart, while a Pro token keeps one URL. On an NVIDIA machine we'd replace whisper-server with vLLM serving Cohere Transcribe 2 and leave the client untouched, and for the other half of a voice loop see our {{< link href="/blog/best_open_source_self_hosted_text_to_speech_models/" >}}self-hosted text-to-speech guide{{< /link >}}.
 
 ### Servers for the other models
 
-Most servers use the same route as OpenAI, `POST /v1/audio/transcriptions`, so your app doesn't need to change when you switch models.
+Most servers expose the same route as OpenAI, `POST /v1/audio/transcriptions`, so your app doesn't need to change when you switch models.
 
 <div style="overflow-x:auto;">
 <table style="width:100%;min-width:600px;border-collapse:collapse;table-layout:fixed;">
@@ -370,8 +370,8 @@ Most servers use the same route as OpenAI, `POST /v1/audio/transcriptions`, so y
 </table>
 </div>
 
-For Cohere Transcribe 2 on vLLM, use the {{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm" >}}vLLM version of the model{{< /link >}}, which lists the right Docker image. And if faster-whisper fails with `unexpected keyword argument 'metadata_errors'`, install it with `pip install faster-whisper "av<19"`, because a newer PyAV release breaks it and we still hit this error on a fresh install.
+For Cohere Transcribe 2 on vLLM, use the {{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm" >}}vLLM version of the model{{< /link >}}, which lists the right Docker image. If faster-whisper fails with `unexpected keyword argument 'metadata_errors'`, install it with `pip install faster-whisper "av<19"`, since a newer PyAV release breaks it and we still hit this error on a fresh install.
 
 ## Conclusion
 
-Cohere Transcribe 2 is the best place to start for most people, and Whisper large-v3-turbo is the easy choice when you need another language or don't have a GPU. Before you settle on one, we'd run a few of our own recordings through two models and compare the transcripts, because accents, background noise and jargon vary a lot accross recordings, and no leaderboard can test yours.
+Cohere Transcribe 2 is the best starting point for most people, and Whisper large-v3-turbo is the easy choice when you need another language or have no GPU. Before settling on one, we'd run a few of our own recordings through two models and compare the transcripts, because accents, background noise and jargon vary a lot accross recordings and no leaderboard can test yours.
