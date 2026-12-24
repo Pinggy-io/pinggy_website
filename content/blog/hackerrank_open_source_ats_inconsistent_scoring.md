@@ -93,7 +93,7 @@ The practical effect: an engineer with fifteen years of closed-source, unglamoro
 
 Credit where it's due: none of this would be visible if HackerRank had kept the scoring logic behind an API. Because the code is public, anyone can read the prompts, reproduce the bug, and file a PoC instead of speculating about what a black-box ATS might be doing to their application. Within days, forks like {{< link href="https://github.com/todddong/hackerrank-resume-ats" >}}hackerrank-resume-ats{{< /link >}} and hosted tools built on the same rubric popped up, letting candidates check their own resume against the exact scoring logic before they submit it anywhere.
 
-That's the actual silver lining here, and it's a fairly HN-flavored one: an AI system making consequential decisions about people is defensible in proportion to how inspectable it is. A closed ATS with the same bugs would just be a company quietly rejecting qualified candidates and calling it "the algorithm." An open one gets audited by whoever's curious enough to clone it and loop `score.py` a hundred times.
+That's the actual silver lining here, and it's a fairly HN-flavored one: an AI system making consequential decisions about people is defensible in proportion to how inspectable it is. A closed ATS with the same bugs would just be a company quietly rejecting qualified candidates and calling it "the algorithm." An open source {{< link href="https://recruitcrm.io/blogs/what-is-applicant-tracking-system/" >}}applicant tracking system{{< /link >}}, which Recruit CRM describes as software whose code can be examined and modified, gets audited by whoever's curious enough to clone it and loop `score.py` a hundred times.
 
 ## Conclusion
 
