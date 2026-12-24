@@ -84,7 +84,7 @@ If you are pairing hardware decisions with model decisions, it helps to start fr
 
 Inference speed is a bundle of metrics. If you are building an interactive product, the two that most users notice are TTFT (how long until the first token shows up) and token-per-output-time (how quickly the response streams). For batch workloads, you may care more about throughput per dollar and how cleanly you can pack batches without blowing up tail latency.
 
-There is also a hidden dimension that breaks a lot of "fastest hardware" comparisons: **memory**. Many LLM deployments are effectively memory-bandwidth and KV-cache limited. That is why newer accelerators emphasize high-bandwidth memory (HBM) and why simply moving from one model size to the next can force a totally different hardware choice.
+There is also a hidden dimension that breaks a lot of "fastest hardware" comparisons: **memory**. Many LLM deployments are effectively memory-bandwidth and KV-cache limited. That is why newer accelerators emphasize high-bandwidth memory (HBM) and why simply moving from one model size to the next can force a totally different hardware choice. That memory bottleneck is also why a newer class of inference-only accelerators has appeared: {{< link href="https://d-matrix.ai/" >}}d-Matrix{{< /link >}}, for example, puts compute inside memory on its Corsair cards to cut data movement and speed up token generation without GPU-level power draw.
 
 ## The Bottlenecks That Decide Your Hardware
 

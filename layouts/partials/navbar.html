@@ -39,6 +39,34 @@
                     <a target="_blank" class="dropdown-item" href="https://pypi.org/project/pinggy/">Python SDK</a>
                 </div>
             </div>
+            {{ else if eq .Identifier "products" }}
+            {{- /* Every Pinggy product, from data/products.yaml (the product
+                 strip's list, DESIGN_GUIDELINES.md 7.1 and 7.26): its icon
+                 in the product's hue, its name, and a "New" chip for
+                 products flagged new; while any is, the toggle carries the
+                 chip too. The page's own product is marked, and on a
+                 product landing page the toggle is too. */}}
+            {{- $here := $.RelPermalink }}
+            {{- $onProduct := false }}
+            {{- $hasNew := false }}
+            {{- range hugo.Data.products }}{{ if and (eq .url $here) (ne .url "/") }}{{ $onProduct = true }}{{ end }}{{ if .new }}{{ $hasNew = true }}{{ end }}{{ end }}
+            <div class="nav-item dropdown">
+                <a class="nav-link{{ if $onProduct }} active{{ end }} dropdown-toggle" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    {{ .Pre }}
+                    <span style="display:inline-block;">
+                        {{ .Name }}
+                    </span>
+                    {{- if $hasNew }}<span class="navprod__new">{{ i18n "prodnavNew" }}</span>{{ end }}
+                </a>
+                <div class="dropdown-menu navprod" aria-labelledby="productsDropdown">
+                    {{- range hugo.Data.products }}
+                    <a class="dropdown-item navprod__item" href="{{ .url }}" style="--hue: var(--product-{{ .hue }})"{{ if eq .url $here }} aria-current="page"{{ end }}>
+                        <i class="bi bi-{{ .icon }}" aria-hidden="true"></i><span>{{ .name }}</span>
+                        {{- if .new }}<span class="navprod__new">{{ i18n "prodnavNew" }}</span>{{ end }}
+                    </a>
+                    {{- end }}
+                </div>
+            </div>
             {{ else if eq .Identifier "help" }}
             <div class="nav-item dropdown">
                 <a class="nav-link{{ if $.IsMenuCurrent "main" . }} active{{ end }} dropdown-toggle" href="#" id="helpDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

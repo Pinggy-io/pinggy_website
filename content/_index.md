@@ -1,6 +1,6 @@
 ---
 title: "Pinggy - Simple Localhost Tunnels"
-lastmod: 2026-11-11T12:00:00+05:30
+lastmod: 2026-12-20T12:00:00+05:30
 ---
 
 <main class="frame">
@@ -20,7 +20,6 @@ lastmod: 2026-11-11T12:00:00+05:30
     })"
 >
   <canvas id="grid-canvas" class="hero__grid" aria-hidden="true" data-scope="parent" data-cell="48" data-base-rgb="21, 21, 21" data-base-alpha="0.07" data-glow-radius="260" data-glow-peak="0.5" data-pulse-max="4" data-head="square"></canvas>
-  <a class="tag" href="/remote-terminal/"><span class="tag__new">New</span>Instant Remote Terminals in your browser <span aria-hidden="true">&rarr;</span></a>
   <div class="hero__left">
     <h1 class="biggestheader">Public URLs for Localhost.</h1>
     <p class="hero__sub">Without downloading any binary!</p>
@@ -178,6 +177,8 @@ lastmod: 2026-11-11T12:00:00+05:30
       </div>
     </div>
   </div>
+  <!-- Product strip: links to each product's landing page, Tunnels (this page) marked current -->
+  {{< product-nav current="tunnels" >}}
 </header>
 
 <!-- Modal -->
@@ -212,12 +213,12 @@ lastmod: 2026-11-11T12:00:00+05:30
      The stage below plays it after a localhost tunnel. -->
 <section class="cell cta rt-promo" id="remote-terminal" x-data="{ os: (typeof getOS === 'function' && { windows: 'win', linux: 'linux' }[getOS()]) || 'mac' }">
   <h2><span class="tag__new">New</span>Instant Remote Terminals<span>in your browser.</span></h2>
-  <p class="rt-promo__lead">Run one command on any machine, then open its shell from your browser. <a href="/remote-terminal/">Learn more</a></p>
+  <p class="rt-promo__lead">Run one command on any device, then open its shell and manage files from your browser. <a href="/remote-terminal/">Learn more</a></p>
   <div class="rt-promo__launch">
     <div class="launch">
       <div class="launch__head">
         <h3 class="launch__title" id="homeRtLaunchTitle">Start a remote terminal</h3>
-        <div class="segmented" role="group" aria-label="Operating system of the machine">
+        <div class="segmented" role="group" aria-label="Operating system of the device">
           <button type="button" aria-pressed="true" :aria-pressed="(os === 'mac').toString()" @click="os = 'mac'"><i class="bi bi-apple" aria-hidden="true"></i>macOS</button>
           <button type="button" aria-pressed="false" :aria-pressed="(os === 'linux').toString()" @click="os = 'linux'"><svg class="icon-linux" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 .6c1.95 0 3.15 1.5 3.15 3.6 0 .95.3 1.65.9 2.5 1.05 1.5 1.75 3 1.75 4.6 0 2.2-2.35 3.45-5.8 3.45s-5.8-1.25-5.8-3.45c0-1.6.7-3.1 1.75-4.6.6-.85.9-1.55.9-2.5C4.85 2.1 6.05.6 8 .6ZM8 6.95c1.5 0 2.85 2.05 2.85 4.35 0 1.6-1.25 2.5-2.85 2.5s-2.85-.9-2.85-2.5c0-2.3 1.35-4.35 2.85-4.35ZM6.8 2.95a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3Zm2.4 0a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3ZM6.75 5h2.5L8 6.25Z"/><path d="M.9 14.35c.45-.85 2.45-1.2 3.75-.55.8.4.85 1.2.15 1.5-1.15.5-3.05.55-3.7.1-.3-.25-.35-.65-.2-1.05Zm14.2 0c-.45-.85-2.45-1.2-3.75-.55-.8.4-.85 1.2-.15 1.5 1.15.5 3.05.55 3.7.1.3-.25.35-.65.2-1.05Z"/></svg>Linux</button>
           <button type="button" aria-pressed="false" :aria-pressed="(os === 'win').toString()" @click="os = 'win'"><i class="bi bi-windows" aria-hidden="true"></i>Windows</button>
@@ -263,24 +264,21 @@ lastmod: 2026-11-11T12:00:00+05:30
       </a>
     </div>
   </div>
-  <figure class="spec-card split__media">
-    <figcaption class="spec-card__head">
-      <span>Video: How to share a local app</span>
-      <span class="spec-card__meta">1:51</span>
-    </figcaption>
-    <div class="spec-card__body">
-      <div class="videocontainer ratio ratio-16x9">
-        <video
-          preload="none"
-          onclick="if(this.paused && !this.controls){ this.controls=true; this.play(); this.parentNode.classList.add('is-playing') }"
-          poster="/assets/tunnelvideoposter.webp"
-          aria-label="Screen recording: sharing a local Next.js app with Pinggy"
-        >
-          <source src="/assets/pinggy_demo.webm" type="video/webm" />
-          Your browser does not support HTML video.
-        </video>
-      </div>
+  <figure class="shot split__media">
+    <div class="videocontainer ratio shot__video">
+      <video
+        preload="none"
+        onclick="if(this.paused && !this.controls){ this.controls=true; this.play(); this.parentNode.classList.add('is-playing') }"
+        poster="/assets/tunnelvideoposter.webp"
+        aria-label="Screen recording: sharing a local Next.js app with Pinggy"
+      >
+        <source src="/assets/pinggy_demo.webm" type="video/webm" />
+        Your browser does not support HTML video.
+      </video>
     </div>
+    <figcaption class="shot__caption">
+      <b>Video: How to share a local app</b>
+    </figcaption>
   </figure>
 </section>
 
@@ -304,26 +302,26 @@ lastmod: 2026-11-11T12:00:00+05:30
       </a>
     </div>
   </div>
-  <figure class="spec-card split__media">
-    <figcaption class="spec-card__head">
-      <span>Web Debugger</span>
-      <span class="spec-card__meta">dashboard.pinggy.io</span>
+  <figure class="shot split__media">
+    <img
+      src="/assets/webdebugger-square.webp"
+      alt="Pinggy web debugger screenshot"
+      width="2046"
+      height="1247"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="shot__caption">
+      <b>Web Debugger</b>
+      <span>dashboard.pinggy.io</span>
     </figcaption>
-    <div class="spec-card__body">
-      <img
-        src="/assets/webdebugger.webp"
-        alt="Pinggy web debugger screenshot"
-        width="2048"
-        height="1249"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
   </figure>
 </section>
 
 <!-- Feature: terminal interface: copy on the left, the two TUI screenshots
-     sliding on the right (Bootstrap carousel, prev/next in the card head). -->
+     sliding on the right as a frameless shot. The figure is the Bootstrap
+     carousel; its caption bar holds the slide captions (as carousel
+     indicators, so Bootstrap shows the current one) and prev/next. -->
 <section class="cell split" id="feature-tui">
   <div class="split__text">
     <span class="eyebrow">Terminal UI</span>
@@ -339,43 +337,40 @@ lastmod: 2026-11-11T12:00:00+05:30
       </a>
     </div>
   </div>
-  <div class="spec-card split__media tui-card">
-    <div class="spec-card__head">
-      <span>Pinggy terminal UI</span>
+  <figure id="carouselTUI" class="shot split__media carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img
+          src="/assets/tui1-square.webp"
+          alt="Pinggy terminal user interface (TUI) screenshot showing list of requests"
+          width="1496"
+          height="893"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="carousel-item">
+        <img
+          src="/assets/tui2-square.webp"
+          alt="Pinggy terminal user interface (TUI) screenshot showing request and response headers of an HTTP request"
+          width="1496"
+          height="893"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+    <figcaption class="shot__caption shot__caption--slides">
+      <span class="carousel-indicators shot__steps">
+        <span class="active" aria-current="true" data-bs-target="#carouselTUI" data-bs-slide-to="0"><b>1.</b> Live request log, with bandwidth and request counters</span>
+        <span data-bs-target="#carouselTUI" data-bs-slide-to="1"><b>2.</b> Request and response headers of a single request</span>
+      </span>
       <span class="tui-card__nav">
         <button class="tui-card__btn" type="button" data-bs-target="#carouselTUI" data-bs-slide="prev" aria-label="Previous screenshot"><i class="bi bi-chevron-left"></i></button>
         <button class="tui-card__btn" type="button" data-bs-target="#carouselTUI" data-bs-slide="next" aria-label="Next screenshot"><i class="bi bi-chevron-right"></i></button>
       </span>
-    </div>
-    <div class="spec-card__body">
-      <div id="carouselTUI" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img
-              src="/assets/tui1.webp"
-              alt="Pinggy terminal user interface (TUI) screenshot showing list of requests"
-              width="1500"
-              height="944"
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="tui-card__caption"><span>01</span>Live request log, with bandwidth and request counters</p>
-          </div>
-          <div class="carousel-item">
-            <img
-              src="/assets/tui2.webp"
-              alt="Pinggy terminal user interface (TUI) screenshot showing request and response headers of an HTTP request"
-              width="1500"
-              height="944"
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="tui-card__caption"><span>02</span>Request and response headers of a single request</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    </figcaption>
+  </figure>
 </section>
 
 <!-- Private network -->
@@ -384,7 +379,7 @@ lastmod: 2026-11-11T12:00:00+05:30
     <span class="eyebrow">How it works</span>
     <h2>Secure tunnels to your private network.</h2>
     <p class="prose">
-      Your machine opens one outbound, encrypted connection to Pinggy, and
+      Your device opens one outbound, encrypted connection to Pinggy, and
       clients reach it through a public address. No port forwarding, no
       firewall changes. Pick a tunnel type to see how the traffic flows.
     </p>

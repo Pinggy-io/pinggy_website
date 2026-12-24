@@ -157,7 +157,7 @@ limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
 
 ### Geolocation Services
 
-Many applications serve different content based on user location - whether for regulatory compliance, content licensing, or user experience optimization. Geolocation databases like {{< link href="https://www.maxmind.com/en/geoip-databases" >}}MaxMind GeoIP{{< /link >}} require the actual client IP to determine location accurately.
+Many applications serve different content based on user location - whether for regulatory compliance, content licensing, or user experience optimization. Geolocation databases like {{< link href="https://www.maxmind.com/en/geoip-databases" >}}MaxMind GeoIP{{< /link >}} require the actual client IP to determine location accurately. The same lookup is why teams that check what a site shows visitors in another country route their requests through a forward proxy in that country, such as the dedicated mobile proxies {{< link href="https://ipvolt.com/mobile-proxies" >}}ipvolt{{< /link >}} rents on carrier networks: the site then locates the proxy's IP, not theirs.
 
 ### Access Control and IP Whitelisting
 
