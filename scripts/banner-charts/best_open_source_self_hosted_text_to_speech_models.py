@@ -43,15 +43,14 @@ plt.rcParams.update({
 # ---- data (all values cited in the post) ----------------------------------
 # Panel 1 (PRIMARY): Artificial Analysis Speech Arena Elo, provider-voice board.
 # Amber bars are proprietary reference points in Elo order: Qwen-Audio-3.1-TTS-Plus
-# leads the overall board, Eleven v4 is ElevenLabs' current flagship, and Eleven v3
-# shows which open models outrank a $100-per-million-character API.
+# leads the overall board, and Eleven v4 is ElevenLabs' current flagship.
 elo_labels = ["Qwen-Audio\n3.1 TTS Plus", "Eleven v4", "Fish Audio\nDrama 3", "Breeze\nTTS 2",
-              "Eleven v3", "Ming 3.0\nTTS", "Phonon\n31M", "Fish Audio\nS2 Pro",
+              "Ming 3.0\nTTS", "Phonon\n31M", "Fish Audio\nS2 Pro",
               "Step Audio\nEditX", "Voxtral\nTTS", "Magpie\n357M", "Kokoro\n82M",
               "Maya1", "Higgs\nAudio V3"]
-elo_vals = [1365, 1345, 1281, 1234, 1198, 1175, 1105, 1101, 1099, 1095, 1061, 1060,
+elo_vals = [1365, 1345, 1281, 1234, 1175, 1105, 1101, 1099, 1095, 1061, 1060,
             1048, 1031]
-elo_prop = [True, True, False, False, True] + [False] * 9
+elo_prop = [True, True] + [False] * 11
 
 # Panel 2: parameters as stated by each vendor, in millions (open weights only).
 # Log scale - the range is 31M to 35B. Drama 3 is a mixture of experts with 3B
@@ -67,9 +66,9 @@ size_vals = [31, 82, 357, 500, 3000, 4000, 4400, 35000]
 # Sorted ascending by price, proprietary interleaved where it falls.
 price_labels = ["Kokoro\n82M", "Fish Audio\nDrama 3",
                 "Voxtral\nTTS", "Qwen-Audio\n3.1 TTS Plus",
-                "Breeze\nTTS 2", "Eleven v4", "Eleven v3"]
-price_vals = [0.65, 15.0, 16.0, 19.31, 34.0, 80.0, 100.0]
-price_prop = [False, False, False, True, False, True, True]
+                "Breeze\nTTS 2", "Eleven v4"]
+price_vals = [0.65, 15.0, 16.0, 19.31, 34.0, 80.0]
+price_prop = [False, False, False, True, False, True]
 
 
 def bar_panel(ax, labels, vals, title, ymax, yticks, prop=None, fmt="{:,.0f}",
@@ -139,7 +138,7 @@ open_patch = mpatches.Patch(facecolor=BAR_FACE, edgecolor=BAR_EDGE,
                             hatch=BAR_HATCH, label="Open weight")
 prop_patch = mpatches.Patch(facecolor=PROP_FACE, edgecolor=PROP_EDGE,
                             hatch=PROP_HATCH,
-                            label="Proprietary reference (Qwen-Audio 3.1, Eleven v4, Eleven v3)")
+                            label="Proprietary reference (Qwen-Audio 3.1, Eleven v4)")
 fig.legend(handles=[open_patch, prop_patch], loc="upper center",
            bbox_to_anchor=(0.5, 0.86), ncol=2, frameon=False, fontsize=12.5)
 
@@ -159,7 +158,7 @@ bar_panel(ax1, elo_labels, elo_vals, "Speech Arena Elo (axis starts at 900)",
 bar_panel(ax2, size_labels, size_vals, "Model size (M parameters, log)",
           90000, [100, 1000, 10000], tickfs=7.5, ymin=15, log=True, rot=40, valfs=9.5)
 dot_panel(ax3, price_labels, price_vals, "Hosted API price (USD / 1M chars)",
-          120, [0, 40, 80, 120], prop=price_prop, tickfs=7.5)
+          100, [0, 25, 50, 75, 100], prop=price_prop, tickfs=7.5)
 
 out = "best_open_source_self_hosted_text_to_speech_models_banner.png"
 fig.savefig(out, dpi=100, facecolor="white")
