@@ -1,52 +1,60 @@
 ---
-title: "Best Open Source Speech-to-Text Models to Self-Host in 2026"
-description: "The best open-weight speech-to-text models you can self-host in October 2026, ranked on the Hugging Face Open ASR Leaderboard: Qwen3-ASR, Cohere Transcribe, Granite Speech, Parakeet, Voxtral, Whisper and more, with licenses, speed and serving."
+title: "Best Open Source Speech-to-Text Models to Self-Host in 2027"
+description: "We compared the best open-weight speech-to-text models you can run on your own hardware, from Cohere Transcribe 2 to Whisper, so you can pick one for subtitles, meetings, live audio or a small device."
 date: 2026-10-15T10:00:00+05:30
-lastmod: 2026-10-15T10:00:00+05:30
+lastmod: 2026-12-23T10:00:00+05:30
 draft: false
 tags: ["speech to text", "self-hosted AI", "local AI", "open source AI", "AI Models"]
 og_image: "images/best_open_source_self_hosted_speech_to_text_models/best_open_source_self_hosted_speech_to_text_models_banner.webp"
-schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAZ3JhcGgiOiBbCiAgICB7CiAgICAgICJAdHlwZSI6ICJUZWNoQXJ0aWNsZSIsCiAgICAgICJoZWFkbGluZSI6ICJCZXN0IE9wZW4gU291cmNlIFNwZWVjaC10by1UZXh0IE1vZGVscyB0byBTZWxmLUhvc3QgaW4gMjAyNiIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJUaGUgYmVzdCBvcGVuLXdlaWdodCBzcGVlY2gtdG8tdGV4dCBtb2RlbHMgeW91IGNhbiBzZWxmLWhvc3QgaW4gT2N0b2JlciAyMDI2LCByYW5rZWQgb24gdGhlIEh1Z2dpbmcgRmFjZSBPcGVuIEFTUiBMZWFkZXJib2FyZDogUXdlbjMtQVNSLCBDb2hlcmUgVHJhbnNjcmliZSwgR3Jhbml0ZSBTcGVlY2gsIFBhcmFrZWV0LCBWb3h0cmFsLCBXaGlzcGVyIGFuZCBtb3JlLCB3aXRoIGxpY2Vuc2VzLCBzcGVlZCBhbmQgc2VydmluZy4iLAogICAgICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2Jlc3Rfb3Blbl9zb3VyY2Vfc2VsZl9ob3N0ZWRfc3BlZWNoX3RvX3RleHRfbW9kZWxzL2Jlc3Rfb3Blbl9zb3VyY2Vfc2VsZl9ob3N0ZWRfc3BlZWNoX3RvX3RleHRfbW9kZWxzX2Jhbm5lci53ZWJwIiwKICAgICAgImF1dGhvciI6IHsgIkB0eXBlIjogIk9yZ2FuaXphdGlvbiIsICJuYW1lIjogIlBpbmdneSIgfSwKICAgICAgInB1Ymxpc2hlciI6IHsgIkB0eXBlIjogIk9yZ2FuaXphdGlvbiIsICJuYW1lIjogIlBpbmdneSIsICJ1cmwiOiAiaHR0cHM6Ly9waW5nZ3kuaW8iIH0sCiAgICAgICJkYXRlUHVibGlzaGVkIjogIjIwMjYtMTAtMTVUMTA6MDA6MDArMDU6MzAiLAogICAgICAiZGF0ZU1vZGlmaWVkIjogIjIwMjYtMTAtMTVUMTA6MDA6MDArMDU6MzAiLAogICAgICAibWFpbkVudGl0eU9mUGFnZSI6IHsgIkB0eXBlIjogIldlYlBhZ2UiLCAiQGlkIjogImh0dHBzOi8vcGluZ2d5LmlvL2Jsb2cvYmVzdF9vcGVuX3NvdXJjZV9zZWxmX2hvc3RlZF9zcGVlY2hfdG9fdGV4dF9tb2RlbHMvIiB9LAogICAgICAiYXJ0aWNsZVNlY3Rpb24iOiAiQUkiLAogICAgICAicHJvZmljaWVuY3lMZXZlbCI6ICJJbnRlcm1lZGlhdGUiLAogICAgICAia2V5d29yZHMiOiAic2VsZi1ob3N0ZWQgc3BlZWNoIHRvIHRleHQsIG9wZW4gc291cmNlIHNwZWVjaCByZWNvZ25pdGlvbiwgb3BlbiBzb3VyY2UgQVNSIG1vZGVscyAyMDI2LCBXaGlzcGVyIGFsdGVybmF0aXZlcywgUXdlbjMtQVNSLCBDb2hlcmUgVHJhbnNjcmliZSwgR3Jhbml0ZSBTcGVlY2gsIFBhcmFrZWV0IFREVCwgVm94dHJhbCwgV2hpc3BlciBsYXJnZS12My10dXJibywgVmliZVZvaWNlLUFTUiwgTmVtb3Ryb24gQVNSIHN0cmVhbWluZywgTW9vbnNoaW5lLCBXaGlzdGxlLCB3aGlzcGVyLmNwcCwgZmFzdGVyLXdoaXNwZXIsIHZMTE0gdHJhbnNjcmlwdGlvbiwgT3BlbiBBU1IgTGVhZGVyYm9hcmQiLAogICAgICAiYWJvdXQiOiBbCiAgICAgICAgeyAiQHR5cGUiOiAiVGhpbmciLCAibmFtZSI6ICJBdXRvbWF0aWMgc3BlZWNoIHJlY29nbml0aW9uIiwgImRlc2NyaXB0aW9uIjogIkNvbnZlcnRpbmcgc3Bva2VuIGF1ZGlvIGludG8gdGV4dCB3aXRoIGEgbWFjaGluZSBsZWFybmluZyBtb2RlbC4iIH0sCiAgICAgICAgeyAiQHR5cGUiOiAiVGhpbmciLCAibmFtZSI6ICJXb3JkIGVycm9yIHJhdGUiLCAiZGVzY3JpcHRpb24iOiAiVGhlIHNoYXJlIG9mIHdvcmRzIGEgc3BlZWNoIHJlY29nbml0aW9uIG1vZGVsIGdldHMgd3JvbmcsIHRoZSBtYWluIGFjY3VyYWN5IG1ldHJpYyBvbiB0aGUgT3BlbiBBU1IgTGVhZGVyYm9hcmQuIiB9LAogICAgICAgIHsgIkB0eXBlIjogIlRoaW5nIiwgIm5hbWUiOiAiUlRGeCIsICJkZXNjcmlwdGlvbiI6ICJTZWNvbmRzIG9mIGF1ZGlvIHRyYW5zY3JpYmVkIHBlciBzZWNvbmQgb2YgY29tcHV0ZSwgdGhlIE9wZW4gQVNSIExlYWRlcmJvYXJkJ3MgdGhyb3VnaHB1dCBtZXRyaWMuIiB9LAogICAgICAgIHsgIkB0eXBlIjogIlRoaW5nIiwgIm5hbWUiOiAiT3Blbi13ZWlnaHQgbW9kZWxzIiwgImRlc2NyaXB0aW9uIjogIk1vZGVscyB3aG9zZSB3ZWlnaHRzIGNhbiBiZSBkb3dubG9hZGVkIGFuZCBydW4gb24geW91ciBvd24gaGFyZHdhcmUsIHVuZGVyIGxpY2Vuc2VzIHN1Y2ggYXMgQXBhY2hlIDIuMCwgTUlULCBDQy1CWS00LjAgYW5kIE9wZW5NRFctMS4xLiIgfSwKICAgICAgICB7ICJAdHlwZSI6ICJUaGluZyIsICJuYW1lIjogIk9wZW5BSS1jb21wYXRpYmxlIHRyYW5zY3JpcHRpb24gQVBJIiwgImRlc2NyaXB0aW9uIjogIlRoZSBQT1NUIC92MS9hdWRpby90cmFuc2NyaXB0aW9ucyByb3V0ZSB0aGF0IHZMTE0sIHdoaXNwZXIuY3BwIGFuZCBvdGhlciBzZXJ2ZXJzIGV4cG9zZS4iIH0KICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvIiwKICAgICAgIm5hbWUiOiAiSG93IHRvIHNlbGYtaG9zdCBhIHNwZWVjaC10by10ZXh0IGVuZHBvaW50IHdpdGggd2hpc3Blci5jcHAgYW5kIHJlYWNoIGl0IGZyb20gYW55d2hlcmUiLAogICAgICAiZGVzY3JpcHRpb24iOiAiUnVuIFdoaXNwZXIgbGFyZ2UtdjMtdHVyYm8gd2l0aCB3aGlzcGVyLmNwcCdzIHdoaXNwZXItc2VydmVyIG9uIGFuIE9wZW5BSS1zdHlsZSB0cmFuc2NyaXB0aW9uIHJvdXRlLCB0aGVuIGV4cG9zZSBpdCB0aHJvdWdoIGEga2V5LXByb3RlY3RlZCBQaW5nZ3kgdHVubmVsIGFuZCBjYWxsIGl0IHdpdGggdGhlIE9wZW5BSSBTREsuIiwKICAgICAgImltYWdlIjogImh0dHBzOi8vcGluZ2d5LmlvL2ltYWdlcy9iZXN0X29wZW5fc291cmNlX3NlbGZfaG9zdGVkX3NwZWVjaF90b190ZXh0X21vZGVscy9iZXN0X29wZW5fc291cmNlX3NlbGZfaG9zdGVkX3NwZWVjaF90b190ZXh0X21vZGVsc19iYW5uZXIud2VicCIsCiAgICAgICJkYXRlTW9kaWZpZWQiOiAiMjAyNi0xMC0xNVQxMDowMDowMCswNTozMCIsCiAgICAgICJ0b29sIjogWwogICAgICAgIHsgIkB0eXBlIjogIkhvd1RvVG9vbCIsICJuYW1lIjogIndoaXNwZXIuY3BwIDEuOS41IiB9LAogICAgICAgIHsgIkB0eXBlIjogIkhvd1RvVG9vbCIsICJuYW1lIjogIlBpbmdneSIgfSwKICAgICAgICB7ICJAdHlwZSI6ICJIb3dUb1Rvb2wiLCAibmFtZSI6ICJPcGVuQUkgUHl0aG9uIFNESyIgfQogICAgICBdLAogICAgICAic3RlcCI6IFsKICAgICAgICB7ICJAdHlwZSI6ICJIb3dUb1N0ZXAiLCAibmFtZSI6ICJJbnN0YWxsIHdoaXNwZXIuY3BwIiwgInRleHQiOiAiUnVuIGJyZXcgaW5zdGFsbCB3aGlzcGVyLmNwcCBvbiBtYWNPUywgb3IgYnVpbGQgZnJvbSB0aGUgZ2dtbC1vcmcvd2hpc3Blci5jcHAgcmVwb3NpdG9yeSB3aXRoIENNYWtlIG9uIExpbnV4LiBJdCBpbnN0YWxscyB3aGlzcGVyLWNsaSBhbmQgd2hpc3Blci1zZXJ2ZXIuIiB9LAogICAgICAgIHsgIkB0eXBlIjogIkhvd1RvU3RlcCIsICJuYW1lIjogIkRvd25sb2FkIHRoZSBtb2RlbCIsICJ0ZXh0IjogIkRvd25sb2FkIGdnbWwtbGFyZ2UtdjMtdHVyYm8tcTVfMC5iaW4sIGEgNTc0TUIgZmlsZSwgZnJvbSBodHRwczovL2h1Z2dpbmdmYWNlLmNvL2dnZXJnYW5vdi93aGlzcGVyLmNwcC9yZXNvbHZlL21haW4vZ2dtbC1sYXJnZS12My10dXJiby1xNV8wLmJpbi4iIH0sCiAgICAgICAgeyAiQHR5cGUiOiAiSG93VG9TdGVwIiwgIm5hbWUiOiAiU3RhcnQgdGhlIHNlcnZlciBvbiBhbiBPcGVuQUktc3R5bGUgcm91dGUiLCAidGV4dCI6ICJSdW4gd2hpc3Blci1zZXJ2ZXIgLW0gZ2dtbC1sYXJnZS12My10dXJiby1xNV8wLmJpbiAtLXBvcnQgODA4MCAtLWluZmVyZW5jZS1wYXRoIC92MS9hdWRpby90cmFuc2NyaXB0aW9ucy4gSXQgZGVjb2RlcyBXQVYgYW5kIEZMQUMgaXRzZWxmOyBhZGQgLS1jb252ZXJ0LCB3aGljaCBuZWVkcyBmZm1wZWcsIGZvciBmb3JtYXRzIHN1Y2ggYXMgTTRBLiIgfSwKICAgICAgICB7ICJAdHlwZSI6ICJIb3dUb1N0ZXAiLCAibmFtZSI6ICJUZXN0IGl0IGxvY2FsbHkiLCAidGV4dCI6ICJSdW4gY3VybCBodHRwOi8vbG9jYWxob3N0OjgwODAvdjEvYXVkaW8vdHJhbnNjcmlwdGlvbnMgLUYgZmlsZT1AamZrLndhdiAtRiByZXNwb25zZV9mb3JtYXQ9anNvbiBhbmQgY2hlY2sgdGhhdCB0aGUgSlNPTiBjb250YWlucyB0aGUgdHJhbnNjcmlwdC4iIH0sCiAgICAgICAgeyAiQHR5cGUiOiAiSG93VG9TdGVwIiwgIm5hbWUiOiAiT3BlbiBhIGtleS1wcm90ZWN0ZWQgUGluZ2d5IHR1bm5lbCIsICJ0ZXh0IjogIlJ1biBzc2ggLXAgNDQzIC1SMDpsb2NhbGhvc3Q6ODA4MCAtdCBmcmVlLnBpbmdneS5pbyBrOnN0dC1kZW1vLWtleSBhbmQgY29weSB0aGUgSFRUUFMgVVJMIGl0IHByaW50cy4gUGluZ2d5IHJlamVjdHMgcmVxdWVzdHMgdGhhdCBkbyBub3Qgc2VuZCBBdXRob3JpemF0aW9uOiBCZWFyZXIgc3R0LWRlbW8ta2V5LiIgfSwKICAgICAgICB7ICJAdHlwZSI6ICJIb3dUb1N0ZXAiLCAibmFtZSI6ICJDYWxsIGl0IHdpdGggdGhlIE9wZW5BSSBTREsiLCAidGV4dCI6ICJDcmVhdGUgT3BlbkFJKGJhc2VfdXJsPVwiaHR0cHM6Ly88eW91ci11cmw+LnJ1bi5waW5nZ3ktZnJlZS5saW5rL3YxXCIsIGFwaV9rZXk9XCJzdHQtZGVtby1rZXlcIikgYW5kIGNhbGwgY2xpZW50LmF1ZGlvLnRyYW5zY3JpcHRpb25zLmNyZWF0ZShtb2RlbD1cIndoaXNwZXItMVwiLCBmaWxlPWYpLiBUaGUgU0RLIHNlbmRzIHRoZSBhcGlfa2V5IGFzIHRoZSBCZWFyZXIgaGVhZGVyIFBpbmdneSBjaGVja3MuIiB9CiAgICAgIF0KICAgIH0KICBdCn0KPC9zY3JpcHQ+Cg=="
+schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmciLAogICJAZ3JhcGgiOiBbCiAgICB7CiAgICAgICJAdHlwZSI6ICJUZWNoQXJ0aWNsZSIsCiAgICAgICJoZWFkbGluZSI6ICJCZXN0IE9wZW4gU291cmNlIFNwZWVjaC10by1UZXh0IE1vZGVscyB0byBTZWxmLUhvc3QgaW4gMjAyNyIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJXZSBjb21wYXJlZCB0aGUgYmVzdCBvcGVuLXdlaWdodCBzcGVlY2gtdG8tdGV4dCBtb2RlbHMgeW91IGNhbiBydW4gb24geW91ciBvd24gaGFyZHdhcmUsIGZyb20gQ29oZXJlIFRyYW5zY3JpYmUgMiB0byBXaGlzcGVyLCBzbyB5b3UgY2FuIHBpY2sgb25lIGZvciBzdWJ0aXRsZXMsIG1lZXRpbmdzLCBsaXZlIGF1ZGlvIG9yIGEgc21hbGwgZGV2aWNlLiIsCiAgICAgICJpbWFnZSI6ICJodHRwczovL3BpbmdneS5pby9pbWFnZXMvYmVzdF9vcGVuX3NvdXJjZV9zZWxmX2hvc3RlZF9zcGVlY2hfdG9fdGV4dF9tb2RlbHMvYmVzdF9vcGVuX3NvdXJjZV9zZWxmX2hvc3RlZF9zcGVlY2hfdG9fdGV4dF9tb2RlbHNfYmFubmVyLndlYnAiLAogICAgICAiYXV0aG9yIjogewogICAgICAgICJAdHlwZSI6ICJPcmdhbml6YXRpb24iLAogICAgICAgICJuYW1lIjogIlBpbmdneSIKICAgICAgfSwKICAgICAgInB1Ymxpc2hlciI6IHsKICAgICAgICAiQHR5cGUiOiAiT3JnYW5pemF0aW9uIiwKICAgICAgICAibmFtZSI6ICJQaW5nZ3kiLAogICAgICAgICJ1cmwiOiAiaHR0cHM6Ly9waW5nZ3kuaW8iCiAgICAgIH0sCiAgICAgICJkYXRlUHVibGlzaGVkIjogIjIwMjYtMTAtMTVUMTA6MDA6MDArMDU6MzAiLAogICAgICAiZGF0ZU1vZGlmaWVkIjogIjIwMjYtMTItMjNUMTA6MDA6MDArMDU6MzAiLAogICAgICAibWFpbkVudGl0eU9mUGFnZSI6IHsKICAgICAgICAiQHR5cGUiOiAiV2ViUGFnZSIsCiAgICAgICAgIkBpZCI6ICJodHRwczovL3BpbmdneS5pby9ibG9nL2Jlc3Rfb3Blbl9zb3VyY2Vfc2VsZl9ob3N0ZWRfc3BlZWNoX3RvX3RleHRfbW9kZWxzLyIKICAgICAgfSwKICAgICAgImFydGljbGVTZWN0aW9uIjogIkFJIiwKICAgICAgInByb2ZpY2llbmN5TGV2ZWwiOiAiSW50ZXJtZWRpYXRlIiwKICAgICAgImtleXdvcmRzIjogInNlbGYtaG9zdGVkIHNwZWVjaCB0byB0ZXh0LCBvcGVuIHNvdXJjZSBzcGVlY2ggcmVjb2duaXRpb24sIG9wZW4gc291cmNlIEFTUiBtb2RlbHMgMjAyNywgV2hpc3BlciBhbHRlcm5hdGl2ZXMsIENvaGVyZSBUcmFuc2NyaWJlIDIsIFNPVi1UcmFuc2NyaWJlLTEsIE5lbW90cm9uIDMuNSBUcmFuc2NyaWJlLCBRd2VuMy1BU1IsIEdyYW5pdGUgU3BlZWNoIDUuMCwgUGFyYWtlZXQgVERULCBXaGlzcGVyIGxhcmdlLXYzLXR1cmJvLCBPbW5pbGluZ3VhbCBBU1IsIE1PU1MtVHJhbnNjcmliZS1EaWFyaXplLCBWaWJlVm9pY2UtQVNSLCBOZW1vdHJvbiBBU1Igc3RyZWFtaW5nLCBWb3h0cmFsIFJlYWx0aW1lLCBNb29uc2hpbmUsIFdoaXN0bGUsIHdoaXNwZXIuY3BwLCBmYXN0ZXItd2hpc3BlciwgdkxMTSB0cmFuc2NyaXB0aW9uLCBPcGVuIEFTUiBMZWFkZXJib2FyZCIsCiAgICAgICJhYm91dCI6IFsKICAgICAgICB7CiAgICAgICAgICAiQHR5cGUiOiAiVGhpbmciLAogICAgICAgICAgIm5hbWUiOiAiQXV0b21hdGljIHNwZWVjaCByZWNvZ25pdGlvbiIsCiAgICAgICAgICAiZGVzY3JpcHRpb24iOiAiQ29udmVydGluZyBzcG9rZW4gYXVkaW8gaW50byB0ZXh0IHdpdGggYSBtYWNoaW5lIGxlYXJuaW5nIG1vZGVsLiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJAdHlwZSI6ICJUaGluZyIsCiAgICAgICAgICAibmFtZSI6ICJXb3JkIGVycm9yIHJhdGUiLAogICAgICAgICAgImRlc2NyaXB0aW9uIjogIlRoZSBzaGFyZSBvZiB3b3JkcyBhIHNwZWVjaCByZWNvZ25pdGlvbiBtb2RlbCBnZXRzIHdyb25nLCB0aGUgbWFpbiBhY2N1cmFjeSBtZXRyaWMgb24gdGhlIE9wZW4gQVNSIExlYWRlcmJvYXJkLiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJAdHlwZSI6ICJUaGluZyIsCiAgICAgICAgICAibmFtZSI6ICJSVEZ4IiwKICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJTZWNvbmRzIG9mIGF1ZGlvIHRyYW5zY3JpYmVkIHBlciBzZWNvbmQgb2YgY29tcHV0ZSwgdGhlIE9wZW4gQVNSIExlYWRlcmJvYXJkJ3MgdGhyb3VnaHB1dCBtZXRyaWMuIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgIkB0eXBlIjogIlRoaW5nIiwKICAgICAgICAgICJuYW1lIjogIk9wZW4td2VpZ2h0IG1vZGVscyIsCiAgICAgICAgICAiZGVzY3JpcHRpb24iOiAiTW9kZWxzIHdob3NlIHdlaWdodHMgY2FuIGJlIGRvd25sb2FkZWQgYW5kIHJ1biBvbiB5b3VyIG93biBoYXJkd2FyZSwgdW5kZXIgbGljZW5zZXMgc3VjaCBhcyBBcGFjaGUgMi4wLCBNSVQsIENDLUJZLTQuMCBhbmQgT3Blbk1EVy0xLjEuIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgIkB0eXBlIjogIlRoaW5nIiwKICAgICAgICAgICJuYW1lIjogIk9wZW5BSS1jb21wYXRpYmxlIHRyYW5zY3JpcHRpb24gQVBJIiwKICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJUaGUgUE9TVCAvdjEvYXVkaW8vdHJhbnNjcmlwdGlvbnMgcm91dGUgdGhhdCB2TExNLCB3aGlzcGVyLmNwcCBhbmQgb3RoZXIgc2VydmVycyBleHBvc2UuIgogICAgICAgIH0KICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvIiwKICAgICAgIm5hbWUiOiAiSG93IHRvIHNlbGYtaG9zdCBhIHNwZWVjaC10by10ZXh0IGVuZHBvaW50IHdpdGggd2hpc3Blci5jcHAgYW5kIHJlYWNoIGl0IGZyb20gYW55d2hlcmUiLAogICAgICAiZGVzY3JpcHRpb24iOiAiUnVuIFdoaXNwZXIgbGFyZ2UtdjMtdHVyYm8gd2l0aCB3aGlzcGVyLmNwcCdzIHdoaXNwZXItc2VydmVyIG9uIGFuIE9wZW5BSS1zdHlsZSB0cmFuc2NyaXB0aW9uIHJvdXRlLCB0aGVuIGV4cG9zZSBpdCB0aHJvdWdoIGEga2V5LXByb3RlY3RlZCBQaW5nZ3kgdHVubmVsIGFuZCBjYWxsIGl0IHdpdGggdGhlIE9wZW5BSSBTREsuIiwKICAgICAgImltYWdlIjogImh0dHBzOi8vcGluZ2d5LmlvL2ltYWdlcy9iZXN0X29wZW5fc291cmNlX3NlbGZfaG9zdGVkX3NwZWVjaF90b190ZXh0X21vZGVscy9iZXN0X29wZW5fc291cmNlX3NlbGZfaG9zdGVkX3NwZWVjaF90b190ZXh0X21vZGVsc19iYW5uZXIud2VicCIsCiAgICAgICJkYXRlTW9kaWZpZWQiOiAiMjAyNi0xMi0yM1QxMDowMDowMCswNTozMCIsCiAgICAgICJ0b29sIjogWwogICAgICAgIHsKICAgICAgICAgICJAdHlwZSI6ICJIb3dUb1Rvb2wiLAogICAgICAgICAgIm5hbWUiOiAid2hpc3Blci5jcHAiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiQHR5cGUiOiAiSG93VG9Ub29sIiwKICAgICAgICAgICJuYW1lIjogIlBpbmdneSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJAdHlwZSI6ICJIb3dUb1Rvb2wiLAogICAgICAgICAgIm5hbWUiOiAiT3BlbkFJIFB5dGhvbiBTREsiCiAgICAgICAgfQogICAgICBdLAogICAgICAic3RlcCI6IFsKICAgICAgICB7CiAgICAgICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgICAgICJuYW1lIjogIkluc3RhbGwgd2hpc3Blci5jcHAiLAogICAgICAgICAgInRleHQiOiAiUnVuIGJyZXcgaW5zdGFsbCB3aGlzcGVyLmNwcCBvbiBtYWNPUywgb3IgYnVpbGQgZnJvbSB0aGUgZ2dtbC1vcmcvd2hpc3Blci5jcHAgcmVwb3NpdG9yeSB3aXRoIENNYWtlIG9uIExpbnV4LiBJdCBpbnN0YWxscyB3aGlzcGVyLWNsaSBhbmQgd2hpc3Blci1zZXJ2ZXIuIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICAgICAibmFtZSI6ICJEb3dubG9hZCB0aGUgbW9kZWwiLAogICAgICAgICAgInRleHQiOiAiRG93bmxvYWQgZ2dtbC1sYXJnZS12My10dXJiby1xNV8wLmJpbiwgYSA1NzRNQiBmaWxlLCBmcm9tIGh0dHBzOi8vaHVnZ2luZ2ZhY2UuY28vZ2dlcmdhbm92L3doaXNwZXIuY3BwL3Jlc29sdmUvbWFpbi9nZ21sLWxhcmdlLXYzLXR1cmJvLXE1XzAuYmluLiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAgICAgIm5hbWUiOiAiU3RhcnQgdGhlIHNlcnZlciBvbiBhbiBPcGVuQUktc3R5bGUgcm91dGUiLAogICAgICAgICAgInRleHQiOiAiUnVuIHdoaXNwZXItc2VydmVyIC1tIGdnbWwtbGFyZ2UtdjMtdHVyYm8tcTVfMC5iaW4gLS1wb3J0IDgwODAgLS1pbmZlcmVuY2UtcGF0aCAvdjEvYXVkaW8vdHJhbnNjcmlwdGlvbnMuIEl0IGRlY29kZXMgV0FWIGFuZCBGTEFDIGl0c2VsZjsgYWRkIC0tY29udmVydCwgd2hpY2ggbmVlZHMgZmZtcGVnLCBmb3IgZm9ybWF0cyBzdWNoIGFzIE00QS4iCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgICAgICJuYW1lIjogIlRlc3QgaXQgbG9jYWxseSIsCiAgICAgICAgICAidGV4dCI6ICJSdW4gY3VybCBodHRwOi8vbG9jYWxob3N0OjgwODAvdjEvYXVkaW8vdHJhbnNjcmlwdGlvbnMgLUYgZmlsZT1AamZrLndhdiAtRiByZXNwb25zZV9mb3JtYXQ9anNvbiBhbmQgY2hlY2sgdGhhdCB0aGUgSlNPTiBjb250YWlucyB0aGUgdHJhbnNjcmlwdC4iCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgICAgICJuYW1lIjogIk9wZW4gYSBrZXktcHJvdGVjdGVkIFBpbmdneSB0dW5uZWwiLAogICAgICAgICAgInRleHQiOiAiUnVuIHNzaCAtcCA0NDMgLVIwOmxvY2FsaG9zdDo4MDgwIC10IGZyZWUucGluZ2d5LmlvIGs6c3R0LWRlbW8ta2V5IGFuZCBjb3B5IHRoZSBIVFRQUyBVUkwgaXQgcHJpbnRzLiBQaW5nZ3kgcmVqZWN0cyByZXF1ZXN0cyB0aGF0IGRvIG5vdCBzZW5kIEF1dGhvcml6YXRpb246IEJlYXJlciBzdHQtZGVtby1rZXkuIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICAgICAibmFtZSI6ICJDYWxsIGl0IHdpdGggdGhlIE9wZW5BSSBTREsiLAogICAgICAgICAgInRleHQiOiAiQ3JlYXRlIE9wZW5BSShiYXNlX3VybD1cImh0dHBzOi8vPHlvdXItdXJsPi5ydW4ucGluZ2d5LWZyZWUubGluay92MVwiLCBhcGlfa2V5PVwic3R0LWRlbW8ta2V5XCIpIGFuZCBjYWxsIGNsaWVudC5hdWRpby50cmFuc2NyaXB0aW9ucy5jcmVhdGUobW9kZWw9XCJ3aGlzcGVyLTFcIiwgZmlsZT1mKS4gVGhlIFNESyBzZW5kcyB0aGUgYXBpX2tleSBhcyB0aGUgQmVhcmVyIGhlYWRlciBQaW5nZ3kgY2hlY2tzLiIKICAgICAgICB9CiAgICAgIF0KICAgIH0KICBdCn0KPC9zY3JpcHQ+Cg=="
 outputs:
   - HTML
   - AMP
 ---
 
-{{< image "best_open_source_self_hosted_speech_to_text_models/best_open_source_self_hosted_speech_to_text_models_banner.webp" "Average WER on the Open ASR Leaderboard, October 2026: Qwen3-ASR-1.7B 5.40, Cohere Transcribe 5.77, Granite Speech 4.1 5.96, Parakeet TDT v2 6.02, Whisper large-v3 7.16, above the waveform of jfk.wav and the JSON transcript whisper large-v3-turbo returned for it" >}}
+{{< image "best_open_source_self_hosted_speech_to_text_models/best_open_source_self_hosted_speech_to_text_models_banner.webp" "Best self-hosted speech-to-text models, average WER on the Open ASR Leaderboard: Cohere Transcribe 2 4.97, SOV-Transcribe-1 5.96, Nemotron 3.5 Transcribe 6.13, Qwen3-ASR-1.7B 6.15, Whisper large-v3 8.24, above the waveform of jfk.wav and the JSON transcript whisper large-v3-turbo returned for it" >}}
 
-Speech-to-text now sits underneath a lot of everyday software: meeting notes, voice agents, subtitles, call analytics, the dictation button in your editor. The easy route is a cloud API billed per minute, which also means every recording leaves your network.
+Speech-to-text sits underneath a lot of everyday software: meeting notes, subtitles, voice agents, the dictation button in your editor. The easy route is a cloud API billed per minute, but the open models are now accurate enough to do the same job on your own hardware, and your recordings never leave your network.
 
-The open models have closed most of that gap. On the Hugging Face Open ASR Leaderboard's October 9, 2026 update, **Qwen3-ASR-1.7B** averages **5.40% word error rate** on the English track, ahead of OpenAI's API-only GPT-Transcribe (5.96%) and 0.70 points behind the best proprietary entry, Zoom's Scribe v2 Pro (4.70%). It's Apache 2.0. Whisper large-v3, still the default in most self-hosted stacks, sits 36th at 7.16%.
-
-Below are the open-weight models worth running yourself, their caveats, and how to serve them. Numbers were checked against the leaderboard and model cards on October 15, 2026; the whisper.cpp and Python examples were run on an M3 Pro MacBook.
+Below are the best open-weight models to self-host, from Cohere Transcribe 2, which is the most accurate, to small ones that run on a phone. The ranking is primarily based on the scores from the Open ASR Leaderboard.
 
 {{% tldr %}}
 
-1. **Most accurate open model: Qwen3-ASR-1.7B.** 5.40% average WER, Apache 2.0, 30 languages plus 22 Chinese dialects, served by vLLM - <a href="https://github.com/QwenLM/Qwen3-ASR" target="_blank">GitHub</a>
-2. **Best on long English recordings: Cohere Transcribe.** Top open model on the long-form track at 12.23%, Apache 2.0 but gated, and no timestamps - <a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026" target="_blank">Hugging Face</a>
-3. **Fastest: NVIDIA Parakeet TDT 0.6B and IBM Granite Speech 5.0 TurboCTC.** 6,000 to 21,000x real time on an H200, for 0.6 to 1 point more WER than the leader - <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" target="_blank">Parakeet v3</a>
-4. **Whisper is the ecosystem pick, not the accuracy pick.** 99 languages, MIT, runs everywhere; large-v3-turbo transcribed an 11-second clip in 0.85 seconds on an M3 Pro via <a href="https://github.com/ggml-org/whisper.cpp" target="_blank">whisper.cpp</a>
-5. **Check licenses and benchmark fitting.** Licenses run from Apache 2.0 to OpenMDW-1.1, and a Hugging Face study caught 6 of 11 models copying a benchmark's mistakes instead of the audio.
+1. **Most accurate:** <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank">Cohere Transcribe 2</a>, with a Nano version for laptops
+2. **Best at following instructions:** <a href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Transcribe-1" target="_blank">SOV-Transcribe-1</a> and <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B" target="_blank">Nemotron 3.5 Transcribe</a>
+3. **Meetings with speaker labels:** <a href="https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize" target="_blank">MOSS-Transcribe-Diarize</a>
+4. **Live audio:** <a href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b" target="_blank">Nemotron 3.5 ASR Streaming</a>
+5. **Easiest to run, with 99 languages:** Whisper large-v3-turbo through <a href="https://github.com/ggml-org/whisper.cpp" target="_blank">whisper.cpp</a>
 
 {{% /tldr %}}
 
 ## How these models are ranked
 
-Rankings come from the {{< link href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" >}}Open ASR Leaderboard{{< /link >}}. It reports average word error rate (WER, the share of words a model gets wrong) and RTFx, seconds of audio processed per second of compute on an NVIDIA H200. The average now includes private held-out sets from Appen and DataoceanAI plus URGENT24, added on October 9, so older model-card numbers run lower: Cohere's card says 5.42, the board now says 5.77. Don't mix the two.
+The {{< link href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" >}}Open ASR Leaderboard{{< /link >}} from Hugging Face runs every model on the same English recordings and reports two numbers. **WER** (word error rate) is the share of words a model gets wrong, so lower is better. **RTFx** is how many seconds of audio it gets through in one second on an NVIDIA H200 GPU, so higher is faster. The board changes its test recordings from time to time, so don't compare these scores with the ones on an older model card.
 
-{{< link href="https://artificialanalysis.ai/speech-to-text" >}}Artificial Analysis{{< /link >}} runs a second board, weighted 50% toward agent-style conversations. Voxtral Small is the best open model there at 2.8%, and the same Whisper large-v3 weights score 4.1% on fal.ai and 10.1% on Replicate. How a model is served can matter as much as which model it is.
+A low score doesn't always mean good results on your own audio. In {{< link href="https://huggingface.co/blog/asr-benchmark-optimization" >}}one study{{< /link >}}, six of 11 models repeated a mistake from a benchmark's reference transcript instead of writing what the speaker said. So it's worth testing a model on your own recordings too.
 
-Then there's benchmark fitting. In an {{< link href="https://huggingface.co/blog/asr-benchmark-optimization" >}}August 2026 study{{< /link >}}, Hume AI researchers played a parliament clip where the speaker says "Thank you" but the VoxPopuli reference transcript omits it. Six of 11 models omitted it too, including Cohere Transcribe, Canary-Qwen-2.5B, Granite Speech 4.1 and Parakeet TDT v2. Qwen3-ASR, Voxtral Mini, Whisper large-v3 and Moonshine wrote what was said. A low public-benchmark score partly measures how well a model learned that benchmark.
+The chart below turns those two scores into plain numbers: how many words a model gets wrong out of 100, and how long it needs for 100 hours of audio.
 
-{{< image "best_open_source_self_hosted_speech_to_text_models/open_asr_wer_vs_rtfx.webp" "Scatter plot of average WER against RTFx for 13 open-weight speech-to-text models, with Qwen3-ASR-1.7B, Cohere Transcribe, Parakeet TDT v2 and v3, and Granite TurboCTC on the lowest-WER line and Whisper well above it" >}}
+{{< image "best_open_source_self_hosted_speech_to_text_models/open_asr_wer_vs_rtfx.webp" "Bar chart of seven self-hosted speech-to-text models. Mistakes per 100 words: Cohere Transcribe 2 5.0, Cohere Nano 5.8, SOV-Transcribe-1 6.0, Qwen3-ASR-1.7B 6.2, Parakeet v3 7.0, Granite TurboCTC 7.4, Whisper turbo 8.8. Time for 100 hours of audio runs from 17 seconds for Granite TurboCTC to 10 minutes for SOV-Transcribe-1" >}}
 
-*Grey dots are the other open models in the table below. Data: {{< link href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" >}}Open ASR Leaderboard{{< /link >}}, October 9, 2026.*
+*Cohere Transcribe 2 makes the fewest mistakes of the seven, and it takes less than a minute. The times are worked out from RTFx on one H200, so a smaller GPU will need longer. Data: {{< link href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard" >}}Open ASR Leaderboard{{< /link >}}.*
 
-<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+Below is a table with the top open-weight models, and one closed model for reference.
+
+<div style="overflow-x:auto;">
+<table style="width:100%;min-width:600px;border-collapse:collapse;table-layout:fixed;">
+<colgroup>
+  <col style="width:40%;">
+  <col style="width:12%;">
+  <col style="width:22%;">
+  <col style="width:13%;">
+  <col style="width:13%;">
+</colgroup>
 <thead>
 <tr>
   <th style="border:1px solid #ddd;padding:0.5em;text-align:left;background:#f5f7fa;color:#333;font-weight:bold;">Model</th>
-  <th style="border:1px solid #ddd;padding:0.5em;text-align:left;background:#f5f7fa;color:#333;font-weight:bold;">License</th>
+  <th style="border:1px solid #ddd;padding:0.5em;text-align:left;background:#f5f7fa;color:#333;font-weight:bold;">Size</th>
   <th style="border:1px solid #ddd;padding:0.5em;text-align:left;background:#f5f7fa;color:#333;font-weight:bold;">Languages</th>
   <th style="border:1px solid #ddd;padding:0.5em;text-align:left;background:#f5f7fa;color:#333;font-weight:bold;">Avg WER</th>
   <th style="border:1px solid #ddd;padding:0.5em;text-align:left;background:#f5f7fa;color:#333;font-weight:bold;">RTFx</th>
@@ -54,165 +62,192 @@ Then there's benchmark fitting. In an {{< link href="https://huggingface.co/blog
 </thead>
 <tbody>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;">Zoom Scribe v2 Pro <em>(closed, reference)</em></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Proprietary</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Zoom Scribe v2.1 Pro <em>(closed, reference)</em></td>
   <td style="border:1px solid #ddd;padding:0.5em;">-</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">4.70</td>
   <td style="border:1px solid #ddd;padding:0.5em;">-</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">4.87</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">-</td>
+</tr>
+<tr>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Cohere Transcribe 2</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">2B</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">14</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>4.97</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">8,718</td>
+</tr>
+<tr style="background:#f9fbfd;">
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Cohere Transcribe 2 Nano</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">450M</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">14</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">5.77</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">20,472</td>
+</tr>
+<tr>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>SOV-Transcribe-1</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">27B</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">7</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">5.96</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">601</td>
+</tr>
+<tr style="background:#f9fbfd;">
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Nemotron 3.5 Transcribe</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">34B</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">40</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">6.13</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">473</td>
 </tr>
 <tr>
   <td style="border:1px solid #ddd;padding:0.5em;"><strong>Qwen3-ASR-1.7B</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">1.7B</td>
   <td style="border:1px solid #ddd;padding:0.5em;">30 + 22 dialects</td>
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>5.40</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">819</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">6.15</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">836</td>
 </tr>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Cohere Transcribe</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0 (gated)</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">14</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">5.77</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">902</td>
-</tr>
-<tr>
-  <td style="border:1px solid #ddd;padding:0.5em;">Canary-Qwen-2.5B</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">CC-BY-4.0</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">English</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">5.94</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">862</td>
-</tr>
-<tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Granite Speech 4.1 2B</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Granite Speech 5.0 2B</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">2B</td>
   <td style="border:1px solid #ddd;padding:0.5em;">6</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">5.96</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">545</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">6.68</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">548</td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Parakeet TDT 0.6B v2</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">CC-BY-4.0</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">English</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">6.02</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">5,988</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>MOSS-Transcribe-Diarize</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">0.9B</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">50+</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">6.91</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">387</td>
 </tr>
 <tr style="background:#f9fbfd;">
   <td style="border:1px solid #ddd;padding:0.5em;"><strong>Parakeet TDT 0.6B v3</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">CC-BY-4.0</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">0.6B</td>
   <td style="border:1px solid #ddd;padding:0.5em;">25 European</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">6.18</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">6,132</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">7.04</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">6,322</td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Granite Speech 5.0 470M TurboCTC</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">English</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">6.38</td>
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>21,174</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Granite Speech 5.0 TurboCTC</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">470M</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">7</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">7.41</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>21,435</strong></td>
 </tr>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Voxtral Small 24B</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">8</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">6.38</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">101</td>
-</tr>
-<tr>
   <td style="border:1px solid #ddd;padding:0.5em;"><strong>Whisper large-v3</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MIT</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">1.5B</td>
   <td style="border:1px solid #ddd;padding:0.5em;">99</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">7.16</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">470</td>
-</tr>
-<tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Whisper large-v3-turbo</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MIT</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">99</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">7.64</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">794</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">8.24</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">471</td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>VibeVoice-ASR</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">MIT</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">50+</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">8.16</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">216</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Whisper large-v3-turbo</strong></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">0.8B</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">99</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">8.75</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">809</td>
 </tr>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Voxtral Mini 4B Realtime</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Apache 2.0</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Voxtral Mini 4B Realtime</strong> <em>(live)</em></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">4B</td>
   <td style="border:1px solid #ddd;padding:0.5em;">13</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">8.44</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">9.72</td>
   <td style="border:1px solid #ddd;padding:0.5em;">103</td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Nemotron 3.5 ASR Streaming 0.6B</strong></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">OpenMDW-1.1</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><strong>Nemotron 3.5 ASR Streaming</strong> <em>(live)</em></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">0.6B</td>
   <td style="border:1px solid #ddd;padding:0.5em;">40 locales</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">9.75</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">1,343</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">11.09</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">1,353</td>
 </tr>
 </tbody>
 </table>
+</div>
 
-## Qwen3-ASR-1.7B: the most accurate open model
+## Cohere Transcribe 2: the most accurate open model
 
-{{< link href="https://github.com/QwenLM/Qwen3-ASR" >}}Qwen3-ASR{{< /link >}} came out of Alibaba's Qwen team on January 29, 2026, in 1.7B and 0.6B sizes built on Qwen3-Omni. One model does language identification and transcription for 30 languages and 22 Chinese dialects, plus singing. The 1.7B leads the English board at 5.40% (RTFx 819) and is the second-best open model on the multilingual track at 6.56%, behind Voxtral Small. The 0.6B scores 6.24%.
+{{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" >}}Cohere Transcribe 2{{< /link >}} is a 2B model for 14 languages, including English, French, German, Spanish, Arabic, Chinese and Japanese. It has the lowest error rate of any single open model on the leaderboard (only two open entries, which combine several models, score lower), and it's also the best open model there on long recordings. It detects the language by itself, gives you a timestamp for each word, and can leave out repeated words and fillers like "uh". If you want to subtitle your videos or transcribe a folder of interviews, this is the model to try first.
 
-Both run on vLLM, which gives you the OpenAI-style `/v1/audio/transcriptions` route; streaming works only through the vLLM backend. Timestamps need a separate model, Qwen3-ForcedAligner-0.6B, which covers 11 languages. Qwen publishes no VRAM figure. Weights and code are Apache 2.0.
+There is also a {{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" >}}Nano version{{< /link >}} with the same features, which is a little less accurate but small enough for a laptop. Neither of them labels speakers, streams live audio or accepts a list of custom words.
 
-## Cohere Transcribe: built for long English recordings
+{{< image "best_open_source_self_hosted_speech_to_text_models/cohere_human_evaluations.webp" "Bar chart from the Cohere blog showing how often people preferred the Cohere Transcribe 2 transcript over ten other models, from 46.6% against ElevenLabs Scribe v3 to 70.8% against the previous Cohere Transcribe" >}}
 
-{{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026" >}}Cohere Transcribe{{< /link >}} (March 2026) is a 2B Conformer encoder with a small Transformer decoder, trained from scratch on 14 languages. It's second among open models on the short-form board (5.77%) and first on the long-form track: 12.23% across Earnings21, Earnings22 and CORAAL, beaten there only by proprietary APIs.
+*How often people preferred the Cohere Transcribe 2 transcript over another model's, in Cohere's own English test. Above 50 means they liked Cohere's more. Chart: {{< link href="https://cohere.com/blog/transcribe-2" >}}Cohere{{< /link >}}.*
 
-The card lists what's missing: no timestamps, no diarization, no automatic language detection, and it is "eager to transcribe, even non-speech sounds," so put a voice activity detector in front of it. The license is Apache 2.0, but the download is gated behind a contact-details form.
+## SOV-Transcribe-1 and Nemotron 3.5 Transcribe: models that follow instructions
 
-## Granite Speech 4.1 and 5.0: IBM's accuracy and speed pair
+These two are large language models that can listen, so you can tell them in plain words how to write the transcript. {{< link href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Transcribe-1" >}}SOV-Transcribe-1{{< /link >}} from Salesforce covers seven European languages and takes up to 30 minutes of audio. You can give it names, technical words or a short description of the topic, which helps with a medical dictation or an engineering call. It's also the most accurate open model on {{< link href="https://artificialanalysis.ai/speech-to-text" >}}Artificial Analysis{{< /link >}}, which runs a separate leaderboard.
 
-{{< link href="https://huggingface.co/ibm-granite/granite-speech-4.1-2b" >}}Granite Speech 4.1 2B{{< /link >}} (April 29, 2026) is a speech-language model for English, French, German, Spanish, Portuguese and Japanese, with speech translation built in. It scores 5.96% at RTFx 545, and a `-plus` variant adds speaker labels and word timestamps.
+NVIDIA's {{< link href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B" >}}Nemotron 3.5 Transcribe{{< /link >}} covers 40 languages and recordings of up to an hour, and it can also translate and tag who is speaking. Both need serious hardware. NVIDIA recommends an 80 GB H100 for the full model, and lists a compressed NVFP4 version for the RTX 5090.
 
-{{< link href="https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc" >}}Granite Speech 5.0 470M TurboCTC{{< /link >}} (August 2026) goes the other way: an English-only CTC model with non-autoregressive decoding, aimed at edge devices. Its RTFx of 21,174 is the highest on the whole board, at 6.38% WER. Both are Apache 2.0; the 470M's `-nc` sibling is CC-BY-NC-SA.
+{{< image "best_open_source_self_hosted_speech_to_text_models/nemotron_transcribe_instructions.webp" "NVIDIA diagram of Nemotron 3.5 Transcribe: one audio clip and six instructions, verbatim, written form, context, speaker-attributed, rich and translation, each giving a different transcript" >}}
 
-## Parakeet TDT 0.6B v2 and v3: throughput on NVIDIA hardware
+*The same recording written in six ways by Nemotron 3.5 Transcribe. With the place name given as context, "Teresa's Visa" becomes "Theresienwiese". Figure: {{< link href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B" >}}NVIDIA{{< /link >}}.*
 
-{{< link href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" >}}Parakeet TDT{{< /link >}} pairs a FastConformer encoder with a Token-and-Duration Transducer decoder, which predicts how many audio frames each token covers and jumps ahead instead of stepping through every frame. That's where the speed comes from. v2 (English, May 2025) scores 6.02% at RTFx 5,988, and v3 (August 2025) covers 25 European languages with automatic language detection at 6.18%. Both take up to 24 minutes per pass, with word and segment timestamps.
+## Qwen3-ASR-1.7B: the pick for Chinese dialects
 
-They're CC-BY-4.0, so commercial use is fine with attribution. The catch is serving: vLLM doesn't support them. You run them through NVIDIA NeMo, sherpa-onnx, {{< link href="https://github.com/senstella/parakeet-mlx" >}}parakeet-mlx{{< /link >}} on Apple Silicon, or the `parakeet-cli` binary that now ships with whisper.cpp.
+{{< link href="https://github.com/QwenLM/Qwen3-ASR" >}}Qwen3-ASR{{< /link >}} from Alibaba transcribes 30 languages and 22 Chinese dialects, and it can handle singing as well. If your recordings switch between Mandarin, Cantonese and a regional dialect, start with this one. There is a smaller 0.6B version for modest GPUs.
 
-## Voxtral and Omnilingual ASR: the multilingual picks
+Both run on vLLM and llama.cpp. If you need timestamps, you have to run a second model next to it, Qwen3-ForcedAligner-0.6B, which works for 11 langauges.
 
-Mistral's {{< link href="https://huggingface.co/mistralai/Voxtral-Small-24B-2507" >}}Voxtral Small{{< /link >}} (July 2025) is the best open model on the multilingual track (6.39% across German, French, Italian, Spanish, Portuguese, Hindi and Dutch) and on Artificial Analysis's board. It's a 24B audio LLM built on Mistral Small 3, so it needs about 55GB of GPU memory in bf16 and runs at RTFx 101. Voxtral Mini 3B needs about 9.5GB and scores 8.06% multilingual. Both are Apache 2.0. Mistral's newer Voxtral Mini Transcribe V2 is API-only.
+{{< image "best_open_source_self_hosted_speech_to_text_models/qwen3_asr_overview.webp" "Qwen3-ASR illustration from Alibaba with cartoon capybaras: transcribing in a noisy place, several languages, a sung line, fast streaming, and word timestamps from Qwen3-ForcedAligner" >}}
 
-For languages nobody else covers, Meta's {{< link href="https://github.com/facebookresearch/omnilingual-asr" >}}Omnilingual ASR{{< /link >}} (November 2025, Apache 2.0) handles more than 1,600, from 300M to 7B parameters. The 7B LLM variant scores 7.00% on the multilingual track; standard variants cap clips at 40 seconds.
+*Qwen3-ASR handles noisy recordings, many languages and singing, and the ForcedAligner model adds the timestamps. Illustration: {{< link href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B" >}}Alibaba{{< /link >}}.*
 
-## Whisper large-v3 and turbo: still the default for a reason
+## Granite Speech 5.0: long lists of names and jargon
 
-OpenAI hasn't released an open-weight speech model since {{< link href="https://huggingface.co/openai/whisper-large-v3-turbo" >}}large-v3-turbo{{< /link >}} in October 2024; GPT-Transcribe, launched in July 2026, is API-only. Turbo still pulled 6.3 million downloads last month, more than any other model in this guide.
+IBM's {{< link href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b" >}}Granite Speech 5.0 2B{{< /link >}} transcribes English, French, German, Spanish, Portuguese and Japanese, and translates between English and the others. You can give it a list of up to 2,000 words to watch for, such as product names, drug names or the people in your company. It works best on pieces of up to about two minutes, so split longer recordings first.
 
-The reason is reach. Whisper covers 99 languages, it's MIT licensed, and every runtime supports it: whisper.cpp on CPUs and Apple GPUs, faster-whisper on CUDA, WhisperX for diarization. Turbo cuts the decoder from 32 layers to 4 and needs about 6GB of VRAM in PyTorch; its q5_0 GGML build is a 574MB file. It wasn't trained for translation, so use large-v3 for that.
+The smaller {{< link href="https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc" >}}TurboCTC{{< /link >}} model is the fastest in the table. But Cohere's Nano is almost as fast and makes fewer mistakes.
 
-## VibeVoice-ASR: hour-long meetings with speakers attached
+## Parakeet TDT 0.6B v3: fast transcription for European languages
 
-Microsoft's {{< link href="https://huggingface.co/microsoft/VibeVoice-ASR" >}}VibeVoice-ASR{{< /link >}} (January 2026, MIT) takes up to 60 minutes of audio in a single pass and returns who spoke, when, and what, as one structured transcript. Most pipelines assemble that from three models: ASR, a diarizer like pyannote, and a forced aligner. It accepts hotwords for names and jargon, and covers 50+ languages.
+{{< link href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" >}}Parakeet TDT v3{{< /link >}} from NVIDIA covers 25 European languages, detects which one it hears, and adds word timestamps. It's many times faster than Whisper on the same GPU, so it suits a big archive of calls or podcasts. One pass takes up to 24 minutes of audio, or about three hours with its lighter attention setting.
 
-The tradeoff is accuracy and size: 8.7B parameters and 8.16% on the English board, almost three points behind Qwen3-ASR. Use it when speaker labels are the product, as in meeting notes. If you don't need the audio to stay on your own hardware, a hosted {{< link href="https://krisp.ai/meeting-transcription/" >}}AI meeting transcription{{< /link >}} tool gives you speaker-separated transcripts without managing a GPU, and you can save self-hosting for the recordings that can't leave your network.
+It runs through NVIDIA NeMo, sherpa-onnx, the `parakeet-cli` tool in whisper.cpp, or {{< link href="https://github.com/senstella/parakeet-mlx" >}}parakeet-mlx{{< /link >}} on a Mac.
+
+{{< image "best_open_source_self_hosted_speech_to_text_models/parakeet_v3_demo.webp" "Parakeet TDT 0.6B v3 demo page on Hugging Face with a German podcast intro transcribed into three sentences, each with its start and end time, and buttons to download the transcript as CSV or SRT" >}}
+
+*Parakeet v3 transcribing a short German clip we made with a computer voice. Screenshot: {{< link href="https://huggingface.co/spaces/nvidia/parakeet-tdt-0.6b-v3" >}}NVIDIA's demo{{< /link >}}.*
+
+## Whisper large-v3 and turbo: still the easiest to run
+
+Many newer models are more accurate than OpenAI's {{< link href="https://huggingface.co/openai/whisper-large-v3-turbo" >}}Whisper{{< /link >}}, but none of them is supported in as many places. It covers 99 languages, and it runs on CPUs and Macs with whisper.cpp, on NVIDIA GPUs with faster-whisper, and inside many desktop apps. Turbo is the smaller and faster version, and its compressed file is only 574 MB. It wasn't trained for translation, so use large-v3 for that.
+
+If you already use Whisper, look at {{< link href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo" >}}TheWhisper{{< /link >}} too. It's a fine-tuned version of turbo that scores 5.65 on the Open ASR Leaderboard, against 8.75 for the original.
+
+## Omnilingual ASR: for languages nobody else covers
+
+Meta's {{< link href="https://github.com/facebookresearch/omnilingual-asr" >}}Omnilingual ASR{{< /link >}} supports more than 1,600 languages, and hundreds of them had no speech recognition at all before it. It comes in sizes from 300M to 7B. The standard versions only take clips shorter than 40 seconds, so pick an "Unlimited" one for longer audio.
+
+## MOSS-Transcribe-Diarize and VibeVoice-ASR: meetings with speaker labels
+
+Most meeting setups need three models: one for the words, one for the speakers and one for the timestamps. {{< link href="https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize" >}}MOSS-Transcribe-Diarize{{< /link >}} does all three in a single pass, for recordings of up to 90 minutes in more than 50 languages. You can also give it the names and terms that will come up. At 0.9B, it's a small model for this job.
+
+Microsoft's {{< link href="https://huggingface.co/microsoft/VibeVoice-ASR" >}}VibeVoice-ASR{{< /link >}} does the same for up to an hour of audio, but it's much bigger and makes more mistakes on the leaderboard. If you don't need the audio to stay on your own hardware, a hosted {{< link href="https://krisp.ai/meeting-transcription/" >}}AI meeting transcription{{< /link >}} tool gives you speaker-separated transcripts without managing a GPU, and you can save self-hosting for the recordings that can't leave your network.
 
 ## Real-time streaming: Nemotron 3.5 ASR and Voxtral Realtime
 
-Batch models wait for the whole clip; voice agents can't. NVIDIA's {{< link href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b" >}}Nemotron 3.5 ASR Streaming{{< /link >}} (June 2026) is a 600M cache-aware FastConformer-RNNT: it caches encoder state between chunks, so each new 80ms to 1.12s chunk doesn't recompute the past. It covers 40 language-locales, and NVIDIA reports 240 concurrent streams on one H100 at 80ms chunks, against 14 for Parakeet RNNT 1.1B. It's licensed OpenMDW-1.1.
+The models above wait for the whole clip. For a voice agent or live captions, you need one that writes while the person is still talking. NVIDIA's {{< link href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b" >}}Nemotron 3.5 ASR Streaming{{< /link >}} is a small 0.6B model for 40 languages and regional variants. If you only need English, the {{< link href="https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b" >}}English-only version{{< /link >}} is clearly more accurate.
 
-{{< link href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602" >}}Voxtral Mini 4B Realtime{{< /link >}} (February 2026, Apache 2.0, 13 languages) streams over vLLM's `/v1/realtime` WebSocket with a delay you set between 240ms and 2.4s. At the recommended 480ms it scores 8.72% on FLEURS, against 5.90% for Mistral's offline model. That gap, like Nemotron's 9.75% on the English board, is the price of not waiting for the sentence to end.
+Mistral's {{< link href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602" >}}Voxtral Mini 4B Realtime{{< /link >}} covers 13 languages and lets you choose the delay, from 240 ms to 2.4 seconds. A longer delay gives you a better transcript, and Mistral recommends 480 ms.
 
 ## On-device: Moonshine and Whistle
 
-For phones, wearables and Raspberry Pis, {{< link href="https://huggingface.co/moonshine-ai/moonshine-streaming-medium" >}}Moonshine{{< /link >}}'s English streaming models (MIT, 34M to 245M parameters) run on a CPU and transcribe as you speak. Some older non-English Moonshine checkpoints use a non-commercial license, so check the one you download.
+{{< link href="https://github.com/moonshine-ai/moonshine" >}}Moonshine{{< /link >}} makes small models that transcribe as you speak on a phone, a laptop CPU or a Raspberry Pi. The English streaming model comes in three sizes, and there are versions for other languages such as Spanish, German, Japanese and Arabic.
 
-The newest entry is Cactus Compute's {{< link href="https://cactuscompute.com/blog/whistle" >}}Whistle{{< /link >}}, released October 2, 2026: one 16.9MB file covering seven European languages, Apache 2.0, no dependencies. On an M4 Pro CPU, Cactus measured 11.1ms to first token on ten seconds of audio, against 73.2ms for Whisper base and 22.8ms for Moonshine tiny v2. Its WER is published only as charts, where it trades wins with Whisper base. There's no published parameter count, and it's two weeks old, so test it on your own audio.
+{{< link href="https://cactuscompute.com/blog/whistle" >}}Whistle{{< /link >}} from Cactus Compute is smaller still. The whole model is one 16.9 MB file, it covers seven European languages, and you can try it in the browser. It's a good fit for short voice commands and notes, but expect more mistakes than with the big models.
 
-## Serving: the API is standard, the runtime isn't
+## How to serve a speech-to-text model
 
-Most servers now speak OpenAI's `POST /v1/audio/transcriptions`, so client code doesn't care which model sits behind it. The runtimes are still split by model family:
+Most servers use the same route as OpenAI, `POST /v1/audio/transcriptions`, so your app doesn't need to change when you switch models. Below is a table with the main options.
 
-<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<div style="overflow-x:auto;">
+<table style="width:100%;min-width:600px;border-collapse:collapse;table-layout:fixed;">
+<colgroup>
+  <col style="width:20%;">
+  <col style="width:42%;">
+  <col style="width:38%;">
+</colgroup>
 <thead>
 <tr>
   <th style="border:1px solid #ddd;padding:0.5em;text-align:left;background:#f5f7fa;color:#333;font-weight:bold;">Runtime</th>
@@ -222,39 +257,40 @@ Most servers now speak OpenAI's `POST /v1/audio/transcriptions`, so client code 
 </thead>
 <tbody>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://docs.vllm.ai/en/stable/serving/online_serving/speech_to_text/">vLLM</a> 0.31.0</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Qwen3-ASR, Cohere Transcribe, Granite Speech, Voxtral, Whisper</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://docs.vllm.ai/en/stable/serving/online_serving/speech_to_text/">vLLM</a></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Cohere Transcribe 2, Qwen3-ASR, Nemotron 3.5 Transcribe, Granite Speech, MOSS, Voxtral, Whisper</td>
   <td style="border:1px solid #ddd;padding:0.5em;"><code>/v1/audio/transcriptions</code>, <code>/v1/realtime</code></td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> 1.9.5</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Whisper (GGML), Parakeet via <code>parakeet-cli</code></td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Cohere Transcribe 2 and Nano, Qwen3-ASR</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><code>llama-server</code>, <code>/v1/audio/transcriptions</code></td>
+</tr>
+<tr style="background:#f9fbfd;">
+  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Whisper, Parakeet via <code>parakeet-cli</code></td>
   <td style="border:1px solid #ddd;padding:0.5em;"><code>/inference</code>, renamable with <code>--inference-path</code></td>
 </tr>
-<tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> 1.2.1</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Whisper (CTranslate2)</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Python library, no server</td>
-</tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/speaches-ai/speaches">Speaches</a></td>
-  <td style="border:1px solid #ddd;padding:0.5em;">faster-whisper models, Parakeet ONNX</td>
-  <td style="border:1px solid #ddd;padding:0.5em;"><code>/v1/audio/transcriptions</code> on port 8000</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Whisper</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Python library; <a target="_blank" href="https://github.com/speaches-ai/speaches">Speaches</a> adds a server</td>
 </tr>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/NVIDIA-NeMo/Speech">NeMo Speech</a> 3.0.0</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Parakeet, Canary, Nemotron</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/NVIDIA-NeMo/Speech">NeMo Speech</a></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Parakeet, Nemotron</td>
   <td style="border:1px solid #ddd;padding:0.5em;">Python; NVIDIA NIM containers for HTTP</td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> 1.13.8</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Whisper, Parakeet, Moonshine, SenseVoice</td>
+  <td style="border:1px solid #ddd;padding:0.5em;"><a target="_blank" href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a></td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Whisper, Parakeet, Moonshine</td>
   <td style="border:1px solid #ddd;padding:0.5em;">On-device: Android, iOS, Raspberry Pi</td>
 </tr>
 </tbody>
 </table>
+</div>
 
-One thing bit me while testing: a fresh `pip install faster-whisper` now pulls PyAV 19, which removed an argument faster-whisper 1.2.1 still passes, so every transcription fails with `TypeError: open() got an unexpected keyword argument 'metadata_errors'`. The fix is merged upstream but unreleased. Until then, install with `pip install faster-whisper "av<19"`.
+For Cohere Transcribe 2 on vLLM, use the {{< link href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm" >}}vLLM version of the model{{< /link >}}, which lists the right Docker image. And if faster-whisper fails with `unexpected keyword argument 'metadata_errors'`, install it with `pip install faster-whisper "av<19"`. A newer PyAV release breaks it, and we still hit this error on a fresh install.
 
 ## Self-host Whisper and reach it from anywhere
 
@@ -300,11 +336,16 @@ with open("jfk.wav", "rb") as f:
 
 {{< image "best_open_source_self_hosted_speech_to_text_models/stt_endpoint_through_pinggy.webp" "Sequence diagram: an OpenAI SDK client sends POST /v1/audio/transcriptions with a bearer key to a Pinggy URL, Pinggy forwards it through the SSH tunnel to whisper-server on port 8080, the JSON transcript comes back, and a request without the key is blocked at Pinggy" >}}
 
-whisper-server ignores the `model` field, so any value works, and its README warns against running it with admin privileges. Free tunnels close after 60 minutes and get a new URL on restart; a Pro token keeps one URL. On an NVIDIA box, swap whisper-server for vLLM serving Qwen3-ASR or Cohere Transcribe and keep the client as is. For the other half of a voice loop, see our {{< link href="/blog/best_open_source_self_hosted_text_to_speech_models/" >}}self-hosted text-to-speech guide{{< /link >}}.
+whisper-server ignores the `model` field, so any value works, and its README warns against running it with admin privileges. Free tunnels close after 60 minutes and get a new URL on restart; a Pro token keeps one URL. On an NVIDIA box, swap whisper-server for vLLM serving Cohere Transcribe 2 and keep the client as is. For the other half of a voice loop, see our {{< link href="/blog/best_open_source_self_hosted_text_to_speech_models/" >}}self-hosted text-to-speech guide{{< /link >}}.
 
 ## How to choose
 
+<div style="overflow-x:auto;">
 <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<colgroup>
+  <col style="width:50%;">
+  <col style="width:50%;">
+</colgroup>
 <thead>
 <tr>
   <th style="border:1px solid #ddd;padding:0.5em;text-align:left;background:#f5f7fa;color:#333;font-weight:bold;">Your need</th>
@@ -313,27 +354,35 @@ whisper-server ignores the `model` field, so any value works, and its README war
 </thead>
 <tbody>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;">Best accuracy, commercial use</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Qwen3-ASR-1.7B</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Best accuracy, including long recordings</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Cohere Transcribe 2</td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;">Long English recordings</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Cohere Transcribe, with a VAD in front</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Transcripts on a laptop</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Cohere Transcribe 2 Nano</td>
 </tr>
 <tr style="background:#f9fbfd;">
-  <td style="border:1px solid #ddd;padding:0.5em;">Bulk transcription on NVIDIA GPUs</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Parakeet TDT 0.6B v3, or Granite Speech 5.0 TurboCTC for English</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Following instructions about style, names and jargon</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">SOV-Transcribe-1, or Nemotron 3.5 Transcribe for more languages</td>
+</tr>
+<tr>
+  <td style="border:1px solid #ddd;padding:0.5em;">Chinese dialects</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Qwen3-ASR-1.7B</td>
+</tr>
+<tr style="background:#f9fbfd;">
+  <td style="border:1px solid #ddd;padding:0.5em;">Large archives in European languages</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Parakeet TDT 0.6B v3</td>
 </tr>
 <tr>
   <td style="border:1px solid #ddd;padding:0.5em;">Many languages</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">Voxtral Small, or Omnilingual ASR beyond 100 languages</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Whisper large-v3, or Omnilingual ASR beyond 99 languages</td>
 </tr>
 <tr style="background:#f9fbfd;">
   <td style="border:1px solid #ddd;padding:0.5em;">Meetings with speaker labels</td>
-  <td style="border:1px solid #ddd;padding:0.5em;">VibeVoice-ASR</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">MOSS-Transcribe-Diarize</td>
 </tr>
 <tr>
-  <td style="border:1px solid #ddd;padding:0.5em;">Voice agents</td>
+  <td style="border:1px solid #ddd;padding:0.5em;">Voice agents and live captions</td>
   <td style="border:1px solid #ddd;padding:0.5em;">Nemotron 3.5 ASR Streaming or Voxtral Mini 4B Realtime</td>
 </tr>
 <tr style="background:#f9fbfd;">
@@ -342,7 +391,8 @@ whisper-server ignores the `model` field, so any value works, and its README war
 </tr>
 </tbody>
 </table>
+</div>
 
 ## Conclusion
 
-Before you commit to a model, run 50 clips of your own audio through two candidates on the same runtime and compute WER yourself. The leaderboards disagree, and the benchmark-fitting study shows why your audio is the only test set that settles it.
+Cohere Transcribe 2 is the best place to start for most people, and Whisper large-v3-turbo is the easy choice when you need another language or don't have a GPU. Before you settle on one, run a few of your own recordings through two models and compare the transcripts. Accents, background noise and jargon vary a lot accross recordings, and no leaderboard can test yours.
