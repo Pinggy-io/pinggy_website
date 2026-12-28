@@ -34,7 +34,7 @@ Adaptability matters most during uncertainty. Demand spikes, customer behavior s
 
 ## Remote and hybrid work have changed business requirements
 
-Hybrid work turned flexibility into a hard requirement. Employees work from offices, homes, client sites, and other countries, so systems have to let teams reach information and collaborate securely regardless of where they happen to be.
+Hybrid work turned flexibility into a hard requirement. Employees work from offices, homes, client sites, and other countries, so systems have to let teams reach information and collaborate securely regardless of their {{< link href="https://wework.co.in/blogs/types-of-work-environments/" >}}work setting{{< /link >}}.
 
 Cloud platforms did most of the heavy lifting here. Rather than keeping everything on office machines or an internal server, companies put documents, customer records, project management, and communication where any authorized person can get at them.
 

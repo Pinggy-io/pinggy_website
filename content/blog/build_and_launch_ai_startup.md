@@ -102,7 +102,7 @@ You'll also want to write blog posts and articles related to your product and se
 
 For all of this you can use writing tools, content generation tools, and logo and image creation platforms. You can even build a custom website with a website builder.
 
-Once the website is ready and the branding is done, you're all set to launch your startup.
+Once the website is ready and the branding is done, you're all set to launch your startup. If you plan to sell into Asia, it's worth sorting out the legal entity before launch day too; {{< link href="https://hong-kong.msadvisory.com/services/company-registration/" >}}incorporating in Hong Kong{{< /link >}} is a common route for founders who want a regional base with a straightforward tax system.
 
 ## Final thoughts
 
