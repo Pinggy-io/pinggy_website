@@ -128,7 +128,7 @@ Resilience rarely shows up on a growth dashboard. But a business that avoids a w
 
 Skilled people expect modern tools. Clunky systems, slow laptops and constant workarounds frustrate good employees and make roles harder to fill. Cloud-based collaboration, secure remote access and well-built internal tools let teams work from different locations, bring in specialists from anywhere and get new hires up to speed quickly.
 
-This matters for growth because talent is often the real constraint. A business that can hire beyond its local area, and keeps good people because their tools work, has a wider path to expansion.
+This matters for growth because talent is often the real constraint. A business that can hire beyond its local area, and keeps good people because their tools work, has a wider path to expansion. When those specialists are based in other countries, providers such as {{< link href="https://remotepeople.com/solutions/hire-contractors/" >}}Remote People{{< /link >}} can handle the contracts and payments so bringing them on stays simple.
 
 ### 7. New products launch in weeks instead of months
 
