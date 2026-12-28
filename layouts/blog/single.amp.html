@@ -1,5 +1,5 @@
 {{ define "main" }}
-<h1 class="blogtitle">{{.Title}}</h1>
+<h1 class="blogtitle">{{ replace (.Title | htmlEscape) "_" "_<wbr>" | safeHTML }}</h1>
 
 <div class="blogbody">
   {{ if ne .Lastmod .Date }}
