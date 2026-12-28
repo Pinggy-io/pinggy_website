@@ -9,7 +9,7 @@
       {{ if not $eyebrow }}{{ $eyebrow = (.Section | title) }}{{ end }}
       <div class="bp-eyebrow">{{ $eyebrow }}</div>
 
-      <h1 class="bp-title">{{ .Title }}</h1>
+      <h1 class="bp-title">{{/* <wbr> lets long error codes such as ERR_SSL_PROTOCOL_ERROR wrap on phones */}}{{ replace (.Title | htmlEscape) "_" "_<wbr>" | safeHTML }}</h1>
 
       <div class="bp-meta">
         <span class="bp-mi">
