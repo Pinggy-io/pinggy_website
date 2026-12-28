@@ -14,9 +14,7 @@ outputs:
 
 {{< image "how_to_fix_err_ssl_protocol_error/how_to_fix_err_ssl_protocol_error_banner.webp" "How to Fix ERR_SSL_PROTOCOL_ERROR, next to the real Chrome error page that says This site can't provide a secure connection" >}}
 
-Before any `https://` page loads, your browser and the website agree on how to encrypt the connection. It takes a few milliseconds and you never notice it, until it fails and Chrome shows "This site can't provide a secure connection" with the code `ERR_SSL_PROTOCOL_ERROR`.
-
-The code means the browser asked for encryption and got an answer it couldn't understand. The usual reason is a server, or your own app on localhost, that replied with plain HTTP on an address that should use HTTPS. We broke a few test servers on purpose to see which faults really cause this error. Some of the popular fixes turned out to belong to other errors.
+Before any `https://` page loads, your browser and the server spend a few milliseconds agreeing on how to encrypt the connection. You never notice that exchange until it fails, and then Chrome shows "This site can't provide a secure connection" with `ERR_SSL_PROTOCOL_ERROR` at the bottom of the page. In plain words, the browser asked for encryption and got back something that was not a handshake, which usually means a server - or your own app on localhost - answered with plain HTTP on an address that should have been speaking HTTPS. We broke a few test servers on purpose to see which faults really cause this error, and some of the popular fixes people recommend turned out to belong to other errors.
 
 {{% tldr %}}
 
@@ -30,73 +28,67 @@ The code means the browser asked for encryption and got an answer it couldn't un
 
 ## What the error means
 
-An `https://` connection starts with a handshake. The browser says hello, the server answers with its certificate, and from then on everything is encrypted. The encryption itself is called TLS, and SSL is its old name that stayed in the error codes.
-
-If the first answer isn't part of a handshake, Chrome stops and shows this page:
+An `https://` connection starts with a handshake: the browser says hello, the server answers with its certificate, and everything after that is encrypted. The encryption protocol is called TLS, while SSL is its older name and the one that stuck in browser error codes. When the first reply from the server isn't part of a handshake, Chrome stops before rendering anything and shows this page:
 
 {{< image "how_to_fix_err_ssl_protocol_error/err_ssl_protocol_error_in_chrome.webp" "Chrome error page that says This site can't provide a secure connection, shop.example.com sent an invalid response, ERR_SSL_PROTOCOL_ERROR" >}}
 
 *The error in Chrome. We caused it with a test web server that had SSL turned off on its HTTPS port.*
 
-The useful part is "sent an invalid response". Something did answer, so the site isn't offline and your internet works. It just didn't answer with encryption.
+The useful part is "sent an invalid response". Something did answer, so the site isn't offline and your internet connection works; it just answered with something other than encryption.
 
 {{< image "how_to_fix_err_ssl_protocol_error/how_err_ssl_protocol_error_happens.webp" "Diagram titled What causes ERR_SSL_PROTOCOL_ERROR: in a working handshake the browser asks for encryption and the server sends its certificate, and in a broken one the server answers with a plain HTTP page, so Chrome shows the error" >}}
 
-It's also a general code. Chrome has seperate codes for an expired certificate, an old TLS version and many other faults, and {{< link href="https://chromium.googlesource.com/chromium/src/+/main/net/ssl/openssl_ssl_util.cc" >}}falls back to this one{{< /link >}} when nothing else fits.
-
-Edge, Brave and Opera are built on the same engine as Chrome, so they show the same code. Firefox calls the same fault `SSL_ERROR_RX_RECORD_TOO_LONG`, and Safari only says that it can't establish a secure connection to the server.
+`ERR_SSL_PROTOCOL_ERROR` is also a catch-all. Chrome has seperate codes for an expired certificate, an old TLS version and plenty of other faults, and it falls back to this one when none of the specific codes fits, as you can see in Chromium's {{< link href="https://chromium.googlesource.com/chromium/src/+/main/net/ssl/openssl_ssl_util.cc" >}}SSL error mapping{{< /link >}}. Edge, Brave and Opera run on the same engine and show the same code; Firefox calls the same fault `SSL_ERROR_RX_RECORD_TOO_LONG`, and Safari only says it can't establish a secure connection to the server.
 
 ## Find out who has to fix it
 
-One quick test saves a lot of time here. Turn off Wi-Fi on your phone and open the same address over mobile data.
+One quick test saves a lot of time here, and it takes less than a minute: turn off Wi-Fi on your phone and open the same address over mobile data.
 
-- **It fails on the phone too.** The website has the problem. If it isn't yours, all you can do is tell the owner and try again later.
-- **It works on the phone.** The problem is on your computer or your network, and the next section is for you.
-- **The address starts with `localhost`.** Skip the phone, because this is about [your own app](#fix-it-on-localhost).
+- If it fails on the phone too, the problem is on the website's side. When the site isn't yours, the only thing you can do is tell the owner and try again later.
+- If it works on the phone, the fault is somewhere on your computer or your network, and the checklist in the next section covers that.
+- If the address starts with `localhost`, skip the phone test because the problem is on your own machine and belongs in [the localhost section](#fix-it-on-localhost).
 
 {{< image "how_to_fix_err_ssl_protocol_error/who_has_to_fix_err_ssl_protocol_error.webp" "Diagram titled Who has to fix ERR_SSL_PROTOCOL_ERROR: open the site on a phone over mobile data. If it fails there too the website owner has to fix it, and if it works check the VPN, Wi-Fi login and antivirus on your computer" >}}
 
 ## Fix it as a visitor
 
-When a site works on your phone but not on your computer, something between the two is answering in place of the site. Try these in order and reload the page after each one:
+When a site loads on your phone but fails in Chrome on your computer, something between the two is answering in place of the site, which is why the page says "sent an invalid response". Work through these in order and reload the page after each one:
 
-1. **Check the address.** For a router, printer or NAS in your home, such as `https://192.168.1.1`, try `http://` instead. Many of these admin pages have no HTTPS at all. Don't do this on a public website where you type a password.
-2. **Turn off your VPN or proxy.** All your traffic goes through it, so one bad setting there breaks sites that are fine.
-3. **Sign in to the Wi-Fi.** Hotels and airports block websites until you accept their terms. Open {{< link href="http://neverssl.com" >}}neverssl.com{{< /link >}}, a page that never uses HTTPS, and the sign-in page should show up.
-4. **Pause HTTPS scanning in your antivirus.** Some antivirus programs open encrypted traffic to check it, and can break it on the way. If pausing it helps, add the site to the exceptions and turn the scanning back on.
-5. **Open the site in an incognito window.** Extensions are off there by default. If the site works, turn your extensions off one by one until you find the cause.
-6. **Update your browser.** In Chrome, open `chrome://settings/help` and restart when it's done.
+1. Check the address. For a router, printer or NAS in your home, such as `https://192.168.1.1`, try `http://` instead, because many of these admin pages have no HTTPS at all. Don't do this on a public website where you type a password.
+2. Turn off your VPN or proxy. All of your traffic goes through it, so one bad setting there breaks websites that are otherwise fine.
+3. Sign in to the Wi-Fi. Hotels and airports block websites until you accept their terms. Open {{< link href="http://neverssl.com" >}}neverssl.com{{< /link >}}, a page that never uses HTTPS, and the sign-in page should show up.
+4. Pause HTTPS scanning in your antivirus. Some antivirus programs open encrypted traffic to check it and break the connection on the way. If pausing it helps, add the site to the exceptions and turn the scanning back on.
+5. Open the site in an incognito window. Extensions are off there by default, so if the site works, turn your extensions off one by one until you find the cause.
+6. Update your browser. In Chrome, open `chrome://settings/help` and restart when it's done.
 
-If every HTTPS site fails and not only one, start with the VPN and the antivirus, since they touch all of your traffic.
+If every HTTPS site fails and not only one, our first suspect is the VPN or the antivirus, since they touch all of your traffic.
 
 ### Popular fixes that belong to other errors
 
-You'll often read that you should correct the clock, turn off QUIC or allow old TLS versions. Those problems are real, but Chrome reports them under different codes:
+You'll often read that you should correct the clock, turn off QUIC or allow old TLS versions. Those problems are real, but Chrome reports them under different codes, so none of them fixes this one:
 
-- **A wrong clock** makes a good certificate look expired, and Chrome has {{< link href="https://chromium.googlesource.com/chromium/src/+/main/net/base/net_error_list.h" >}}its own code{{< /link >}} for that, `ERR_CERT_DATE_INVALID`.
-- **A QUIC problem** shows up as [`ERR_QUIC_PROTOCOL_ERROR`](/blog/what_is_err_quic_protocol_error_and_how_to_fix_it/).
-- **An old TLS version** gave us [`ERR_SSL_VERSION_OR_CIPHER_MISMATCH`](/blog/err_ssl_version_or_cipher_mismatch/) when we opened a test site that only has TLS 1.0. Turning old versions back on makes your browser less safe, so leave them off.
+- A wrong clock makes a good certificate look expired, and Chrome has {{< link href="https://chromium.googlesource.com/chromium/src/+/main/net/base/net_error_list.h" >}}its own code{{< /link >}} for that, `ERR_CERT_DATE_INVALID`.
+- A QUIC problem shows up as [`ERR_QUIC_PROTOCOL_ERROR`](/blog/what_is_err_quic_protocol_error_and_how_to_fix_it/).
+- An old TLS version gave us [`ERR_SSL_VERSION_OR_CIPHER_MISMATCH`](/blog/err_ssl_version_or_cipher_mismatch/) when we opened a test site that only has TLS 1.0. Turning old versions back on makes your browser less safe, so leave them off.
 
 ## Fix it on localhost
 
-On localhost the cause is nearly always simple: the dev server uses plain HTTP, and something opened it with `https://`. We ran a small app on port 3000 to check. `http://localhost:3000` worked, and `https://localhost:3000` gave the error.
+On localhost the cause is nearly always simple: the dev server uses plain HTTP and something opened it with `https://`. We ran a small app on port 3000 to check. `http://localhost:3000` worked, and `https://localhost:3000` gave the error, so the useful question is where the `https://` came from:
 
-So the question is where the `https://` comes from:
-
-- **You typed it or copied it.** Change it to `http://localhost:3000`, with your own port.
-- **Your code calls it.** The page loads, but the console shows `Failed to load resource: net::ERR_SSL_PROTOCOL_ERROR`. Look for a URL like `https://localhost:5000/api` and change it to `http://`. For WebSockets, change `wss://` to `ws://`.
-- **The app redirects you.** Settings like `config.force_ssl` in Rails or `UseHttpsRedirection` in ASP.NET Core send every visit to HTTPS. Turn them off in development.
-- **The browser remembers an old redirect.** Try an incognito window. If the app opens there, clear the site data for localhost.
+- You typed it or copied it. Change it to `http://localhost:3000`, with your own port.
+- Your code calls it. The page loads, but the console shows `Failed to load resource: net::ERR_SSL_PROTOCOL_ERROR`. Look for a URL like `https://localhost:5000/api` and change it to `http://`. For WebSockets, change `wss://` to `ws://`.
+- The app redirects you. Settings like `config.force_ssl` in Rails or `UseHttpsRedirection` in ASP.NET Core send every visit to HTTPS, so turn them off in development.
+- The browser remembers an old redirect. Try an incognito window; if the app opens there, clear the site data for localhost.
 
 Older guides also tell you to delete localhost at `chrome://net-internals/#hsts`. You can skip that in a current browser, because Chrome {{< link href="https://textslashplain.com/2022/05/16/unexpectedly-https/" >}}ignores this setting for localhost{{< /link >}} since version 132.
 
 ### If your local app needs HTTPS
 
-Some things only work over HTTPS, such as webhooks, many login providers, or the camera when you test on your phone. There are two ways to get it.
+Some features only work over HTTPS, such as webhooks, many login providers, or the camera when you test on your phone. There are two ways to get it on localhost.
 
-You can turn it on in the dev server. {{< link href="https://nextjs.org/docs/app/api-reference/cli/next" >}}Next.js{{< /link >}} has `next dev --experimental-https`, and {{< link href="https://vite.dev/config/server-options" >}}Vite{{< /link >}} has the `@vitejs/plugin-basic-ssl` plugin. Both create the certificate on your computer. That's fine for your own browser, but your phone or a webhook service won't trust it.
+You can turn it on in the dev server: the {{< link href="https://nextjs.org/docs/app/api-reference/cli/next" >}}Next.js CLI reference{{< /link >}} notes the `next dev --experimental-https` flag, and the {{< link href="https://vite.dev/config/server-options" >}}Vite server options{{< /link >}} page notes the `@vitejs/plugin-basic-ssl` plugin for a basic setup. Both create the certificate on your computer, which is fine for your own browser, but your phone or a webhook service won't trust a self-signed certificate.
 
-Or you can leave the app as it is and put a tunnel in front. [Pinggy](https://pinggy.io/) gives you a public HTTPS address with a certificate that every browser trusts, and sends the visitors to your app over plain HTTP. For an app on port 3000, run:
+Or you can leave the app as it is and put a tunnel in front of it. [Pinggy](https://pinggy.io/) gives you a public HTTPS address with a certificate that every browser trusts and forwards visitors to your app over plain HTTP. For an app on port 3000, run:
 
 ```bash
 ssh -p 443 -R0:localhost:3000 free.pinggy.io
@@ -116,11 +108,11 @@ Start by asking port 443 for a page without encryption, using your own domain:
 curl -I http://example.com:443
 ```
 
-A healthy HTTPS port refuses this. nginx answers `400 Bad Request`, and other servers may just close the connection. If you get a normal `200 OK` or a redirect, port 443 is speaking plain HTTP and you've found the fault.
+A healthy HTTPS port refuses this request. nginx answers `400 Bad Request`, and other servers may just close the connection. If you get a normal `200 OK` or a redirect, port 443 is speaking plain HTTP and you've found the fault.
 
 ### SSL is off on port 443
 
-In nginx, the word `ssl` is easy to miss in the {{< link href="https://nginx.org/en/docs/http/configuring_https_servers.html" >}}listen line{{< /link >}}. Without it, nginx sends plain HTTP even when the certificate lines are there, and `nginx -t` won't warn you. Our broken config passed that test.
+In nginx the word `ssl` is easy to miss in the {{< link href="https://nginx.org/en/docs/http/configuring_https_servers.html" >}}listen line{{< /link >}}. Without it, nginx sends plain HTTP even when the certificate lines are there, and `nginx -t` won't warn you; our broken config passed that test.
 
 ```nginx
 server {
@@ -131,25 +123,23 @@ server {
 }
 ```
 
-In {{< link href="https://httpd.apache.org/docs/2.4/ssl/ssl_howto.html" >}}Apache{{< /link >}}, the line to look for is `SSLEngine on` inside `<VirtualHost *:443>`. We left it out on a test server and Chrome showed `ERR_SSL_PROTOCOL_ERROR`. With the line back in, the error was gone.
-
-Reload the server after the change and run the `curl` command again. It should stop answering with `200 OK`.
+In {{< link href="https://httpd.apache.org/docs/2.4/ssl/ssl_howto.html" >}}Apache{{< /link >}}, the line to look for is `SSLEngine on` inside `<VirtualHost *:443>`. We left it out on a test server and Chrome showed `ERR_SSL_PROTOCOL_ERROR`; with the line back in, the error was gone. Reload the server after either change and run the `curl` command again. It should stop answering with `200 OK`.
 
 ### Port 443 is connected to port 80
 
-This one is common with Docker. `docker run -p 443:80` looks right, but it connects your HTTPS port to the plain HTTP port of the container. Map 443 to a port where the container really uses HTTPS, or put a reverse proxy such as Caddy in front to do the encryption.
+This one is common with Docker. `docker run -p 443:80` looks right, but it connects your HTTPS port to the plain HTTP port inside the container. Map 443 to a port where the container really uses HTTPS, or put a reverse proxy such as Caddy in front to do the encryption.
 
 Kubernetes has the same trap: a service with `port: 443` and `targetPort: 80` {{< link href="https://serverfault.com/questions/997435/err-ssl-protocol-error-on-otherwise-working-kubernetes-ingress-service" >}}gives this exact error{{< /link >}}. Load balancers can do it too, so check which port your HTTPS listener sends traffic to.
 
 ### The server has no certificate for that name
 
-Sometimes SSL is on, but the server doesn't know the name you opened. This command shows it:
+Sometimes SSL is on, but the server doesn't know the name you opened. This command shows what the server does:
 
 ```bash
 openssl s_client -connect example.com:443 -servername example.com
 ```
 
-Look for `tlsv1 alert internal error` in the output. It means the server understood the handshake and then gave up, and Chrome shows the same error page for it. Caddy does this when you {{< link href="https://caddy.community/t/ssl-error-internal-error-alert/16899" >}}open it by IP address{{< /link >}} or with a domain that isn't in its config. Add the name to the config and make sure its DNS record points to your server, so that it can recieve a certificate.
+Look for `tlsv1 alert internal error` in the output. It means the server understood the handshake and then gave up, and Chrome shows the same error page for it. Caddy does this when you {{< link href="https://caddy.community/t/ssl-error-internal-error-alert/16899" >}}open it by IP address{{< /link >}} or with a domain that isn't in its config. Add the name to the config and make sure its DNS record points to your server, so it can recieve a certificate.
 
 ### The server software is very old
 
@@ -170,4 +160,4 @@ Chrome uses nearly the same page for several faults, so read the code at the bot
 
 ## Conclusion
 
-`ERR_SSL_PROTOCOL_ERROR` means the browser asked for encryption and something answered without it. Test the site on mobile data first, because that tells you whether to look at your computer or at the server. If the server is yours, port 443 is the first place to check.
+`ERR_SSL_PROTOCOL_ERROR` means the browser asked for encryption and something answered without it. Test the site over mobile data first, because that tells you whether to look at your computer or at the server, and if the server is yours, port 443 is the first place to check. You can reproduce the failure on your own machine in two commands: start a plain HTTP server with `python3 -m http.server 3000` and open `https://localhost:3000` in Chrome. The page you get is the same one shown above.
