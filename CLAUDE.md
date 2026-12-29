@@ -64,6 +64,11 @@ Key conventions:
 - Don't add documentation or planning files unless asked.
 - **Last-updated dates**: when updating a blog post or any page, set `lastmod` (and any matching `dateModified` in JSON-LD / schema blocks) to **one day before today's date**, not today. Keep the existing time and timezone offset.
 
+### Git
+
+- **Never push.** Pushing stays with the user. Ask first, every time.
+- **No AI attribution in commits.** Do not list Claude or any other AI agent as an author or co-author. No `Co-Authored-By` trailer for an AI, no AI name in the author or committer fields, and no "Generated with" line in commit messages or pull request descriptions. The git user is the only author.
+
 ### Skills
 
 Project skills live in `.claude/skills/`. Invoke one with `/<skill-name>`, or follow its `SKILL.md` directly when a request matches its description.
