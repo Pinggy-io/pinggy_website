@@ -272,9 +272,11 @@ A Pro plan with 3 seats allows 75 devices and 75 open shells, with at most 10 on
 
 Anyone signed in to your Pinggy account can open a shell on your devices, change their files, and download them. Turn on 2-factor authentication for your account.
 
-## Pinggy Devices and remote management
+## Pinggy Devices and the old Remote Management
 
-[Remote management](/docs/remote_devices/) is an older feature. It runs `pinggy --remote-management <API_KEY>` and lets the dashboard create and stop tunnels on that machine. Pinggy Devices covers that and adds the terminal, machine metrics, saved configs, and the activity log. The 2 features use different credentials and can run on the same machine.
+The **Remote Management** page in the Pinggy app connects your computer to Pinggy Devices. The [old version of Remote Management](/docs/remote_devices/) is a separate feature and is deprecated. It runs `pinggy --remote-management <API_KEY>` and only lets the dashboard control the tunnels on that machine.
+
+Pinggy Devices does that too, and adds the terminal, file management, machine metrics, saved configs, and the activity log. The 2 features use different credentials and can run on the same machine.
 
 ## Troubleshooting
 
