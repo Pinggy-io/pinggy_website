@@ -2,7 +2,7 @@
 title: "Pinggy Devices - remote terminal, files, and tunnels for your machines"
 description: "Connect a machine to the Pinggy dashboard with 1 install command. Open a terminal, manage, download, and upload its files, see its CPU and memory, and start or stop its tunnels from your browser. Works behind NAT and firewalls."
 date: 2026-11-01T12:00:00+05:30
-lastmod: 2026-12-07T12:00:00+05:30
+lastmod: 2026-12-28T12:00:00+05:30
 draft: false
 ---
 
@@ -36,18 +36,11 @@ irm https://pinggy.io/install.ps1 | iex
 {{% /tab %}}
 {{< /tabs >}}
 
-The command does 2 things:
+The command installs or updates the Pinggy CLI (no `sudo` or administrator rights needed) and signs the machine in.
 
-1. **It installs the Pinggy CLI, or updates it.** It needs no `sudo` or administrator rights.
-   - macOS and Linux: the binary goes to `~/.pinggy/bin/pinggy`, with a link in `~/.local/bin`. When `~/.local/bin` is not on your `PATH`, the script adds 1 line to your shell's rc file.
-   - Windows: the binary goes to `%LOCALAPPDATA%\Pinggy\bin\pinggy.exe`, and that folder is added to your user `PATH`.
-2. **It signs the machine in.** It runs `pinggy device login -b`, which asks for your email, prints a **Device Code**, and sends you a 6-digit code and an **Approve sign-in** button:
-   - Type the code in the terminal, or click the button in the email.
-   - If you click the button, approve only when the page shows the same Device Code the terminal printed. A different code means someone else started that sign-in.
-   - If your account has 2-factor authentication on, the CLI also asks for your authenticator code.
-   - An email with no Pinggy account gets a new free account.
+Enter your email, then type the 6-digit code you receive or click **Approve sign-in** in the email. Approve only if the page shows the same **Device Code** as your terminal. If you use 2-factor authentication, enter your authenticator code too. If you don't have a Pinggy account, a free one is created.
 
-When the sign-in finishes, the CLI prints a link and a QR code to the device's page in the dashboard, and the commands that manage the device. Then it starts the agent in the background and exits. The agent stays connected after you close the terminal. The device is named after the machine's hostname.
+You then get a link and a QR code to the device's page in the dashboard. The device is named after the machine's hostname and stays connected after you close the terminal.
 
 > The Linux binaries need glibc, as on Debian, Ubuntu, and Fedora. On Alpine and other musl-based systems, install with `npm install -g pinggy` instead.
 
