@@ -35,7 +35,7 @@ Here is how ngrok and the ten alternatives compare. Prices are for a single user
 
 | Tool | Install needed | Cheapest paid plan | UDP | Custom domains |
 |---|---|---|---|---|
-| <a href="https://ngrok.com/" target="_blank">Ngrok</a> | Agent (SSH needs an account and key) | $10/month, $8 billed yearly | No | Pay-as-you-go only, apex needs the right DNS provider |
+| <a href="https://ngrok.com/" target="_blank">Ngrok</a> | Agent (SSH needs an account and key) | $10/month, $8 billed yearly | No | Pay-as-you-go only, no native apex domain support |
 | <a href="https://pinggy.io/" target="_blank">Pinggy</a> | None | $3/month, $2.50 billed yearly | Yes | Yes, including apex |
 | <a href="https://try.cloudflare.com/" target="_blank">Cloudflare Quick Tunnels</a> | `cloudflared` | Free (named tunnels too) | No | Named tunnels only |
 | <a href="https://tailscale.com/kb/1223/funnel" target="_blank">Tailscale Funnel</a> | Tailscale client | $8/seat/month (Personal plan is free) | No | No (`ts.net` names) |
@@ -122,7 +122,7 @@ Signing up isn't required for the free plan. Tunnels last 60 minutes and include
 <tr>
     <td style="border:1px solid #ddd;padding:0.45em;">Custom domains</td>
     <td style="border:1px solid #ddd;padding:0.45em;">Subdomains and apex domains on Pro</td>
-    <td style="border:1px solid #ddd;padding:0.45em;">Pay-as-you-go only, charged per active hour, apex only with ALIAS, ANAME or CNAME flattening</td>
+    <td style="border:1px solid #ddd;padding:0.45em;">Pay-as-you-go only, charged per active hour, no native apex domain support</td>
 </tr>
 <tr style="background:#f9fbfd;">
     <td style="border:1px solid #ddd;padding:0.45em;">Start without sign-up</td>

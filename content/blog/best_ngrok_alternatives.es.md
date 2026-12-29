@@ -39,7 +39,7 @@ Así se comparan ngrok y las diez alternativas. Los precios son para un solo usu
 
 | Herramienta | Qué hay que instalar | Plan de pago más barato | UDP | Dominios propios |
 |---|---|---|---|---|
-| <a href="https://ngrok.com/" target="_blank">Ngrok</a> | Agente (SSH necesita cuenta y clave) | $10/mes, $8 con pago anual | No | Solo Pay-as-you-go, el dominio raíz depende de tu proveedor de DNS |
+| <a href="https://ngrok.com/" target="_blank">Ngrok</a> | Agente (SSH necesita cuenta y clave) | $10/mes, $8 con pago anual | No | Solo Pay-as-you-go, sin soporte nativo de dominio raíz |
 | <a href="https://pinggy.io/" target="_blank">Pinggy</a> | Nada | $3/mes, $2.50 con pago anual | Sí | Sí, también el dominio raíz |
 | <a href="https://try.cloudflare.com/" target="_blank">Cloudflare Quick Tunnels</a> | `cloudflared` | Gratis (también los túneles con nombre) | No | Solo túneles con nombre |
 | <a href="https://tailscale.com/kb/1223/funnel" target="_blank">Tailscale Funnel</a> | Cliente de Tailscale | $8 por usuario al mes (el plan Personal es gratis) | No | No (nombres `ts.net`) |
@@ -126,7 +126,7 @@ No hace falta registrarse para el plan gratuito. Los túneles duran 60 minutos e
 <tr>
     <td style="border:1px solid #ddd;padding:0.45em;">Dominios propios</td>
     <td style="border:1px solid #ddd;padding:0.45em;">Subdominios y dominios raíz en Pro</td>
-    <td style="border:1px solid #ddd;padding:0.45em;">Solo Pay-as-you-go, con cobro por hora activa, dominio raíz solo con ALIAS, ANAME o CNAME aplanado</td>
+    <td style="border:1px solid #ddd;padding:0.45em;">Solo Pay-as-you-go, con cobro por hora activa, sin soporte nativo de dominio raíz</td>
 </tr>
 <tr style="background:#f9fbfd;">
     <td style="border:1px solid #ddd;padding:0.45em;">Empezar sin registrarse</td>
