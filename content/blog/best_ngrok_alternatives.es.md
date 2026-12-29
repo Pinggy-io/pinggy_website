@@ -18,24 +18,24 @@ outputs:
 
 {{< image "best_ngrok_alternatives/img1.webp" "Ilustración de alternativas a ngrok con los logos de ngrok, Pinggy, localtunnel, zrok y LocalXpose" >}}
 
-Tarde o temprano, algo que corre en tu localhost necesita una URL pública. Puede que Stripe tenga que enviar un webhook a tu aplicación, que un cliente quiera ver una demo, que tus amigos quieran entrar en tu servidor de juego o que tu agente de programación necesite un endpoint real para hacer pruebas. Un túnel te da esa URL en segundos, y no tienes que tocar el router ni el cortafuegos.
+Tarde o temprano, un servicio que corre en tu portátil necesita una URL pública. Stripe tiene que entregar un webhook a tu aplicación, un cliente pide una demo en directo, tus amigos quieren entrar en un servidor de juego que alojas tú, o un agente de programación necesita un endpoint real al que llamar durante las pruebas. Un túnel te da esa URL en segundos, sin tocar el router ni el cortafuegos.
 
-{{< link href="https://ngrok.com" >}}Ngrok{{< /link >}} es el túnel más conocido, pero para mucha gente no es la mejor opción. El plan gratuito se queda en 1GB al mes y muestra a tus visitantes una página de aviso. El plan de pago más barato detiene tus endpoints cuando se agota el crédito mensual, y no hay UDP para servidores de juego. Por suerte, hoy hay muchas alternativas buenas. Algunas son más baratas, otras transportan UDP y otras las puedes ejecutar en tu propio servidor.
+{{< link href="https://ngrok.com" >}}Ngrok{{< /link >}} es el nombre al que acude la mayoría de los desarrolladores primero, pero no es la mejor opción para todos. En el plan gratuito tienes 1GB al mes y tus visitantes ven una página de aviso. El plan de pago más barato corta tus endpoints cuando se agota el crédito mensual, y no ofrece UDP para servidores de juego. La buena noticia es que hay muchas alternativas sólidas: algunas más baratas, otras que transportan UDP y otras que puedes alojar en tu propio servidor.
 
-Hemos comparado diez alternativas a ngrok por instalación, precio y lo que pueden transportar, además de cinco herramientas open source que puedes alojar tú mismo. Comprobamos cada precio y cada límite en la web de cada herramienta.
+Hemos comparado diez alternativas a ngrok por instalación, precio y el tráfico que pueden transportar, además de cinco herramientas open source que puedes ejecutar tú mismo. Cada precio y cada límite de abajo se comprobó en la web oficial de cada herramienta.
 
 {{% tldr %}}
 
 1. **Las 10 alternativas:** <a href="https://pinggy.io" target="_blank">Pinggy</a>, <a href="https://try.cloudflare.com/" target="_blank">Cloudflare Quick Tunnels</a>, <a href="https://tailscale.com/" target="_blank">Tailscale</a>, <a href="https://zrok.io/" target="_blank">zrok</a>, <a href="https://theboroer.github.io/localtunnel-www/" target="_blank">Localtunnel</a>, <a href="https://localxpose.io/" target="_blank">LocalXpose</a>, <a href="https://playit.gg/" target="_blank">Playit.gg</a>, <a href="https://localhost.run/" target="_blank">localhost.run</a>, <a href="https://inlets.dev/" target="_blank">Inlets</a> y <a href="https://www.localcan.com/" target="_blank">LocalCan</a>.
 2. **Qué alternativa a ngrok elegir:** Pinggy es la opción de pago más sencilla y barata de las diez, sin nada que instalar, con ancho de banda ilimitado y túneles UDP. Cloudflare Quick Tunnels son gratis y no necesitan cuenta. Playit.gg está hecho para servidores de juego.
 3. **Opciones open source:** <a href="https://github.com/fatedier/frp" target="_blank">frp</a>, <a href="https://github.com/antoniomika/sish" target="_blank">sish</a>, <a href="https://github.com/jpillora/chisel" target="_blank">chisel</a>, <a href="https://github.com/fosrl/pangolin" target="_blank">Pangolin</a> y <a href="https://github.com/openziti/ziti" target="_blank">OpenZiti</a>, si prefieres tener tu propio servidor.
-4. **Agentes de IA:** Pinggy, ngrok y Cloudflare tienen Agent Skills y servidores MCP. De los tres, solo el servidor MCP de Pinggy puede abrir y cerrar un túnel por sí mismo.
+4. **Agentes de IA:** Pinggy, ngrok y Cloudflare incluyen Agent Skills y servidores MCP. De los tres, solo el servidor MCP de Pinggy puede abrir y cerrar un túnel por sí mismo.
 
 {{% /tldr %}}
 
 ## Alternativas a Ngrok de un vistazo
 
-Abajo tienes una comparación rápida de ngrok y las diez alternativas. Los precios son para un usuario, y los planes gratuitos se explican en la sección de cada herramienta.
+Así se comparan ngrok y las diez alternativas. Los precios son para un solo usuario, y la sección de cada herramienta explica su plan gratuito.
 
 | Herramienta | Qué hay que instalar | Plan de pago más barato | UDP | Dominios propios |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Abajo tienes una comparación rápida de ngrok y las diez alternativas. Los prec
 
 ## Qué herramienta encaja con tu caso
 
-Cada una de estas herramientas está pensada para un trabajo distinto. Abajo tienes algunos casos comunes y las herramientas que probaríamos primero.
+Estas herramientas están pensadas para trabajos distintos. Aquí tienes algunas tareas comunes y la herramienta que probaríamos primero.
 
 | Lo que quieres hacer | Prueba primero | También sirve |
 |---|---|---|
@@ -69,19 +69,19 @@ Antes de ver las alternativas, veamos qué ofrece hoy ngrok.
 
 ## Resumen de Ngrok
 
-Ngrok es una buena herramienta, y para equipos grandes hace muchas cosas. Puedes inspeccionar y repetir peticiones, comprobar las firmas de los webhooks, añadir reglas de tráfico, pedir a los visitantes que inicien sesión con OAuth, OIDC, SAML o JWT, repartir el tráfico entre muchos servidores y usarlo dentro de Kubernetes. Si pasas tráfico de producción por ngrok, todo esto es la razón principal para quedarte.
+Ngrok es una herramienta sólida, y en equipos grandes hace muchas cosas. Puedes inspeccionar y repetir peticiones, comprobar las firmas de los webhooks, añadir reglas de tráfico, pedir a los visitantes que inicien sesión con OAuth, OIDC, SAML o JWT, repartir el tráfico entre muchos servidores y usarlo dentro de Kubernetes. Si pasas tráfico de producción por ngrok, todo eso es la razón principal para quedarte.
 
-Pero para un desarrollador que trabaja solo, los límites aparecen pronto. Necesitas una cuenta y el agente de ngrok, o una clave SSH subida a tu cuenta si quieres usar SSH sin más. No hay UDP, los dominios raíz solo funcionan con algunos proveedores de DNS, y los visitantes del plan gratuito ven una página de aviso antes de tu aplicación.
+Para un desarrollador que trabaja solo, en cambio, los límites aparecen pronto. Necesitas una cuenta y el agente de ngrok, o una clave SSH subida a tu cuenta si quieres usar SSH sin más. No hay UDP, los dominios raíz solo funcionan con algunos proveedores de DNS, y los visitantes del plan gratuito ven una página de aviso antes de tu aplicación.
 
 {{< image "best_ngrok_alternatives/ngrok_pricing.webp" "Página de precios de Ngrok con los planes Free, Hobbyist y Pay-as-you-go" >}}
 
 *Captura: ngrok.com/pricing.*
 
-El plan **Free** te da 1GB de datos y 20k peticiones al mes, además de un pequeño crédito único que no puedes gastar en datos. **Hobbyist** cuesta $10 al mes, o $8 con pago anual, con 5GB. Si usas más, se descuenta de un crédito mensual, y cuando se acaba, tus endpoints dejan de funcionar hasta el siguiente ciclo de facturación. **Pay-as-you-go** cuesta $20 al mes y añade dominios propios y comodín. Pero también cobra por horas los endpoints y los dominios propios, así que la factura final es más difícil de prever.
+El plan **Free** incluye 1GB de datos y 20k peticiones al mes, además de un pequeño crédito único que no sirve para datos. **Hobbyist** cuesta $10 al mes, o $8 con pago anual, y trae 5GB. El uso extra sale de un crédito mensual; cuando se agota, tus endpoints dejan de funcionar hasta el siguiente ciclo de facturación. **Pay-as-you-go** cuesta $20 al mes y desbloquea dominios propios y comodín. También cobra por horas los endpoints y los dominios propios, así que la factura final es más difícil de prever.
 
 ## 1. Pinggy
 
-[Pinggy](https://pinggy.io) es la forma más sencilla de compartir algo desde tu localhost. No instalas nada: un solo comando SSH da acceso a tu aplicación a cualquiera, sin configurar la nube, abrir puertos, tocar el DNS ni usar una VPN. Por ejemplo, para compartir una app de React que corre en `localhost:3000`:
+[Pinggy](https://pinggy.io) es el camino más corto de un puerto local a una URL pública. No hay nada que instalar: un solo comando SSH expone tu aplicación sin configurar la nube, abrir puertos, tocar el DNS ni usar una VPN. Para compartir una app de React en `localhost:3000`, por ejemplo:
 
 <h3 class="h5">Ejecuta este comando para iniciar un túnel:</h3>
 
@@ -91,11 +91,11 @@ El plan **Free** te da 1GB de datos y 20k peticiones al mes, además de un peque
 
 {{< video poster="/assets/tunnelvideothumb.webp" src="/assets/pinggy_demo.webm" >}}
 
-Pinggy se diferencia de ngrok en tres cosas que importan a casi todo el mundo. Primero, el ancho de banda es **ilimitado**, así que puedes compartir archivos grandes o emitir vídeo sin un tope mensual. Segundo, los **dominios raíz** funcionan con cualquier proveedor de DNS, así que el propio `example.com` puede apuntar a un túnel con registros A y AAAA normales. Tercero, Pinggy tiene **túneles UDP** para servidores de juego, DNS y WireGuard. Estos necesitan el CLI de Pinggy, que todavía está en beta, porque SSH no puede transportar UDP.
+Tres diferencias con ngrok importan a casi todo el mundo. El ancho de banda es **ilimitado**, así que las descargas grandes y el vídeo en streaming no chocan con un tope mensual. Los **dominios raíz** funcionan con cualquier proveedor de DNS, así que el propio `example.com` puede apuntar a un túnel con registros A y AAAA normales. Y Pinggy admite **túneles UDP** para servidores de juego, DNS y WireGuard; estos necesitan el CLI de Pinggy, que todavía está en beta, porque SSH no puede transportar UDP.
 
-No necesitas registrarte para el plan gratuito. Los túneles duran 60 minutos, y tienes túneles HTTP, TCP, TLS y UDP, datos ilimitados y un depurador web donde puedes inspeccionar y repetir peticiones. El terminal también muestra un código QR, así que puedes abrir la URL en el móvil al momento. Los visitantes desde un navegador ven una página de aviso una sola vez en los túneles gratuitos, pero los clientes de API y `curl` pasan directamente. Puedes proteger un túnel con contraseña, con una clave bearer o con una lista de IP permitidas, y hay SDK para Node.js y Python si quieres iniciar túneles desde tu código.
+No hace falta registrarse para el plan gratuito. Los túneles duran 60 minutos e incluyen HTTP, TCP, TLS y UDP, datos ilimitados y un depurador web para inspeccionar y repetir peticiones. El terminal imprime un código QR para que puedas abrir la URL en el móvil al momento. Los visitantes desde un navegador ven una página de aviso una sola vez en los túneles gratuitos; los clientes de API y `curl` pasan directamente. Puedes proteger un túnel con contraseña, con una clave bearer o con una lista de IP permitidas, y hay SDK de Node.js y Python para iniciar túneles desde tu código.
 
-**Pro** cuesta $3 al mes, o $2.50 con pago anual, y puedes probarlo gratis durante 7 días. Añade subdominios persistentes, dominios propios y comodín, puertos TCP y UDP fijos, equipos y <a href="/remote-terminal/">terminales remotos</a> para hasta 25 dispositivos, y quita la página de aviso. Pinggy no tiene OAuth para visitantes ni balanceo de carga global, así que si necesitas eso, ngrok es mejor opción.
+**Pro** cuesta $3 al mes, o $2.50 con pago anual, y tiene 7 días de prueba gratis. Desbloquea subdominios persistentes, dominios propios y comodín, puertos TCP y UDP fijos, equipos y <a href="/remote-terminal/">terminales remotos</a> para hasta 25 dispositivos, y elimina la página de aviso. Pinggy no ofrece OAuth para visitantes ni balanceo de carga global, así que si eso es un requisito, ngrok es mejor opción.
 
 ### Comparativa entre Ngrok y Pinggy
 
@@ -150,63 +150,63 @@ La fila del dominio raíz necesita una pequeña explicación. Un registro CNAME 
 
 ## 2. Cloudflare Quick Tunnels
 
-{{< link href="https://try.cloudflare.com/" >}}Cloudflare Quick Tunnels{{< /link >}} son la forma gratuita de conseguir una URL HTTPS sin ninguna cuenta. Si quieres enseñar una demo rápida y no te importa instalar un pequeño programa, son una gran opción. Instala el daemon `cloudflared` y ejecuta:
+{{< link href="https://try.cloudflare.com/" >}}Cloudflare Quick Tunnels{{< /link >}} te dan una URL HTTPS gratis, sin ninguna cuenta. Si necesitas enseñar una demo rápida y no te importa instalar un binario pequeño, son una gran opción. Instala el daemon `cloudflared` y ejecuta:
 
 ```bash
 cloudflared tunnel --url http://localhost:8080
 ```
 
-Obtienes una URL aleatoria en `trycloudflare.com`. No necesitas cuenta de Cloudflare, ni dominio, ni registro DNS, y tu tráfico pasa por la protección DDoS de Cloudflare. Si paras el comando, la URL desaparece. Tambien puedes poner una comprobación por correo delante de la URL con `--allowed-mail alice@example.com`, o `'*@example.com'` para toda una empresa, para que solo la abran las personas con esas direcciones. Esto necesita `cloudflared` 2026.9.2 o posterior. Si ya tienes `cf`, la nueva herramienta de línea de comandos de Cloudflare, `cf tunnels quick-start http://localhost:8080` hace lo mismo, y no tienes que iniciar sesión para usarlo.
+Obtienes una URL aleatoria en `trycloudflare.com`. No necesitas cuenta de Cloudflare, ni dominio, ni registro DNS, y la protección DDoS de Cloudflare se sitúa delante del tráfico. Cuando paras el comando, la URL desaparece. Tambien puedes poner una comprobación por correo delante con `--allowed-mail alice@example.com`, o `'*@example.com'` para toda una empresa, para que solo entren las personas con esas direcciones. Esa opción necesita `cloudflared` 2026.9.2 o posterior. Si usas la nueva herramienta de línea de comandos `cf` de Cloudflare, `cf tunnels quick-start http://localhost:8080` hace lo mismo sin iniciar sesión.
 
 {{< image "best_ngrok_alternatives/cloudflaretunnel.webp" "Página try.cloudflare.com de Cloudflare Quick Tunnels" >}}
 
-Para una URL fija en tu propio dominio necesitas un túnel con nombre, que forma parte de {{< link href="https://developers.cloudflare.com/tunnel/" >}}Cloudflare Tunnel{{< /link >}}. Los túneles con nombre también son gratis, pero necesitas una cuenta de Cloudflare y tu dominio tiene que usar el DNS de Cloudflare.
+Para una URL estable en tu propio dominio necesitas un túnel con nombre, que forma parte de {{< link href="https://developers.cloudflare.com/tunnel/" >}}Cloudflare Tunnel{{< /link >}}. Los túneles con nombre también son gratis, pero necesitan una cuenta de Cloudflare y un dominio en el DNS de Cloudflare.
 
-Los quick tunnels tienen algunos límites que conviene conocer. La URL cambia cada vez que reinicias, así que la configuración de tus webhooks se rompe con cada reinicio. La {{< link href="https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/" >}}documentación de Quick Tunnels{{< /link >}} también indica un tope de peticiones simultáneas, que no hay Server-Sent Events y que no hay garantía de disponibilidad. Además, un quick tunnel solo te da una URL HTTPS. Para TCP necesitas un túnel con nombre, y la otra persona también tiene que ejecutar `cloudflared`. UDP necesita las herramientas de red privada de Cloudflare y su cliente en el otro lado. Las subidas tienen un límite de 100MB por petición en el plan gratuito.
+Hay algunos límites que conviene conocer. La URL cambia cada vez que reinicias, así que la configuración de tus webhooks se rompe en cada reinicio. La {{< link href="https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/" >}}documentación de Quick Tunnels{{< /link >}} también menciona un tope de peticiones simultáneas, que no hay Server-Sent Events y que no hay garantía de disponibilidad. Además, un quick tunnel solo ofrece una URL HTTPS. TCP necesita un túnel con nombre, y la otra persona también tiene que ejecutar `cloudflared`. UDP necesita las herramientas de red privada de Cloudflare y su cliente en el otro extremo. Las subidas en el plan gratuito tienen un límite de 100MB por petición.
 
 ## 3. Tailscale
 
-{{< link href="https://tailscale.com/" >}}Tailscale{{< /link >}} es una red privada para tus propios dispositivos, basada en WireGuard, más que un servicio de túneles. Si quieres acceder a tu servidor de casa, a una Raspberry Pi o al portátil del trabajo desde cualquier sitio, y solo tú y tu equipo debéis poder entrar, Tailscale es excelente. Los dispositivos se conectan directamente cuando pueden, y pasan por los relays de Tailscale cuando no.
+{{< link href="https://tailscale.com/" >}}Tailscale{{< /link >}} es una red privada basada en WireGuard para tus propios dispositivos, más que un servicio de túneles. Si quieres llegar a un servidor de casa, a una Raspberry Pi o al portátil del trabajo desde cualquier sitio y solo tú y tu equipo debéis poder entrar, es excelente. Los dispositivos se conectan directamente cuando pueden y pasan por los relays de Tailscale cuando no.
 
 {{< image "best_ngrok_alternatives/tailscale.webp" "Diagrama de Tailscale con usuarios y dispositivos en seis ciudades de EE. UU. conectados en una tailnet" >}}
 
-Se convierte en una alternativa a ngrok con **Tailscale Funnel**, que permite a cualquiera en internet llegar a un servicio de uno de tus dispositivos. Los visitantes no necesitan nada, pero el equipo que sirve tu aplicación tiene que unirse a tu red de Tailscale y ejecutar el cliente. Funnel sigue en beta. Solo funciona en tres puertos fijos y solo con nombres `ts.net`, así que no puedes usar tu propio dominio, y no transporta UDP.
+Con **Tailscale Funnel** también sirve como alternativa a ngrok: cualquiera en internet puede llegar a un servicio de uno de tus dispositivos. Los visitantes no necesitan instalar nada, pero el equipo que sirve tu aplicación tiene que unirse a tu tailnet y ejecutar el cliente de Tailscale. Funnel sigue en beta, solo admite tres puertos fijos y nombres `ts.net`, así que no puedes traer tu propio dominio, y no transporta UDP.
 
-El plan gratuito **Personal** cubre hasta 6 usuarios. **Standard** cuesta $8 por usuario al mes y **Premium** $18, y pagas cada plaza que compras, aunque nadie la use.
+El plan gratuito **Personal** permite hasta 6 usuarios. **Standard** cuesta $8 por usuario al mes y **Premium** $18; pagas todas las plazas que compras, se usen o no.
 
 ## 4. zrok
 
-{{< link href="https://zrok.io/" >}}zrok{{< /link >}} es una herramienta open source para compartir, construida sobre OpenZiti, una red zero trust. Encaja bien con equipos a los que les importa la seguridad zero trust, o que quieren alojarlo todo ellos mismos. Puedes compartir una aplicación web de forma pública, o de forma privada para que solo otro usuario de zrok pueda llegar a ella. Puedes usar el servicio alojado de NetFoundry o ejecutar zrok en tu propio servidor.
+{{< link href="https://zrok.io/" >}}zrok{{< /link >}} es una herramienta open source para compartir, construida sobre OpenZiti, una red zero trust. Encaja con equipos a los que les importa la seguridad zero trust o que quieren alojar todo el servicio ellos mismos. Puedes publicar una aplicación web de forma pública o compartirla en privado para que solo otro usuario de zrok pueda conectar. Puedes usar el servicio alojado de NetFoundry o ejecutar zrok en tu propio servidor.
 
 {{< image "best_ngrok_alternatives/zrok_2026.webp" "Página de inicio de zrok.io con los comandos zrok2 invite, enable y share" >}}
 
 *Captura: zrok.io.*
 
-La versión 2 cambió mucho, así que los tutoriales antiguos ya no funcionan. El programa ahora se llama `zrok2`, y los nombres reservados funcionan de otra forma. Los shares públicos son solo para tráfico web. Los shares TCP y UDP son privados, así que el otro lado también tiene que ejecutar `zrok2`.
+La versión 2 cambió mucho, así que los tutoriales antiguos ya no sirven. El programa ahora se llama `zrok2`, y los nombres reservados funcionan de otra forma. Los shares públicos solo llevan tráfico web. Los shares TCP y UDP son privados, lo que significa que el otro lado también tiene que ejecutar `zrok2`.
 
-El plan gratuito alojado te da 5GB al día y muestra a los visitantes una página de aviso hasta que añades una tarjeta de crédito. Los planes comerciales se gestionan con NetFoundry. El servicio alojado pasó por una larga racha de errores 500, y el {{< link href="https://openziti.discourse.group/t/6122" >}}hilo del foro sobre ellos{{< /link >}} sigue abierto, pero su {{< link href="https://status.zrok.io/" >}}página de estado{{< /link >}} indica que todo vuelve a funcionar. Si lo alojas tú, estos problemas no te afectan, pero la instalación da más trabajo que un túnel gestionado.
+El plan gratuito alojado te da 5GB al día y muestra a los visitantes una página de aviso hasta que añades una tarjeta de crédito. Los planes comerciales se gestionan con NetFoundry. El servicio alojado pasó por una larga racha de errores 500, y el {{< link href="https://openziti.discourse.group/t/6122" >}}hilo del foro sobre ellos{{< /link >}} sigue abierto, pero su {{< link href="https://status.zrok.io/" >}}página de estado{{< /link >}} indica ahora que todo vuelve a funcionar. Autoalojarlo evita estos problemas, pero da más trabajo que un túnel gestionado.
 
 ## 5. Localtunnel
 
-{{< link href="https://theboroer.github.io/localtunnel-www/" >}}Localtunnel{{< /link >}} es un paquete npm gratuito que te da una URL HTTPS aleatoria en `loca.lt`. Es práctico para una prueba rapida desde un proyecto Node.js, y también puedes usarlo como librería en tu código. No hay cuenta ni plan de pago.
+{{< link href="https://theboroer.github.io/localtunnel-www/" >}}Localtunnel{{< /link >}} es un paquete npm gratuito que te da una URL HTTPS aleatoria en `loca.lt`. Es práctico para pruebas rapida desde un proyecto Node.js, y también puedes usarlo como librería en tu código. No hay cuenta ni plan de pago.
 
 {{< image "best_ngrok_alternatives/localtunnel_2026.webp" "Página de inicio de Localtunnel con la instalación por npm y el inicio rápido lt --port" >}}
 
 *Captura: theboroer.github.io/localtunnel-www.*
 
-Sigue siendo muy popular, y en npm se descarga casi tanto como el paquete oficial de ngrok. Pero ya no se mantiene. La ultima versión tiene ya varios años, y los cambios más recientes en GitHub solo tocan el README. Hay muchas incidencias abiertas, entre ellas avisos de caídas, y sigue dependiendo de una versión antigua de `axios` con fallos de seguridad conocidos. Los visitantes desde un navegador también ven una página que pide una contraseña del túnel, que es tu IP pública. Úsalo para pruebas rápidas, no para nada que tenga que seguir funcionando. Solo hace HTTP(S), sin TCP ni dominios propios.
+Sigue siendo muy popular; sus descargas en npm están casi a la par del paquete de ngrok. Pero ya no se mantiene. La ultima versión tiene ya varios años, y los cambios recientes en GitHub solo tocan el README. Hay muchas incidencias abiertas, entre ellas avisos de caídas, y sigue dependiendo de una versión antigua de `axios` con fallos de seguridad conocidos. Los visitantes desde un navegador también ven una página que pide una contraseña del túnel, que es tu IP pública. Úsalo para pruebas rápidas, no para nada que tenga que seguir funcionando. Solo hace HTTP(S), sin TCP ni dominios propios.
 
 ## 6. LocalXpose
 
-{{< link href="https://localxpose.io/" >}}LocalXpose{{< /link >}} es una de las herramientas más completas de la lista. Es una buena opción si prefieres una app de escritorio al terminal, o si necesitas TCP y UDP en la misma herramienta. Admite túneles HTTP(S), TCP, TLS y UDP, tiene un servidor de archivos integrado y registros de peticiones que puedes repetir, y funciona en Windows, macOS, Linux, FreeBSD y Docker.
+{{< link href="https://localxpose.io/" >}}LocalXpose{{< /link >}} es una de las opciones más completas de la lista. Elígelo si prefieres una app de escritorio al terminal o necesitas TCP y UDP en la misma herramienta. Admite túneles HTTP(S), TCP, TLS y UDP, incluye un servidor de archivos y registros de peticiones con repetición, y funciona en Windows, macOS, Linux, FreeBSD y Docker.
 
 {{< image "best_ngrok_alternatives/localxpose.webp" "Diagrama de LocalXpose con un túnel seguro hacia varios servicios" >}}
 
-Todos los planes, incluido el gratuito, tienen el servidor de archivos, la edición de cabeceras, la protección con contraseña y con clave, el límite de peticiones y las listas de IP permitidas. Pero el plan gratuito es pequeño: dos túneles HTTP(S), con límites de tiempo y una página de aviso. **PRO** cuesta $8 al mes con pago anual, y te da 10 túneles, TCP, TLS y UDP, y dominios propios y comodín. Siempre necesitas instalar su cliente, y no hay OAuth para visitantes.
+Todos los planes, incluido el gratuito, incluyen el servidor de archivos, la edición de cabeceras, la protección con contraseña y con clave, el límite de peticiones y las listas de IP permitidas. El plan gratuito es pequeño, eso sí: dos túneles HTTP(S) con límites de tiempo y una página de aviso. **PRO** cuesta $8 al mes con pago anual y añade 10 túneles, TCP, TLS y UDP, y dominios propios y comodín. Su cliente es siempre obligatorio, y no hay OAuth para visitantes.
 
 ## 7. Playit.gg
 
-{{< link href="https://playit.gg/" >}}Playit.gg{{< /link >}} está hecho para servidores de juego. Si quieres montar un servidor de Minecraft, Palworld, Terraria o Valheim para tus amigos sin abrir puertos en el router, es una de las formas más fáciles de hacerlo. Su agente es open source, funciona en Windows, Linux, macOS y Docker, y ahora incluye una app de escritorio sencilla. También deja entrar a los jugadores de Minecraft Bedrock a través de Geyser.
+{{< link href="https://playit.gg/" >}}Playit.gg{{< /link >}} está hecho para servidores de juego. Para montar Minecraft, Palworld, Terraria o Valheim para tus amigos sin abrir puertos en el router, es una de las opciones más fáciles. Su agente es open source, funciona en Windows, Linux, macOS y Docker, y ahora incluye una app de escritorio sencilla. También deja entrar a los jugadores de Minecraft Bedrock a través de Geyser.
 
 {{< image "best_ngrok_alternatives/playit_gg_home.webp" "Página de inicio de Playit.gg con el titular Your server. Your friends. y botones para empezar gratis o descargar playit" >}}
 
@@ -216,7 +216,7 @@ El plan gratuito sirve para la mayoría de los juegos y te da 4 puertos TCP y 4 
 
 ## 8. localhost.run
 
-{{< link href="https://localhost.run/" >}}localhost.run{{< /link >}} es la otra opción solo con SSH. Igual que con Pinggy, no instalas nada:
+{{< link href="https://localhost.run/" >}}localhost.run{{< /link >}} es la otra opción solo con SSH. Igual que Pinggy, no necesita nada instalado:
 
 ```bash
 ssh -R 80:localhost:8080 localhost.run
@@ -224,33 +224,33 @@ ssh -R 80:localhost:8080 localhost.run
 
 {{< image "best_ngrok_alternatives/localhost_run_home.webp" "Página de inicio de localhost.run con su comando ssh -R y un ejemplo de la salida en el terminal" >}}
 
-Es deliberadamente mínimo, sin inspección de peticiones, contraseñas ni gestión de túneles. Los usuarios gratuitos reciben un dominio que cambia de vez en cuando, para evitar el phishing, y comparten el ancho de banda con otros usuarios gratuitos. Si añades tu clave SSH, el dominio gratuito dura más. El {{< link href="https://localhost.run/docs/custom-domains/" >}}plan Custom Domain{{< /link >}} cuesta $9 al mes con pago anual. Te da tu propio dominio o un subdominio fijo en `lhr.rocks`, ancho de banda prioritario, subdominios comodín, TLS passthrough, TCP sobre TLS y hasta 5 túneles a la vez.
+Se queda en lo mínimo: sin inspección de peticiones, contraseñas ni gestión de túneles. Los usuarios gratuitos reciben un dominio que cambia de vez en cuando para evitar el phishing, y comparten ancho de banda con otros usuarios gratuitos. Añadir tu clave SSH hace que el dominio gratuito dure más. El {{< link href="https://localhost.run/docs/custom-domains/" >}}plan Custom Domain{{< /link >}} cuesta $9 al mes con pago anual y te da tu propio dominio o un subdominio fijo en `lhr.rocks`, ancho de banda prioritario, subdominios comodín, TLS passthrough, TCP sobre TLS y hasta 5 túneles a la vez.
 
 ## 9. Inlets
 
-{{< link href="https://inlets.dev/" >}}Inlets{{< /link >}} es un túnel de pago para equipos que quieren control total. Ejecutas tú el servidor de salida, o usas Inlets Cloud, que viene incluido con la suscripción. Encaja bien si usas Kubernetes, o si quieres tener un homelab o un servicio privado en internet de forma permanente. Transporta HTTP(S), WebSockets, gRPC y TCP, y también UDP.
+{{< link href="https://inlets.dev/" >}}Inlets{{< /link >}} es un túnel de pago para equipos que quieren control total. Ejecutas tú el servidor de salida o usas Inlets Cloud, que viene incluido con la suscripción. Encaja con usuarios de Kubernetes y con cualquiera que quiera tener un homelab o un servicio privado en internet de forma permanente. Transporta HTTP(S), WebSockets, gRPC, TCP y UDP.
 
 {{< image "best_ngrok_alternatives/inlets_home.webp" "Página de inicio de Inlets con un terminal que muestra cómo crear un servidor de salida y conectar una app local" >}}
 
 *Captura: inlets.dev.*
 
-Se integra bien con Kubernetes a través de inlets-operator, exporta métricas de Prometheus y puede pedir a los visitantes que inicien sesión con OAuth en los túneles HTTP. No hay plan gratuito. **Personal** cuesta $25 al mes, para una persona y uso no comercial. **Commercial** empieza en $50 al mes por 2 túneles, y **Uplink**, para proveedores de servicios, empieza en $250 al mes. Consulta los {{< link href="https://inlets.dev/pricing/" >}}precios de inlets.dev{{< /link >}}.
+El soporte de Kubernetes llega a través del inlets-operator, exporta métricas de Prometheus y puede pedir a los visitantes que inicien sesión con OAuth en los túneles HTTP. No hay plan gratuito. **Personal** cuesta $25 al mes, para una persona y uso no comercial. **Commercial** empieza en $50 al mes por 2 túneles, y **Uplink**, para proveedores de servicios, empieza en $250 al mes. Consulta los {{< link href="https://inlets.dev/pricing/" >}}precios de inlets.dev{{< /link >}}.
 
 ## 10. LocalCan
 
-{{< link href="https://www.localcan.com/" >}}LocalCan{{< /link >}} es una app de escritorio para macOS y Windows, con un CLI para Linux y servidores. Te da URLs públicas y también dominios `.local` con HTTPS en tu propia red. Así que si quieres probar una web en el móvil o la tablet por Wi-Fi, o necesitas una URL fija para un callback de OAuth, es muy práctica.
+{{< link href="https://www.localcan.com/" >}}LocalCan{{< /link >}} es una app de escritorio para macOS y Windows, más un CLI para Linux y servidores. Te da URLs públicas y también dominios `.local` con HTTPS en tu propia red. Así que viene muy bien para probar una web en el móvil o la tablet por Wi-Fi, o para tener una URL fija en un callback de OAuth.
 
 {{< image "best_ngrok_alternatives/localcan_plans.webp" "Página de precios de LocalCan con los planes Free, Solo, Pro y Teams, con pago anual" >}}
 
 *Captura: precios de localcan.com con pago anual seleccionado.*
 
-El plan gratuito te da 1 URL pública cuando te registras, con sesiones de 60 minutos, 1GB al mes y dominios `.local` ilimitados. **Solo** cuesta $10 al mes o $96 al año, para 1 dispositivo, 5 URLs y 2 dominios propios. **Pro** cuesta $16 al mes o $144 al año, para 2 dispositivos. **Teams** cuesta $15 por usuario, con un mínimo de 3, y también hay una licencia Lifetime de pago único de $99 como oferta limitada. No hay forma de iniciar un túnel solo con SSH.
+El plan gratuito te da 1 URL pública tras registrarte, sesiones de 60 minutos, 1GB al mes y dominios `.local` ilimitados. **Solo** cuesta $10 al mes o $96 al año, para 1 dispositivo, 5 URLs y 2 dominios propios. **Pro** cuesta $16 al mes o $144 al año, para 2 dispositivos. **Teams** cuesta $15 por usuario con un mínimo de 3 plazas, y hay una licencia Lifetime de pago único de $99 como oferta limitada. No puedes iniciar un túnel solo con SSH.
 
 ## Soporte para agentes de IA
 
-Los agentes de programación como Claude Code, Cursor y Codex también necesitan a menudo una URL pública, por ejemplo para probar un webhook o enseñarte una vista previa. Cualquier agente que pueda usar un terminal puede ejecutar un comando de túnel. Pero algunas herramientas ahora ayudan a los agentes de dos formas. Una **Agent Skill** es un conjunto de instrucciones que enseña al agente a usar la herramienta. Un **servidor MCP** deja que el agente controle la herramienta directamente, mediante llamadas a herramientas.
+Los agentes de programación como Claude Code, Cursor y Codex también necesitan a menudo una URL pública, por ejemplo para probar un webhook o enseñarte una vista previa. Cualquier agente con acceso a un terminal puede ejecutar un comando de túnel. Algunas herramientas ahora ayudan a los agentes de dos formas separadas. Una **Agent Skill** es un conjunto de instrucciones que enseña al agente a usar la herramienta. Un **servidor MCP** deja que el agente controle la herramienta directamente mediante llamadas a herramientas.
 
-**Pinggy** tiene las dos. La skill enseña a un agente los comandos, los tipos de túnel y los SDK de Pinggy (`npx skills add https://pinggy.io`). El servidor MCP permite que Claude Code, Claude Desktop, Cursor, VS Code y Windsurf inicien, inspeccionen y detengan túneles por sí mismos. El servidor MCP todavía es temprano y experimental. Tienes la configuración en nuestra [guía de agentes de IA](/docs/ai_agents/).
+**Pinggy** ofrece las dos. La skill enseña a un agente los comandos, los tipos de túnel y los SDK de Pinggy (`npx skills add https://pinggy.io`). El servidor MCP permite que Claude Code, Claude Desktop, Cursor, VS Code y Windsurf inicien, inspeccionen y detengan túneles por sí mismos. El servidor MCP todavía es temprano y experimental; tienes la configuración en nuestra [guía de agentes de IA](/docs/ai_agents/).
 
 **Ngrok** también tiene las dos. Sus {{< link href="https://github.com/ngrok/skills" >}}skills{{< /link >}} enseñan a un agente a compartir localhost, proteger un endpoint, recibir webhooks y ejecutar un gateway MCP. El {{< link href="https://ngrok.com/blog/mcp" >}}servidor MCP{{< /link >}} alojado funciona en todos los planes, incluido el gratuito. Puede reservar dominios, crear cloud endpoints y políticas, y buscar en la documentación. Pero sigue sin poder iniciar un túnel, así que el agente de ngrok tiene que ejecutarse en tu equipo. El servidor MCP de Pinggy abre y cierra el túnel por sí mismo.
 
@@ -260,17 +260,17 @@ Las demás tienen menos. **Tailscale** tiene una skill temprana con material de 
 
 ## Herramientas nuevas que merece la pena seguir
 
-Hay algunas herramientas de túneles más nuevas que también merecen un vistazo.
+Hay varias herramientas de túneles más nuevas que también merecen un vistazo.
 
-{{< link href="https://localtonet.com/" >}}Localtonet{{< /link >}} cobra por túnel, por horas, desde un saldo de prepago. Sale por unos $2 al mes por túnel, con ancho de banda ilimitado, dominios propios, puertos fijos y SSO. El plan gratuito te da 1 túnel de cualquier tipo y 1GB al mes. Los túneles HTTP no tienen límite de tiempo, pero los túneles TCP, UDP y TLS se detienen a los 30 minutos. Admite UDP, y puedes abrir túneles HTTP y TCP con SSH sin instalar nada.
+{{< link href="https://localtonet.com/" >}}Localtonet{{< /link >}} cobra por túnel por horas desde un saldo de prepago. Sale por unos $2 al mes por túnel, con ancho de banda ilimitado, dominios propios, puertos fijos y SSO. El plan gratuito te da 1 túnel de cualquier tipo y 1GB al mes. Los túneles HTTP no tienen límite de tiempo, pero los túneles TCP, UDP y TLS se detienen a los 30 minutos. Admite UDP, y los túneles HTTP y TCP se pueden abrir con SSH sin instalar nada.
 
-{{< link href="https://instatunnel.my/" >}}InstaTunnel{{< /link >}} tiene un plan gratuito generoso: 3 túneles, sesiones de 24 horas y subdominios propios, dentro de 2GB al mes. Pro cuesta $5 al mes por 10 túneles y 25GB, y añade protección con contraseña, dominios propios y túneles para servidores MCP, en beta. Business cuesta $15 al mes y se contrata a través de su equipo.
+{{< link href="https://instatunnel.my/" >}}InstaTunnel{{< /link >}} tiene un plan gratuito generoso: 3 túneles, sesiones de 24 horas y subdominios propios dentro de 2GB al mes. Pro cuesta $5 al mes por 10 túneles y 25GB, y añade protección con contraseña, dominios propios y túneles para servidores MCP, en beta. Business cuesta $15 al mes y se contrata a través de su equipo.
 
 {{< link href="https://21tunnel.com/" >}}21tunnel{{< /link >}} está pensado para agentes de programación con IA. Da a cada agente su propia clave de API, y puedes revocarlas todas a la vez. Antes tenía planes de pago, pero ahora todo es gratis, incluidos los túneles y el ancho de banda ilimitados, los dominios propios y el inicio de sesión con Google para visitantes. Los visitantes desde un navegador ven una página de aviso una sola vez.
 
-{{< link href="https://tunnelto.dev/" >}}Tunnelto{{< /link >}} empezó como un túnel open source en Rust que podías alojar tú mismo, y su {{< link href="https://github.com/agrinman/tunnelto" >}}repositorio original{{< /link >}} sigue siendo popular en GitHub. Ese repositorio se ha reducido a un README que dice que el código está retirado, así que ya no hay servidor que alojar. Lo que queda es el servicio alojado, rehecho con un nuevo CLI `tunn`, URLs en `tunn.dev`, un inspector de peticiones local, una Agent Skill y un servidor MCP. El servidor MCP puede instalar el CLI y abrir el túnel para tu agente. El plan gratuito es solo una prueba de 10 minutos, y Pro Teams cuesta $4 por usuario al mes, con hasta 5 túneles activos por usuario.
+{{< link href="https://tunnelto.dev/" >}}Tunnelto{{< /link >}} empezó como un túnel open source en Rust que podías alojar tú mismo, y su {{< link href="https://github.com/agrinman/tunnelto" >}}repositorio original{{< /link >}} sigue siendo popular en GitHub. Ese repositorio se ha quedado en un README que dice que el código está retirado, así que ya no hay servidor que alojar. Lo que queda es el servicio alojado, rehecho con un nuevo CLI `tunn`, URLs en `tunn.dev`, un inspector de peticiones local, una Agent Skill y un servidor MCP. El servidor MCP puede instalar el CLI y abrir el túnel para tu agente. El plan gratuito es solo una prueba de 10 minutos, y Pro Teams cuesta $4 por usuario al mes, con hasta 5 túneles activos por usuario.
 
-{{< link href="https://runkiri.com/share/" >}}Kiri{{< /link >}} no es una herramienta de túneles, pero trae uno integrado. Es un runtime de contenedores escrito en Rust, pensado como alternativa a Docker Desktop. `kiri share 3000` te da una URL HTTPS en `runkiri.cloud` con una lista de peticiones en directo, despues de iniciar sesión con GitHub. La función de compartir sigue en beta.
+{{< link href="https://runkiri.com/share/" >}}Kiri{{< /link >}} no es una herramienta de túneles, pero trae uno integrado. Es un runtime de contenedores escrito en Rust, pensado como alternativa a Docker Desktop. `kiri share 3000` te da una URL HTTPS en `runkiri.cloud` con una lista de peticiones en directo despues de iniciar sesión con GitHub. La función de compartir sigue en beta.
 
 ## Las 5 mejores alternativas open source a Ngrok
 
@@ -278,17 +278,17 @@ Si prefieres ejecutar el servidor tú mismo, estas cinco herramientas open sourc
 
 ## 1. frp (Fast Reverse Proxy)
 
-{{< link href="https://github.com/fatedier/frp" >}}frp{{< /link >}} es, con diferencia, la herramienta más popular de este artículo en GitHub, y se mantiene activamente, con versiones nuevas cada poco tiempo. Es una buena opción si quieres una sola herramienta para todo. Transporta TCP, UDP, HTTP y HTTPS, sobre QUIC, KCP o WebSocket si lo necesitas, con dominios propios, autenticación por token, cifrado, compresión y balanceo de carga. A cambio, tienes que configurar y mantener tú la parte del servidor.
+{{< link href="https://github.com/fatedier/frp" >}}frp{{< /link >}} es, con diferencia, el proyecto de GitHub más popular de este artículo, y se mantiene activamente con versiones frecuentes. Encaja si quieres una sola herramienta para todo. Transporta TCP, UDP, HTTP y HTTPS, sobre QUIC, KCP o WebSocket si hace falta, con dominios propios, autenticación por token, cifrado, compresión y balanceo de carga. La contrapartida es que configuras y ejecutas tú la parte del servidor.
 
 ## 2. sish
 
-{{< link href="https://github.com/antoniomika/sish" >}}sish{{< /link >}} es la versión open source de herramientas solo con SSH como Pinggy y localhost.run: un servidor de túneles que alojas tú, al que la gente llega con `ssh` sin instalar nada. Cuando tu servidor está listo, compartir una aplicación local es así:
+{{< link href="https://github.com/antoniomika/sish" >}}sish{{< /link >}} es la versión open source de servicios solo con SSH como Pinggy y localhost.run: un servidor de túneles que alojas tú, al que la gente llega con `ssh` sin instalar nada. Cuando tu servidor está en marcha, compartir una aplicación local es así:
 
 ```bash
 ssh -p 2222 -R 80:localhost:8080 example.com
 ```
 
-Admite túneles HTTP(S) y WebSocket en subdominios, puertos TCP, alias TCP privados a los que solo llegan usuarios SSH con sesión iniciada, y TLS passthrough por SNI. Tiene licencia MIT y se mantiene activamente, con correcciones de seguridad recientes. Si prefieres no ejecutarlo tú, el README menciona tuns.sh como opción alojada.
+Admite túneles HTTP(S) y WebSocket en subdominios, puertos TCP, alias TCP privados disponibles solo para usuarios SSH con sesión iniciada, y TLS passthrough por SNI. Tiene licencia MIT y se mantiene activamente, con correcciones de seguridad recientes. Si prefieres no ejecutarlo tú, el README menciona tuns.sh como opción alojada.
 
 ## 3. Chisel
 
@@ -296,12 +296,12 @@ Admite túneles HTTP(S) y WebSocket en subdominios, puertos TCP, alias TCP priva
 
 ## 4. Pangolin
 
-{{< link href="https://github.com/fosrl/pangolin" >}}Pangolin{{< /link >}} empezó como una alternativa autoalojada a Cloudflare Tunnel y ha crecido mucho más. Es un proxy inverso y un sustituto de VPN basado en WireGuard, con inicio de sesión, SSO y un panel, y ahora también un gateway de IA y filtrado DNS. Encaja bien si quieres poner en internet tu homelab o las aplicaciones de tu empresa detrás de un inicio de sesión. Además, es uno de los proyectos más activos de la lista, con versiones nuevas cada pocas semanas. Para alojarlo necesitas un servidor Linux con IP pública, un dominio y algunos puertos abiertos, y también existe Pangolin Cloud alojado. La Community Edition es AGPL-3, y la Enterprise Edition es gratis para uso personal y para empresas con menos de $100K de ingresos al año.
+{{< link href="https://github.com/fosrl/pangolin" >}}Pangolin{{< /link >}} empezó como una alternativa autoalojada a Cloudflare Tunnel y ha crecido mucho más. Es un proxy inverso y un sustituto de VPN basado en WireGuard, con inicio de sesión, SSO y un panel, además de un gateway de IA y filtrado DNS. Encaja con quien quiere poner en internet su homelab o las aplicaciones de su empresa detrás de un inicio de sesión. También es uno de los proyectos más activos de la lista, con versiones nuevas cada pocas semanas. Para alojarlo necesitas un servidor Linux con IP pública, un dominio y algunos puertos abiertos, y también existe Pangolin Cloud alojado. La Community Edition es AGPL-3, y la Enterprise Edition es gratis para uso personal y para empresas con menos de $100K de ingresos al año.
 
 ## 5. OpenZiti (Ziti)
 
-{{< link href="https://github.com/openziti/ziti" >}}OpenZiti{{< /link >}} es la red zero trust sobre la que está construido zrok. Te permite compartir servicios sin ningún endpoint público, y puedes cambiar casi todo en su forma de funcionar. NetFoundry también publica un servidor MCP de Ziti para gestionar redes Ziti. Pero es mucha maquinaria si solo quieres compartir localhost, así que la mayoría de la gente estará más contenta con zrok por encima.
+{{< link href="https://github.com/openziti/ziti" >}}OpenZiti{{< /link >}} es la red zero trust sobre la que está construido zrok. Te permite compartir servicios sin ningún endpoint público, y puedes personalizar casi todo en su forma de funcionar. NetFoundry también publica un servidor MCP de Ziti para gestionar redes Ziti. Pero es mucha maquinaria si solo quieres compartir localhost, así que la mayoría de la gente estará más contenta con zrok por encima.
 
 ## Por dónde empezar
 
-Si solo quieres una URL pública ahora mismo, empieza con una herramienta que no necesita instalación, como Pinggy o localhost.run. Si la quieres gratis y no te importa instalar `cloudflared`, prueba Cloudflare Quick Tunnels. Para servidores de juego, Playit.gg es lo más sencillo, y si quieres tener tu propio servidor, empieza con frp o sish. Casi todas estas herramientas tienen un plan gratuito, así que la mejor prueba es pasar tu propia aplicación por dos de ellas y ver cuál te convence más.
+Si necesitas una URL pública ahora mismo, empieza con una herramienta que no requiere instalación, como Pinggy o localhost.run. Si la quieres gratis y no te importa instalar `cloudflared`, prueba Cloudflare Quick Tunnels. Para servidores de juego, Playit.gg es lo más sencillo, y si quieres tener tu propio servidor, empieza con frp o sish. Casi todas estas herramientas tienen un plan gratuito, así que la mejor prueba es pasar tu propia aplicación por dos de ellas y ver cuál te convence más.
