@@ -1,8 +1,8 @@
 ---
 title: "Pinggy Devices - remote terminal, files, and tunnels for your machines"
-description: "Connect a machine to the Pinggy dashboard with 1 install command. Open a terminal, manage, download, and upload its files, see its CPU and memory, and start or stop its tunnels from your browser. Works behind NAT and firewalls."
+description: "Connect a machine to the Pinggy dashboard with 1 install command or from the Pinggy app. Open a terminal, manage, download, and upload its files, see its CPU and memory, and start or stop its tunnels from your browser. Works behind NAT and firewalls."
 date: 2026-11-01T12:00:00+05:30
-lastmod: 2026-12-07T12:00:00+05:30
+lastmod: 2026-12-28T12:00:00+05:30
 draft: false
 ---
 
@@ -17,9 +17,17 @@ Pinggy Devices connects a machine to the {{< link href="https://dashboard.pinggy
 - List its tunnels and saved tunnel configs, and start, stop, restart, or edit them.
 - See an activity log of what happened on the device, with source IP addresses.
 
-The machine runs the Pinggy CLI as an agent. The agent opens 1 outbound connection to the dashboard and keeps it open. The machine needs no open port, no public IP, and no SSH server, so it works behind NAT, CGNAT, and firewalls.
+The Pinggy CLI or the Pinggy app runs an agent on the machine. The agent opens 1 outbound connection to the dashboard and keeps it open. The machine needs no open port, no public IP, and no SSH server, so it works behind NAT, CGNAT, and firewalls.
 
 ## Add a device
+
+There are 3 ways to add a machine:
+
+- [Run 1 command](#add-a-device-with-1-command) in its terminal and sign in with your email.
+- [Use the Pinggy app](#add-a-device-from-the-pinggy-app) if you prefer a desktop app to the terminal.
+- [Start from the dashboard](#add-a-device-from-the-dashboard) and run a command with the device's token. This also works in scripts and CI jobs.
+
+### Add a device with 1 command
 
 Run 1 command on the machine you want to add.
 
@@ -36,24 +44,53 @@ irm https://pinggy.io/install.ps1 | iex
 {{% /tab %}}
 {{< /tabs >}}
 
-The command does 2 things:
+The command installs or updates the Pinggy CLI (no `sudo` or administrator rights needed) and signs the machine in.
 
-1. **It installs the Pinggy CLI, or updates it.** It needs no `sudo` or administrator rights.
-   - macOS and Linux: the binary goes to `~/.pinggy/bin/pinggy`, with a link in `~/.local/bin`. When `~/.local/bin` is not on your `PATH`, the script adds 1 line to your shell's rc file.
-   - Windows: the binary goes to `%LOCALAPPDATA%\Pinggy\bin\pinggy.exe`, and that folder is added to your user `PATH`.
-2. **It signs the machine in.** It runs `pinggy device login -b`, which asks for your email, prints a **Device Code**, and sends you a 6-digit code and an **Approve sign-in** button:
-   - Type the code in the terminal, or click the button in the email.
-   - If you click the button, approve only when the page shows the same Device Code the terminal printed. A different code means someone else started that sign-in.
-   - If your account has 2-factor authentication on, the CLI also asks for your authenticator code.
-   - An email with no Pinggy account gets a new free account.
+Enter your email, then type the 6-digit code you receive or click **Approve sign-in** in the email. Approve only if the page shows the same **Device Code** as your terminal. If you use 2-factor authentication, enter your authenticator code too. If you don't have a Pinggy account, a free one is created.
 
-When the sign-in finishes, the CLI prints a link and a QR code to the device's page in the dashboard, and the commands that manage the device. Then it starts the agent in the background and exits. The agent stays connected after you close the terminal. The device is named after the machine's hostname.
+You then get a link and a QR code to the device's page in the dashboard. The device is named after the machine's hostname and stays connected after you close the terminal.
 
 > The Linux binaries need glibc, as on Debian, Ubuntu, and Fedora. On Alpine and other musl-based systems, install with `npm install -g pinggy` instead.
 
+### Add a device from the Pinggy app
+
+1. [Download the Pinggy app](/app/) for macOS, Windows, or Linux, and open it. You need version 1.3.9 or later. In an older app, the page in the next step asks for an API key instead.
+2. Click **Remote Management** in the sidebar. You don't need to click **Sign in** at the top of the app first.
+3. Enter your Pinggy account email and click **Send code**. If you don't have an account, a free one is created. To keep the dashboard away from this computer's files, clear **Allow file access from the Pinggy dashboard** first.
+
+   {{< figure src="/doc_img/pinggy_devices/app_connect_this_computer.webp" alt="Remote Management page of the Pinggy app, with the account email, the file access checkbox, and the Send code button" >}}
+
+4. Type the 6-digit code you receive, or click **Approve sign-in** in the email and [approve it in your browser](#approve-the-sign-in-in-your-browser). If you use 2-factor authentication, enter your authenticator code too.
+
+   {{< figure src="/doc_img/pinggy_devices/app_enter_email_code.webp" alt="Check your email step in the Pinggy app, with the device code KTR-WPD and boxes for the 6-digit code from the email" >}}
+
+The app then shows the computer as **Online**. Click **Open in dashboard** to open its terminal and files in your browser.
+
+{{< figure src="/doc_img/pinggy_devices/app_device_online.webp" alt="Pinggy app showing this computer as Online, with the Open in dashboard and Disconnect buttons and the settings for file access and startup" >}}
+
+- **To go offline**, click **Disconnect**. Click **Connect** to come back.
+- **To come back online after a restart**, turn on both **Connect when Pinggy starts** and **Open Pinggy when you log in**.
+- **Closing the window keeps the device online**, because the app keeps running. Quitting the app takes the device offline, unless a `pinggy` command started the agent.
+
+### Approve the sign-in in your browser
+
+The **Approve sign-in** button in the email opens this page. It works the same for the terminal and the app:
+
+{{< figure src="/doc_img/pinggy_devices/approve_sign_in_page.webp" alt="Approve a device sign-in page, with the device name, system, IP address, request time, the device code KTR-WPD, and the Approve button" >}}
+
+Check that the code on the page matches the **Device Code** in your terminal or in the app, then click **Approve**. If the codes differ, someone else started that sign-in, so close the page. The page mentions the terminal even when you use the app. If you use 2-factor authentication, the page asks for your authenticator code, unless that browser is already signed in to the account.
+
+After you approve, the browser opens the device's page in the dashboard.
+
 ### Add a device from the dashboard
 
-On the {{< link href="https://dashboard.pinggy.io/pinggy-devices" >}}Pinggy Devices{{</ link >}} page, click **Add device**. The dashboard shows a command with the device's token in it:
+On the {{< link href="https://dashboard.pinggy.io/pinggy-devices" >}}Pinggy Devices{{</ link >}} page, click **Add device**. Enter a name for the device and click **Add device** again.
+
+{{< figure src="/doc_img/pinggy_devices/dashboard_add_device_name.webp" alt="Add a device dialog in the Pinggy dashboard, with the Name and Description fields" >}}
+
+The dashboard shows a command with the device's token in it. Copy the one for the machine's OS and run it there.
+
+{{< figure src="/doc_img/pinggy_devices/dashboard_add_device_command.webp" alt="Add a device dialog in the Pinggy dashboard, with the install command for macOS, Linux, and Windows" >}}
 
 {{< tabs groupId="token" >}}
 {{% tab name="macOS / Linux" %}}
@@ -182,7 +219,7 @@ Allow file access from the Pinggy dashboard? Your account can browse, download,
 upload, copy, move and delete this machine's files from the browser. [Y/n]
 ```
 
-To change the answer later, run 1 of these on the machine:
+In the Pinggy app, change the answer with the **Allow file access from the Pinggy dashboard** switch on the **Remote Management** page. With the CLI, run 1 of these on the machine:
 
 ```bash
 pinggy device connect --files off   # turn file access off
@@ -235,9 +272,11 @@ A Pro plan with 3 seats allows 75 devices and 75 open shells, with at most 10 on
 
 Anyone signed in to your Pinggy account can open a shell on your devices, change their files, and download them. Turn on 2-factor authentication for your account.
 
-## Pinggy Devices and remote management
+## Pinggy Devices and the old Remote Management
 
-[Remote management](/docs/remote_devices/) is an older feature. It runs `pinggy --remote-management <API_KEY>` and lets the dashboard create and stop tunnels on that machine. Pinggy Devices covers that and adds the terminal, machine metrics, saved configs, and the activity log. The 2 features use different credentials and can run on the same machine.
+The **Remote Management** page in the Pinggy app connects your computer to Pinggy Devices. The [old version of Remote Management](/docs/remote_devices/) is a separate feature and is deprecated. It runs `pinggy --remote-management <API_KEY>` and only lets the dashboard control the tunnels on that machine.
+
+Pinggy Devices does that too, and adds the terminal, file management, machine metrics, saved configs, and the activity log. The 2 features use different credentials and can run on the same machine.
 
 ## Troubleshooting
 

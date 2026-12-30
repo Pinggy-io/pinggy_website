@@ -3,7 +3,7 @@ title: "Remote Devices - remotely manage your tunnels with Pinggy"
 description: "Manage your tunnels remotely from the Pinggy dashboard using the remote devices feature. Run Pinggy CLI in remote-management mode to control tunnels."
 og_image: "doc_img/remote_device/remote_device_illustration.webp"
 date: 2024-01-24T14:15:25+05:30
-lastmod: 2026-11-01T14:15:25+05:30
+lastmod: 2026-12-28T14:15:25+05:30
 draft: false
 ---
 
@@ -13,7 +13,7 @@ draft: false
 
 > **Looking for a remote terminal, or to connect a whole machine?** Use [Pinggy Devices](/docs/devices/). 1 install command connects the machine to the dashboard. From there you can open a terminal on it in your browser, see its CPU and memory, and manage its tunnels.
 >
-> This page covers remote management, the older mode. It uses an API key and controls tunnels only.
+> This page covers the old version of Remote Management, which is deprecated. It uses an API key and controls tunnels only. In version 1.3.9 and later of the Pinggy app, the **Remote Management** page [connects your computer to Pinggy Devices](/docs/devices/#add-a-device-from-the-pinggy-app) instead.
 
 You can manage your tunnels remotely from the {{< link href="https://dashboard.pinggy.io/activedevices" >}}Pinggy dashboard{{</ link >}} using the remote devices feature. All you need to do is run the Pinggy CLI and connect it in remote-management mode. This allows you to create, edit, and stop tunnels directly from the dashboard without needing physical access to your device.
 

@@ -1,8 +1,8 @@
 ---
 name: pinggy
-description: This skill should be used when the user asks to "expose localhost", "share local server", "create a tunnel", "test webhooks locally", "use Pinggy", "access remote device", "forward a port", "set up ngrok alternative", "make localhost public", "persistent subdomain", "custom domain tunnel", "TCP tunnel", "UDP tunnel", "TLS tunnel", or mentions Pinggy. Covers all Pinggy tunnel types, access methods, authentication, domains, SDKs, and advanced features.
+description: This skill should be used when the user asks to "expose localhost", "share local server", "create a tunnel", "test webhooks locally", "use Pinggy", "access remote device", "forward a port", "set up ngrok alternative", "make localhost public", "persistent subdomain", "custom domain tunnel", "TCP tunnel", "UDP tunnel", "TLS tunnel", "remote terminal", "control my devices from Claude or ChatGPT", "Pinggy MCP server", or mentions Pinggy. Covers all Pinggy tunnel types, access methods, authentication, domains, SDKs, Pinggy Devices, and advanced features.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Pinggy - Complete Tunneling Skill
@@ -210,6 +210,49 @@ Works for all tunnel types (HTTP, TCP, UDP, TLS).
 
 ---
 
+## Pinggy Devices
+
+Pick by what the user needs to reach:
+
+- **1 port** (a web app, an API, a database): start a tunnel, as described above.
+- **A whole machine** (a terminal, its files, its tunnels): use Pinggy Devices. The user manages the machine from https://dashboard.pinggy.io/pinggy-devices in a browser. It needs a Pinggy account, but no open port and no SSH server. The Free plan includes 1 device.
+
+### Add a device
+
+Run this on the machine to add:
+
+```bash
+# macOS / Linux
+curl -fsSL https://pinggy.io/install.sh | sh
+```
+```powershell
+# Windows (PowerShell)
+irm https://pinggy.io/install.ps1 | iex
+```
+
+It installs or updates the CLI, then asks for the user's email and the 6-digit code sent to it. Ask the user to run it and finish the sign-in themselves. For a script or CI job with no keyboard, the user clicks **Add device** in the dashboard and copies the command with a device token in it.
+
+Anyone signed in to that Pinggy account can then open a shell on the machine. Add a device only when the user asks for it.
+
+```bash
+pinggy device status     # show the saved device, and whether its agent runs
+pinggy device connect    # bring it back online, after a stop or a reboot
+pinggy device stop       # take it offline
+pinggy autostart on      # come back online on its own after a reboot
+```
+
+### Control devices from an AI app (MCP)
+
+The Pinggy MCP server lets an AI app run commands on the user's devices, and start, change, and stop tunnels there. It works with Claude, ChatGPT, Gemini, Claude Code, and Cursor. The server URL is `https://mcp.pinggy.io/mcp`. For Claude Code:
+
+```bash
+claude mcp add --transport http pinggy https://mcp.pinggy.io/mcp
+```
+
+The user then runs `/mcp` in Claude Code, picks **pinggy**, chooses **Authenticate**, and ticks the devices to allow. Steps for the other apps: https://pinggy.io/docs/ai_agents/index.md
+
+---
+
 ## Common Use Cases
 
 **Webhook testing (Stripe, Slack, Telegram, Razorpay):**
@@ -224,6 +267,7 @@ ssh -p 443 -R0:localhost:3000 free.pinggy.io -T
 ssh -p 443 -R0:localhost:22 tcp@free.pinggy.io -T
 # From anywhere: ssh user@free.pinggy.io -p <assigned-port>
 ```
+For a terminal in the browser with no SSH server, use Pinggy Devices instead.
 
 **Database access (PostgreSQL, MySQL, MongoDB):**
 ```bash
@@ -294,7 +338,8 @@ Each link returns clean Markdown - fetch any of them for a deeper explanation.
 - Behind a proxy / firewall: https://pinggy.io/docs/client_behind_proxy/index.md
 - Run tunnel on startup: https://pinggy.io/docs/run_tunnel_on_startup/index.md
 - Relays (self-hosted / custom domain): https://pinggy.io/docs/relays/index.md
-- Remote device management: https://pinggy.io/docs/remote_devices/index.md
+- Pinggy Devices: https://pinggy.io/docs/devices/index.md
+- AI agents (MCP server setup for each app): https://pinggy.io/docs/ai_agents/index.md
 - Teams: https://pinggy.io/docs/teams/index.md
 - Node.js SDK: https://pinggy-io.github.io/sdk-nodejs/
 - Python SDK (PyPI): https://pypi.org/project/pinggy/
