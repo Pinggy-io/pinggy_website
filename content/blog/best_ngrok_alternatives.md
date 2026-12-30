@@ -131,7 +131,7 @@ Signing up isn't required for the free plan. Tunnels last 60 minutes and include
 </tr>
 <tr>
     <td style="border:1px solid #ddd;padding:0.45em;">MCP server</td>
-    <td style="border:1px solid #ddd;padding:0.45em;">Starts, inspects and stops tunnels (experimental)</td>
+    <td style="border:1px solid #ddd;padding:0.45em;">Starts, changes and stops tunnels, and runs commands on your devices</td>
     <td style="border:1px solid #ddd;padding:0.45em;">Manages domains, cloud endpoints and policies, but can't start a tunnel</td>
 </tr>
 <tr style="background:#f9fbfd;">
@@ -246,9 +246,9 @@ The free plan gives you 1 public URL after sign-up, 60-minute sessions, 1GB a mo
 
 Coding agents like Claude Code, Cursor and Codex often need a public URL as well, for example to test a webhook or show you a preview. Any agent with terminal access can run a tunnel command. Some tools now help agents in two seperate ways. An **Agent Skill** is a set of instructions teaching the agent how to use the tool. An **MCP server** lets the agent control the tool directly through tool calls.
 
-**Pinggy** offers both. The skill teaches an agent Pinggy's commands, tunnel types and SDKs (`npx skills add https://pinggy.io`). The MCP server lets Claude Code, Claude Desktop, Cursor, VS Code and Windsurf start, inspect and stop tunnels on their own. The MCP server is still early and experimental; setup is in our [AI Agents guide](/docs/ai_agents/).
+**Pinggy** offers both. The skill teaches an agent Pinggy's commands, tunnel types and SDKs (`npx skills add https://pinggy.io`). The MCP server connects Claude, ChatGPT, Gemini, Claude Code and Cursor to the machines you add to [Pinggy Devices](/docs/devices/). From the chat, they can start, change and stop tunnels on those machines, and also run commands in their terminals. You add one URL to the app, sign in, and pick the devices it may use. It works on the free plan too, with 1 device. VS Code and Windsurf can't sign in to it yet, so use the skill there. Setup is in our [AI Agents guide](/docs/ai_agents/).
 
-**Ngrok** has both too. Its {{< link href="https://github.com/ngrok/skills" >}}skills{{< /link >}} teach an agent to share localhost, protect an endpoint, receive webhooks and run an MCP gateway. The hosted {{< link href="https://ngrok.com/blog/mcp" >}}MCP server{{< /link >}} works on every plan, free included. It can reserve domains, create cloud endpoints and policies, and search the docs. It still can't start a tunnel, though, so the ngrok agent has to run on your machine. Pinggy's MCP server opens and closes the tunnel itself.
+**Ngrok** has both too. Its {{< link href="https://github.com/ngrok/skills" >}}skills{{< /link >}} teach an agent to share localhost, protect an endpoint, receive webhooks and run an MCP gateway. The hosted {{< link href="https://ngrok.com/blog/mcp" >}}MCP server{{< /link >}} works on every plan, free included. It can reserve domains, create cloud endpoints and policies, and search the docs. It still can't start a tunnel, though, so you have to start the ngrok agent on your machine yourself. Pinggy's MCP server can start and stop the tunnel for you, once the machine is added to Pinggy Devices.
 
 **Cloudflare** has the most tooling: Agent Skills covering Tunnel, an MCP server for its full API, and setup guides for many coding agents. But all of it revolves around a Cloudflare account, and a quick tunnel has no account behind it.
 

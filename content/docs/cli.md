@@ -2,7 +2,7 @@
 title: "Pinggy CLI"
 description: "Robust HTTP, TCP, UDP, or TLS tunnels to localhost for sharing your apps, websites, and games. Manage tunnels from the command line with a background daemon, lifecycle commands, and saved configs."
 date: 2026-04-29T00:00:00+05:30
-lastmod: 2026-11-29T12:28:00+05:30
+lastmod: 2026-12-28T12:28:00+05:30
 draft: false
 ---
 
@@ -346,9 +346,9 @@ pinggy autostart status   # show whether it is on
 
 It needs a device signed in with `pinggy device login`, and the binary from the [install command](#install-command-recommended), not the npm package. If the agent does not run in the background, `on` asks before it starts it. The install command offers to turn autostart on once the device connects, and `pinggy device remove` turns it off.
 
-## Remote management
+## Remote Management (old) {#remote-management}
 
-Remote management is the older way to control tunnels from the dashboard. It uses an API key and controls tunnels only. For a remote terminal and machine metrics, use [Pinggy Devices](#pinggy-devices). See [Remote management](/docs/remote_devices/) for the dashboard side.
+This is the old version of Remote Management, and it is deprecated. It uses an API key and controls tunnels only. Use [Pinggy Devices](#pinggy-devices) instead. The **Remote Management** page in the Pinggy app connects to Pinggy Devices too. For the dashboard side of the old version, see [Remote Devices](/docs/remote_devices/).
 
 - Start remote management with a token:
 

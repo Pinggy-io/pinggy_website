@@ -135,7 +135,7 @@ No hace falta registrarse para el plan gratuito. Los túneles duran 60 minutos e
 </tr>
 <tr>
     <td style="border:1px solid #ddd;padding:0.45em;">Servidor MCP</td>
-    <td style="border:1px solid #ddd;padding:0.45em;">Inicia, inspecciona y detiene túneles (experimental)</td>
+    <td style="border:1px solid #ddd;padding:0.45em;">Inicia, cambia y detiene túneles, y ejecuta comandos en tus dispositivos</td>
     <td style="border:1px solid #ddd;padding:0.45em;">Gestiona dominios, cloud endpoints y políticas, pero no puede iniciar un túnel</td>
 </tr>
 <tr style="background:#f9fbfd;">
@@ -250,9 +250,9 @@ El plan gratuito te da 1 URL pública tras registrarte, sesiones de 60 minutos, 
 
 Los agentes de programación como Claude Code, Cursor y Codex también necesitan a menudo una URL pública, por ejemplo para probar un webhook o enseñarte una vista previa. Cualquier agente con acceso a un terminal puede ejecutar un comando de túnel. Algunas herramientas ahora ayudan a los agentes de dos formas separadas. Una **Agent Skill** es un conjunto de instrucciones que enseña al agente a usar la herramienta. Un **servidor MCP** deja que el agente controle la herramienta directamente mediante llamadas a herramientas.
 
-**Pinggy** ofrece las dos. La skill enseña a un agente los comandos, los tipos de túnel y los SDK de Pinggy (`npx skills add https://pinggy.io`). El servidor MCP permite que Claude Code, Claude Desktop, Cursor, VS Code y Windsurf inicien, inspeccionen y detengan túneles por sí mismos. El servidor MCP todavía es temprano y experimental; tienes la configuración en nuestra [guía de agentes de IA](/docs/ai_agents/).
+**Pinggy** ofrece las dos. La skill enseña a un agente los comandos, los tipos de túnel y los SDK de Pinggy (`npx skills add https://pinggy.io`). El servidor MCP conecta Claude, ChatGPT, Gemini, Claude Code y Cursor con los equipos que añades a [Pinggy Devices](/docs/devices/). Desde el chat pueden iniciar, cambiar y detener túneles en esos equipos, y también ejecutar comandos en sus terminales. Añades una URL a la app, inicias sesión y eliges los dispositivos que puede usar. También funciona en el plan gratuito, con 1 dispositivo. VS Code y Windsurf todavía no pueden iniciar sesión, así que ahí usa la skill. Tienes la configuración en nuestra [guía de agentes de IA](/docs/ai_agents/).
 
-**Ngrok** también tiene las dos. Sus {{< link href="https://github.com/ngrok/skills" >}}skills{{< /link >}} enseñan a un agente a compartir localhost, proteger un endpoint, recibir webhooks y ejecutar un gateway MCP. El {{< link href="https://ngrok.com/blog/mcp" >}}servidor MCP{{< /link >}} alojado funciona en todos los planes, incluido el gratuito. Puede reservar dominios, crear cloud endpoints y políticas, y buscar en la documentación. Pero sigue sin poder iniciar un túnel, así que el agente de ngrok tiene que ejecutarse en tu equipo. El servidor MCP de Pinggy abre y cierra el túnel por sí mismo.
+**Ngrok** también tiene las dos. Sus {{< link href="https://github.com/ngrok/skills" >}}skills{{< /link >}} enseñan a un agente a compartir localhost, proteger un endpoint, recibir webhooks y ejecutar un gateway MCP. El {{< link href="https://ngrok.com/blog/mcp" >}}servidor MCP{{< /link >}} alojado funciona en todos los planes, incluido el gratuito. Puede reservar dominios, crear cloud endpoints y políticas, y buscar en la documentación. Pero sigue sin poder iniciar un túnel, así que tienes que iniciar tú mismo el agente de ngrok en tu equipo. El servidor MCP de Pinggy puede iniciar y detener el túnel por ti, una vez que el equipo está en Pinggy Devices.
 
 **Cloudflare** es la que más herramientas tiene: Agent Skills que cubren Tunnel, un servidor MCP para toda su API y guías de configuración para muchos agentes de programación. Pero todo gira en torno a una cuenta de Cloudflare, y un quick tunnel no tiene ninguna cuenta detrás.
 

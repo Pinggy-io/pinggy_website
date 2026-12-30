@@ -65,7 +65,7 @@ Node.js SDK docs: https://pinggy-io.github.io/sdk-nodejs/ , Python SDK docs: htt
 
 ## Use Pinggy from an AI coding agent
 
-Two integrations exist. Install the Pinggy skill for ready-made instructions, or add the Pinggy MCP server for live tunnel control. Both can be installed together.
+Two integrations exist, and both can be used together. Install the Pinggy skill to teach a coding agent how to use Pinggy on the machine it runs on, or add the Pinggy MCP server to let an AI app control the user's Pinggy Devices.
 
 Skill (any skills-compatible agent, needs Node.js):
 
@@ -73,13 +73,13 @@ Skill (any skills-compatible agent, needs Node.js):
 npx skills add https://pinggy.io
 ```
 
-MCP server (Claude Code shown; needs Python 3.10+ and uv):
+MCP server, `https://mcp.pinggy.io/mcp` (Claude Code shown; the user signs in with a Pinggy account and picks the devices):
 
 ```bash
-claude mcp add pinggy-mcp -- uvx --from git+https://github.com/Pinggy-io/pinggy_mcp.git pinggy-mcp
+claude mcp add --transport http pinggy https://mcp.pinggy.io/mcp
 ```
 
-The MCP server adds tools to start, stop, and inspect tunnels, share folders, and manage tokens. Full setup for Claude Desktop, Cursor, VS Code, and Windsurf: https://pinggy.io/docs/ai_agents/index.md
+The MCP server runs commands in the terminals of the user's Pinggy Devices, and starts, changes, and stops tunnels on them. It works with Claude, ChatGPT, Gemini, Claude Code, and Cursor. Setup for each app: https://pinggy.io/docs/ai_agents/index.md
 
 ## Tunnel types
 
