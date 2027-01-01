@@ -1,0 +1,54 @@
+{{/* The 404 page (content/404.md, layout: notfound). netlify.toml serves
+     /404/ for every unmatched URL. Don't rename this file to 404.html: Hugo
+     doesn't match `layout: "404"` and silently falls back to single.html,
+     which renders an empty page.
+
+     One .cell of the homepage's frame, split by a rule: the message on the
+     left, the pixel field with a terminal on the right. The terminal asks
+     for the URL the visitor opened (the inline script fills in the path)
+     and is decorative, so it is aria-hidden. DESIGN_GUIDELINES.md 7.30. */}}
+{{ define "main" }}
+{{- $px := resources.Get "images/home/pixel-field.png" }}
+
+<main class="frame">
+  <section class="cell cell--flush nf">
+    <div class="nf__copy">
+      <p class="eyebrow">{{ i18n "notFoundEyebrow" }}</p>
+      <h1 class="biggestheader">{{ i18n "notFoundTitle" }}</h1>
+      <p class="prose">{{ i18n "notFoundText" }}</p>
+      <div class="split__actions">
+        <a class="btn btn-pinggy-blue btn-lg" href="/">{{ i18n "notFoundHome" }}</a>
+        <a class="link-rule" href="/docs/">{{ i18n "notFoundDocs" }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="stage nf__stage" aria-hidden="true">
+      <div class="nf__field">
+        <img class="stage__art" src="{{ $px.RelPermalink }}" alt="" width="{{ $px.Width }}" height="{{ $px.Height }}" />
+        <div class="termgif-terminal">
+          <div class="termgif-header">
+            <div class="termgif-dots"><div class="termgif-dot red"></div><div class="termgif-dot yellow"></div><div class="termgif-dot green"></div></div>
+            <span class="termgif-title">bash &middot; <b>you@devbox</b></span>
+          </div>
+          <div class="duo__screen">
+            <div class="duo__line"><span class="t-prompt">$</span> curl -sI https://pinggy.io<span id="nf-path">/this-page</span> <span class="nf__pipe">| head -1</span></div>
+            <div class="duo__line t-err">HTTP/2 404</div>
+            <div class="duo__line"></div>
+            <div class="duo__line"><span class="t-prompt">$</span> curl -sI https://pinggy.io <span class="nf__pipe">| head -1</span></div>
+            <div class="duo__line t-ok">HTTP/2 200</div>
+            <div class="duo__line"></div>
+            <div class="duo__line"><span class="t-prompt">$</span> <span class="blink">&#9608;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        if (path.length > 32) path = path.slice(0, 31) + "\u2026";
+        document.getElementById("nf-path").textContent = path;
+      })();
+    </script>
+  </section>
+</main>
+
+{{ end }}

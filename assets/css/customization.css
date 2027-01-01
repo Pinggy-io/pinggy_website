@@ -4256,7 +4256,9 @@ a.spec-card:hover {
 .duo .t-prompt,
 .duo .t-ok,
 .aidemo .t-prompt,
-.aidemo .t-ok {
+.aidemo .t-ok,
+.nf .t-prompt,
+.nf .t-ok {
   color: #7ee2a8;
 }
 
@@ -4271,7 +4273,8 @@ a.spec-card:hover {
   color: var(--mock-dim);
 }
 
-.duo .t-err {
+.duo .t-err,
+.nf .t-err {
   color: color-mix(in srgb, var(--danger) 55%, var(--mock-fg));
 }
 
@@ -10740,6 +10743,105 @@ pre {
   padding-bottom: 0;
   padding-left: 0;
   border-bottom: 0;
+}
+
+/* ===== 404 page (layouts/_default/notfound.html) ============ */
+/* One cell that fills the first screen, split by a rule: the message
+   centered in the left half, the pixel field with a terminal in the
+   right. Capped, so tall screens get the footer instead of a long empty
+   sheet. DESIGN_GUIDELINES.md 7.30. */
+.nf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  /* 1px less, for the frame's top rule, so the closing rule stays in view. */
+  min-height: min(calc(100vh - var(--nav-h) - 1px), 52rem);
+}
+
+.nf__copy {
+  align-self: center;
+  padding: var(--space-10) var(--cell-pad-x);
+}
+
+.nf__copy .eyebrow {
+  margin: 0;
+}
+
+.nf__copy .biggestheader {
+  margin: var(--space-3) 0 0;
+}
+
+.nf__copy .prose {
+  margin-top: var(--space-5);
+  font-size: 1.0625rem;
+  max-width: 44ch;
+}
+
+.nf__stage {
+  display: grid;
+  padding: var(--space-4);
+  border-left: 1px solid var(--ink-200);
+}
+
+.nf__field {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding: var(--space-8);
+  overflow: hidden;
+}
+
+/* The field's box is near-square here, so the art is cropped rather than
+   stretched, which keeps its pixels square. The box does the cropping:
+   object-fit: cover fades the last column of a pixelated image. */
+.nf__field > .stage__art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  min-width: 100%;
+  height: 100%;
+  aspect-ratio: 64 / 26;
+  transform: translateX(-50%);
+}
+
+.nf__field > .termgif-terminal {
+  position: relative;
+  width: min(30rem, 100%);
+}
+
+.nf__pipe {
+  white-space: nowrap;
+}
+
+@media (max-width: 1023.98px) {
+  .nf {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .nf__stage {
+    border-top: 1px solid var(--ink-200);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .nf__copy {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  .nf__stage {
+    padding: var(--space-3);
+  }
+
+  .nf__field {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .nf .duo__screen {
+    font-size: 0.75rem;
+  }
 }
 
 /* ===== Compare pages (layouts/compare/single.html) ========== */

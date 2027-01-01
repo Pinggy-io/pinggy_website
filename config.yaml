@@ -160,3 +160,14 @@ minify:
   tdewolff:
     html:
       keepQuotes: true
+
+# Local dev server only (`hugo server`), ignored by the build. Mirrors the
+# catch-all in netlify.toml, so a missing URL shows the real 404 page locally
+# instead of Hugo's bare "Page Not Found". The status is 200 here because
+# Hugo's server sends an empty body for a 404 that points at a folder; the
+# live site still returns a real 404 through netlify.toml.
+server:
+  redirects:
+    - from: "/**"
+      to: "/404/"
+      status: 200
