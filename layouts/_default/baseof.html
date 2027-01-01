@@ -6,10 +6,10 @@
     {{- partial "seoindex.html" . -}}
   </head>
 
-  {{- /* has-frame: the page is one ruled main.frame (homepage and the
-       "landing" layout), so the navbar hides its rule at the top and the
+  {{- /* has-frame: the page is one ruled main.frame (homepage, the
+       "landing" layout and the 404 page), so the navbar hides its rule at the top and the
        footer drops its own (customization.css). */}}
-  {{- $framed := or .IsHome (eq .Layout "landing") }}
+  {{- $framed := or .IsHome (in (slice "landing" "notfound") .Layout) }}
   <body{{ if .IsHome }} class="home has-frame"{{ else if $framed }} class="has-frame"{{ end }}>
     {{- partial "navbar.html" .}} {{- block "main" . }}{{- end }} {{- partial
     "footer.html" . -}}

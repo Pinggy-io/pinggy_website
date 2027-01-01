@@ -237,3 +237,10 @@ cliDlReplace = "Replace <code>%s</code> with <code>%s</code> if you downloaded t
 cliDlOlder = "Older versions"
 cliDlOlderSub = "Previous releases remain available for compatibility and rollback."
 cliDlVersion = "Version"
+
+# 404 page (layouts/_default/notfound.html)
+notFoundEyebrow = "Error 404"
+notFoundTitle = "Page not found"
+notFoundText = "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable."
+notFoundHome = "Back to the homepage"
+notFoundDocs = "Read the docs"

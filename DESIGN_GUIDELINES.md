@@ -152,7 +152,7 @@ Mono runs wide, so sizes sit a step below a sans scale.
 - `--frame-max: 1296px` (a 1200px measure plus 2 x 48px cell padding).
 - `--nav-h: 73px`: the fixed navbar's height; the frame starts below it.
 - Homepage: `main.frame` has a 1px `--ink-200` border on left, right and top. Every section is a `.cell` with a 1px bottom rule; the footer's top edge closes it.
-- Product landing pages (`layout: landing`, `layouts/_default/landing.html`, e.g. `/remote-terminal/`) use the same `main.frame` of cells, written in the content file like the homepage. `baseof.html` puts `has-frame` on `<body>` for the homepage and every landing page; the navbar's hidden top rule and the footer's dropped top rule key on `body.has-frame`, not `body.home`.
+- Product landing pages (`layout: landing`, `layouts/_default/landing.html`, e.g. `/remote-terminal/`) use the same `main.frame` of cells, written in the content file like the homepage. `baseof.html` puts `has-frame` on `<body>` for the homepage, every landing page and the 404 page (§7.30); the navbar's hidden top rule and the footer's dropped top rule key on `body.has-frame`, not `body.home`.
 - Single pages (`layouts/_default/single.html`): `main.page-frame`, side rules only, running into the footer's top rule.
 - Navbar and footer inner widths align with the frame.
 
@@ -487,6 +487,14 @@ The page uses the split hero (§7.27) with the install command in its launch car
 **Real screenshots (`.iotsteps`, `.iot-shot`):** dashboard and terminal screenshots from `static/assets/iot/` go in a spec card body with a 1px `--ink-950` frame and the artifact radius less 4px. Each one gets a numbered `.tui-card__caption` under it, like the remote terminal steps.
 
 **Activity tags:** besides `--tunnel` (§7.28), `.aimock__tag--off` (`--ink-100`) marks Disconnected, `--warn` (a `--warning` tint) marks Token rotated and `--new` (`--brand-50` with `--brand-700`) marks Added, following the dashboard's own Activity colors.
+
+### 7.30 404 page (`layouts/_default/notfound.html`)
+
+One `.cell--flush` in `main.frame` that fills the first screen (`.nf`, `100vh` less the navbar, capped at `52rem` so tall screens get the footer instead of an empty sheet), split `1fr / 1.15fr` by a 1px rule.
+
+- **Left:** eyebrow, h1, one line of prose (17px), then the primary button home and a `.link-rule` to the docs, left-aligned and vertically centered, sides at `--cell-pad-x`.
+- **Right:** a `.stage` band with the pixel field inset `--space-4`, cropped (never stretched) so its pixels stay square, and one terminal mock (§7.13, max `30rem`) centered on it. It requests the URL the visitor opened and gets `HTTP/2 404`, then the homepage and gets `HTTP/2 200`. Decorative, so `aria-hidden`.
+- Below 1024px the halves stack, message first.
 
 ---
 
