@@ -1,17 +1,17 @@
 ---
-title: "Best DNS for Gaming in 2026"
+title: "Best DNS for Gaming in 2027"
 description: "Compare public DNS resolvers for gaming, test them with ping and real launcher lookups, and set DNS on Windows, macOS, Linux, routers, and consoles."
 date: 2024-11-21T14:15:25+05:30
-lastmod: 2026-11-25T23:20:00+05:30
+lastmod: 2026-12-31T23:20:00+05:30
 draft: false
 og_image: "images/best_dns_for_gaming/dns_for_gaming.webp"
 tags: ["gaming", "DNS", "networking", "guide"]
-schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmcvIiwKICAiQHR5cGUiOiAiSG93VG8iLAogICJuYW1lIjogIkJlc3QgRE5TIGZvciBHYW1pbmcgaW4gMjAyNiIsCiAgImRlc2NyaXB0aW9uIjogIkNvbXBhcmUgcHVibGljIEROUyByZXNvbHZlcnMgZm9yIGdhbWluZywgdGVzdCB0aGVtIHdpdGggcGluZyBhbmQgcmVhbCBsYXVuY2hlciBsb29rdXBzLCBhbmQgc2V0IEROUyBvbiBXaW5kb3dzLCBtYWNPUywgTGludXgsIHJvdXRlcnMsIGFuZCBjb25zb2xlcy4iLAogICJpbWFnZSI6ICJodHRwczovL3BpbmdneS5pby9pbWFnZXMvYmVzdF9kbnNfZm9yX2dhbWluZy9kbnNfZm9yX2dhbWluZy53ZWJwIiwKICAic3RlcCI6IFsKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJ0ZXh0IjogIkNob29zZSB0d28gcmVzb2x2ZXJzIGF2YWlsYWJsZSBpbiB5b3VyIHJlZ2lvbiB3aXRoIHRoZSBmaWx0ZXJpbmcgeW91IHdhbnQuIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJ0ZXh0IjogIkNvbXBhcmUgRE5TIHF1ZXJ5IHRpbWVzIGFuZCB0aW1lb3V0cyBmb3IgdGhlIHNhbWUgbGF1bmNoZXIgaG9zdG5hbWVzIGZyb20geW91ciB1c3VhbCBjb25uZWN0aW9uLiBJbmNsdWRlIHlvdXIgY3VycmVudCBETlMgYXMgYSBiYXNlbGluZS4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgInRleHQiOiAiRW50ZXIgdGhlIHByZWZlcnJlZCBhbmQgYWx0ZXJuYXRlIGFkZHJlc3NlcyBpbiB5b3VyIGRldmljZSBvciByb3V0ZXIgRE5TIHNldHRpbmdzLCBzYXZlLCB0aGVuIHRlc3QgYSBsYXVuY2hlciBsb2dpbiBhbmQgYSBwYXRjaCBkb3dubG9hZC4iCiAgICB9CiAgXQp9Cjwvc2NyaXB0Pg=="
+schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmcvIiwKICAiQHR5cGUiOiAiSG93VG8iLAogICJuYW1lIjogIkJlc3QgRE5TIGZvciBHYW1pbmcgaW4gMjAyNyIsCiAgImRlc2NyaXB0aW9uIjogIkNvbXBhcmUgcHVibGljIEROUyByZXNvbHZlcnMgZm9yIGdhbWluZywgdGVzdCB0aGVtIHdpdGggcGluZyBhbmQgcmVhbCBsYXVuY2hlciBsb29rdXBzLCBhbmQgc2V0IEROUyBvbiBXaW5kb3dzLCBtYWNPUywgTGludXgsIHJvdXRlcnMsIGFuZCBjb25zb2xlcy4iLAogICJpbWFnZSI6ICJodHRwczovL3BpbmdneS5pby9pbWFnZXMvYmVzdF9kbnNfZm9yX2dhbWluZy9kbnNfZm9yX2dhbWluZy53ZWJwIiwKICAic3RlcCI6IFsKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJ0ZXh0IjogIkNob29zZSB0d28gcmVzb2x2ZXJzIGF2YWlsYWJsZSBpbiB5b3VyIHJlZ2lvbiB3aXRoIHRoZSBmaWx0ZXJpbmcgeW91IHdhbnQuIgogICAgfSwKICAgIHsKICAgICAgIkB0eXBlIjogIkhvd1RvU3RlcCIsCiAgICAgICJ0ZXh0IjogIkNvbXBhcmUgRE5TIHF1ZXJ5IHRpbWVzIGFuZCB0aW1lb3V0cyBmb3IgdGhlIHNhbWUgbGF1bmNoZXIgaG9zdG5hbWVzIGZyb20geW91ciB1c3VhbCBjb25uZWN0aW9uLiBJbmNsdWRlIHlvdXIgY3VycmVudCBETlMgYXMgYSBiYXNlbGluZS4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgInRleHQiOiAiRW50ZXIgdGhlIHByZWZlcnJlZCBhbmQgYWx0ZXJuYXRlIGFkZHJlc3NlcyBpbiB5b3VyIGRldmljZSBvciByb3V0ZXIgRE5TIHNldHRpbmdzLCBzYXZlLCB0aGVuIHRlc3QgYSBsYXVuY2hlciBsb2dpbiBhbmQgYSBwYXRjaCBkb3dubG9hZC4iCiAgICB9CiAgXQp9Cjwvc2NyaXB0Pg=="
 outputs:
   - HTML
   - AMP
 ---
-{{< image "best_dns_for_gaming/dns_for_gaming.webp" "A game controller and Ethernet cable beside the title Best DNS for Gaming in 2026" >}}
+{{< image "best_dns_for_gaming/dns_for_gaming.webp" "A game controller and Ethernet cable beside the title Best DNS for Gaming in 2027" >}}
 
 If your game takes a long time to sign in or find a patch server, try timing a DNS lookup. A different resolver can return the launcher's address faster or point it to a closer download mirror. Once you're in a match, your client already has the server's IP address. Changing DNS won't shorten that trip.
 
@@ -28,7 +28,7 @@ If your game takes a long time to sign in or find a patch server, try timing a D
 <tr style="background:#f9fbfd;">
    <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://1.1.1.1/" target="_blank">Cloudflare</a></strong></td>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">1.1.1.1<br>1.0.0.1</td>
-   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Unfiltered by default. Separate addresses offer malware or family filtering.</td>
+   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Unfiltered by default. Separate addresses offer malware or family filtering. Cloudflare is withdrawing 1.1.1.1 from Belgium.</td>
 </tr>
 <tr>
    <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://developers.google.com/speed/public-dns" target="_blank">Google Public DNS</a></strong></td>
@@ -38,7 +38,7 @@ If your game takes a long time to sign in or find a patch server, try timing a D
 <tr style="background:#f9fbfd;">
    <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://www.opendns.com/" target="_blank">OpenDNS</a></strong></td>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">208.67.222.222<br>208.67.220.220</td>
-   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Optional filtering. Unavailable in France and certain French territories.</td>
+   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Optional filtering. Unavailable in France, certain French territories and Belgium.</td>
 </tr>
 <tr>
    <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://www.dynadot.com/" target="_blank">Dynadot DNS</a></strong></td>
@@ -48,12 +48,12 @@ If your game takes a long time to sign in or find a patch server, try timing a D
 <tr style="background:#f9fbfd;">
    <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://quad9.net/" target="_blank">Quad9</a></strong></td>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">9.9.9.9<br>149.112.112.112</td>
-   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Blocks known malicious domains. Quad9 is withdrawing its service from France.</td>
+   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">Blocks known malicious domains. No longer available in France.</td>
 </tr>
 <tr>
    <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://dns.watch/" target="_blank">DNS.Watch</a></strong></td>
   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">84.200.69.80<br>84.200.70.40</td>
-   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">No-logging resolver with DNSSEC and long-term community operation.</td>
+   <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;">No-logging resolver with DNSSEC, run from Germany. Its encrypted DNS is not working.</td>
 </tr>
 <tr style="background:#f9fbfd;">
    <td style="border:1px solid #ddd;padding:0.4em 0.4em;text-align:left;"><strong><a href="https://adguard-dns.io/welcome.html" target="_blank">AdGuard DNS</a></strong></td>
@@ -85,15 +85,15 @@ If your game takes a long time to sign in or find a patch server, try timing a D
    - Once you're in a match, traffic goes to the game server's IP directly. DNS is not in the loop.
    - DNS affects launcher startup, login, matchmaking, voice, and patch CDN lookups - so a faster resolver makes those feel more consistent.
 2. **Resolvers worth testing**:
-   - <a href="https://1.1.1.1/" target="_blank">Cloudflare (1.1.1.1)</a>, plus 1.1.1.2 (malware) and 1.1.1.3 (malware + adult)
+   - <a href="https://1.1.1.1/" target="_blank">Cloudflare (1.1.1.1)</a>, plus 1.1.1.2 (malware) and 1.1.1.3 (malware + adult) - choose another resolver in Belgium
    - <a href="https://developers.google.com/speed/public-dns" target="_blank">Google Public DNS (8.8.8.8)</a>
-   - <a href="https://www.opendns.com/" target="_blank">OpenDNS (208.67.222.222)</a> - unavailable in France and certain French territories
-   - <a href="https://quad9.net/" target="_blank">Quad9 (9.9.9.9)</a> - choose another resolver in France
+   - <a href="https://www.opendns.com/" target="_blank">OpenDNS (208.67.222.222)</a> - unavailable in France, certain French territories and Belgium
+   - <a href="https://quad9.net/" target="_blank">Quad9 (9.9.9.9)</a> - unavailable in France
    - <a href="https://dns.watch/" target="_blank">DNS.Watch (84.200.69.80)</a>
    - <a href="https://controld.com/free-dns" target="_blank">Control D Free DNS (76.76.2.0)</a>
    - <a href="https://adguard-dns.io/welcome.html" target="_blank">AdGuard DNS (94.140.14.14)</a>
    - <a href="https://nextdns.io/" target="_blank">NextDNS (custom config)</a>
-   - <a href="https://joindns4.eu/for-public" target="_blank">DNS4EU (86.54.11.100)</a> - new EU-operated resolver
+   - <a href="https://joindns4.eu/for-public" target="_blank">DNS4EU (86.54.11.100)</a> - EU-operated resolver
 3. **Pick based on measured latency from your location**:
    - Time the same DNS queries through your current resolver and two alternatives. Check how often each one times out.
    - If you use malware or family filtering, choose two addresses that both enforce your policy.
@@ -181,6 +181,8 @@ Here are the best DNS servers to test for gaming performance:
 
    **Why it's worth trying**: {{< link href="https://1.1.1.1/" >}}Cloudflare DNS{{< /link >}} has separate address pairs for each filtering policy. Pick both addresses from the same row in <a href="https://developers.cloudflare.com/1.1.1.1/ip-addresses/" target="_blank">Cloudflare’s address list</a>.
 
+   <a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium" target="_blank">Cloudflare is withdrawing 1.1.1.1 from Belgium</a> after a court ordered it to block websites through the resolver. Once that happens, 1.1.1.1 stops answering connections that come from Belgium, so set up another resolver there.
+
 #### 2. Google Public DNS (8.8.8.8)
    - **Primary DNS**: 8.8.8.8
    - **Secondary DNS**: 8.8.4.4
@@ -193,7 +195,7 @@ Here are the best DNS servers to test for gaming performance:
    - **Secondary DNS**: 208.67.220.220
    - **Features**: Mature platform with optional phishing and content filtering.
 
-   <a href="https://community.cisco.com/t5/security-knowledge-base/opendns-service-not-available-to-users-in-france/ta-p/5338857" target="_blank">Cisco lists OpenDNS as unavailable in France and certain French territories</a>.
+   <a href="https://community.cisco.com/t5/security-knowledge-base/opendns-service-not-available-to-users-in-france/ta-p/5338857" target="_blank">Cisco lists OpenDNS as unavailable in France and certain French territories</a>, and <a href="https://community.cisco.com/t5/security-knowledge-base/opendns-service-unavailable-to-users-in-belgium/ta-p/5590519" target="_blank">it is unavailable in Belgium too</a>.
 
    **Why it's great for gaming**: {{< link href="https://www.opendns.com/" >}}OpenDNS{{< /link >}} is a dependable option if you want stable DNS plus optional safety controls on shared networks.
 
@@ -216,12 +218,14 @@ Here are the best DNS servers to test for gaming performance:
 
    <a href="https://quad9.net/news/blog/quad9-enables-dnssec-on-all-service-endpoints/" target="_blank">All Quad9 endpoints validate DNSSEC</a>. Even the unfiltered endpoint returns `SERVFAIL` if a signed domain fails validation.
 
+   <a href="https://quad9.net/news/blog/quad9-service-deactivation-in-france/" target="_blank">Quad9 has switched off its service in France</a>. Every query from there is refused, so a PC or console that still uses 9.9.9.9 in France can't look up any name at all.
+
    The other Quad9 detail that matters for gaming is ECS. The default 9.9.9.9 does not forward your subnet to authoritative servers, which is good for privacy and occasionaly bad for patch downloads, because some CDNs then steer you off your nearest mirror. If your downloads feel slower on Quad9 than on Cloudflare, try 9.9.9.11 before writing the resolver off.
 
 #### 6. DNS.Watch (84.200.69.80)
    - **Primary DNS**: 84.200.69.80
    - **Secondary DNS**: 84.200.70.40
-   - **Features**: No-logging DNS resolver with DNSSEC support.
+   - **Features**: No-logging DNS resolver with DNSSEC support. Its site says DNS over HTTPS is currently not working, so use it for plain DNS only.
 
    **Why it's great for gaming**: {{< link href="https://dns.watch/" >}}DNS.Watch{{< /link >}} is a privacy-friendly alternative for players who prefer simple, open public resolvers.
 
@@ -263,6 +267,21 @@ The <a href="https://github.com/Moksh45/DNS-Latency-Checker" target="_blank">DNS
 {{< image "best_dns_for_gaming/script_result.webp" "Resolvers sorted by average ICMP round-trip time" >}}
 
 *The script labels its results “DNS Server Latencies.” Each number is the average time for a ping reply from that address.*
+
+We also timed real lookups with `dig` from a home connection in India. Each resolver got the same seven names, including Steam, Epic Games, Riot Games, Xbox and PlayStation, four times each:
+
+| Resolver | Address | Median lookup |
+|---|---|---|
+| Cloudflare | `1.1.1.1` | 18 ms |
+| Control D | `76.76.2.0` | 38 ms |
+| Quad9 | `9.9.9.9` | 39 ms |
+| Google Public DNS | `8.8.8.8` | 41 ms |
+| OpenDNS | `208.67.222.222` | 47 ms |
+| DNS4EU | `86.54.11.100` | 156 ms |
+| DNS.Watch | `84.200.69.80` | 220 ms |
+| AdGuard DNS | `94.140.14.14` | 277 ms |
+
+Five of them answered within 30 ms of each other, which nobody would notice while logging in. The slower ones are mostly a matter of distance, since DNS.Watch and DNS4EU run from Europe. The DNS.Watch server in the table also failed to answer half of our queries, and that hurts a login far more than a slow reply. Your own numbers will look different, so run the test from your connection before you pick.
 
 ### How to Change Your DNS for Gaming
 

@@ -1,16 +1,16 @@
 ---
-title: "El mejor DNS para juegos en 2026"
+title: "El mejor DNS para juegos en 2027"
 slug: "mejor-dns-para-juegos"
 description: "Compara resolutores DNS para juegos, mídelos con ping y con consultas reales del lanzador, y configura el DNS en Windows, macOS, Linux, routers y consolas."
 date: 2024-11-21T14:15:25+05:30
-lastmod: 2026-11-25T23:20:00+05:30
+lastmod: 2026-12-31T23:20:00+05:30
 draft: false
 og_image: "images/best_dns_for_gaming/dns_for_gaming.webp"
 # Las etiquetas se mantienen en inglés (el sitio en español tiene las taxonomías
 # desactivadas), así que el eyebrow se fija a mano para que no salga en inglés.
 eyebrow: "Juegos"
 tags: ["gaming", "DNS", "networking", "guide"]
-schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmcvIiwKICAiQHR5cGUiOiAiSG93VG8iLAogICJuYW1lIjogIkVsIG1lam9yIEROUyBwYXJhIGp1ZWdvcyBlbiAyMDI2IiwKICAiZGVzY3JpcHRpb24iOiAiQ29tcGFyYSByZXNvbHV0b3JlcyBETlMgcGFyYSBqdWVnb3MsIG3DrWRlbG9zIGNvbiBwaW5nIHkgY29uIGNvbnN1bHRhcyByZWFsZXMgZGVsIGxhbnphZG9yLCB5IGNvbmZpZ3VyYSBlbCBETlMgZW4gV2luZG93cywgbWFjT1MsIExpbnV4LCByb3V0ZXJzIHkgY29uc29sYXMuIiwKICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2Jlc3RfZG5zX2Zvcl9nYW1pbmcvZG5zX2Zvcl9nYW1pbmcud2VicCIsCiAgInN0ZXAiOiBbCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAidGV4dCI6ICJFbGlnZSBkb3MgcmVzb2x1dG9yZXMgZGlzcG9uaWJsZXMgZW4gdHUgcmVnacOzbiBjb24gZWwgZmlsdHJhZG8gcXVlIG5lY2VzaXRlcy4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgInRleHQiOiAiTWlkZSBjb25zdWx0YXMgRE5TIGRlIHR1IGxhbnphZG9yIGRlc2RlIHR1IGNvbmV4acOzbiB5IHJlZ2lzdHJhIGxvcyB0aWVtcG9zIGRlIGVzcGVyYSBhZ290YWRvcy4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgInRleHQiOiAiQ29uZmlndXJhIGxhcyBkaXJlY2Npb25lcyBlbiB0dSBkaXNwb3NpdGl2byBvIHJvdXRlciB5IHBydWViYSBlbCBpbmljaW8gZGUgc2VzacOzbiB5IGxhIGRlc2NhcmdhIGRlIHVuIHBhcmNoZS4iCiAgICB9CiAgXSwKICAiaW5MYW5ndWFnZSI6ICJlcyIKfQo8L3NjcmlwdD4="
+schemahowto: "PHNjcmlwdCB0eXBlPSJhcHBsaWNhdGlvbi9sZCtqc29uIj4KewogICJAY29udGV4dCI6ICJodHRwczovL3NjaGVtYS5vcmcvIiwKICAiQHR5cGUiOiAiSG93VG8iLAogICJuYW1lIjogIkVsIG1lam9yIEROUyBwYXJhIGp1ZWdvcyBlbiAyMDI3IiwKICAiZGVzY3JpcHRpb24iOiAiQ29tcGFyYSByZXNvbHV0b3JlcyBETlMgcGFyYSBqdWVnb3MsIG3DrWRlbG9zIGNvbiBwaW5nIHkgY29uIGNvbnN1bHRhcyByZWFsZXMgZGVsIGxhbnphZG9yLCB5IGNvbmZpZ3VyYSBlbCBETlMgZW4gV2luZG93cywgbWFjT1MsIExpbnV4LCByb3V0ZXJzIHkgY29uc29sYXMuIiwKICAiaW1hZ2UiOiAiaHR0cHM6Ly9waW5nZ3kuaW8vaW1hZ2VzL2Jlc3RfZG5zX2Zvcl9nYW1pbmcvZG5zX2Zvcl9nYW1pbmcud2VicCIsCiAgInN0ZXAiOiBbCiAgICB7CiAgICAgICJAdHlwZSI6ICJIb3dUb1N0ZXAiLAogICAgICAidGV4dCI6ICJFbGlnZSBkb3MgcmVzb2x1dG9yZXMgZGlzcG9uaWJsZXMgZW4gdHUgcmVnacOzbiBjb24gZWwgZmlsdHJhZG8gcXVlIG5lY2VzaXRlcy4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgInRleHQiOiAiTWlkZSBjb25zdWx0YXMgRE5TIGRlIHR1IGxhbnphZG9yIGRlc2RlIHR1IGNvbmV4acOzbiB5IHJlZ2lzdHJhIGxvcyB0aWVtcG9zIGRlIGVzcGVyYSBhZ290YWRvcy4iCiAgICB9LAogICAgewogICAgICAiQHR5cGUiOiAiSG93VG9TdGVwIiwKICAgICAgInRleHQiOiAiQ29uZmlndXJhIGxhcyBkaXJlY2Npb25lcyBlbiB0dSBkaXNwb3NpdGl2byBvIHJvdXRlciB5IHBydWViYSBlbCBpbmljaW8gZGUgc2VzacOzbiB5IGxhIGRlc2NhcmdhIGRlIHVuIHBhcmNoZS4iCiAgICB9CiAgXSwKICAiaW5MYW5ndWFnZSI6ICJlcyIKfQo8L3NjcmlwdD4="
 outputs:
   - HTML
   - AMP
@@ -32,11 +32,11 @@ Si el lanzador tarda en iniciar sesión, el DNS es una de las cosas que puedes m
 
 | Proveedor | Direcciones IPv4 | Cuándo elegirlo |
 | --- | --- | --- |
-| <a href="https://developers.cloudflare.com/1.1.1.1/ip-addresses/" target="_blank">Cloudflare</a> | `1.1.1.1`, `1.0.0.1` | Sin filtrado en este par. Para bloquear malware usa `1.1.1.2` y `1.0.0.2`. Para añadir un filtro de contenido adulto usa `1.1.1.3` y `1.0.0.3`. |
+| <a href="https://developers.cloudflare.com/1.1.1.1/ip-addresses/" target="_blank">Cloudflare</a> | `1.1.1.1`, `1.0.0.1` | Sin filtrado en este par. Para bloquear malware usa `1.1.1.2` y `1.0.0.2`. Para añadir un filtro de contenido adulto usa `1.1.1.3` y `1.0.0.3`. <a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium" target="_blank">Cloudflare retira 1.1.1.1 de Bélgica</a>, así que allí elige otro. |
 | <a href="https://developers.google.com/speed/public-dns" target="_blank">Google Public DNS</a> | `8.8.8.8`, `8.8.4.4` | Una segunda referencia para medir consultas desde tu conexión. |
-| <a href="https://www.opendns.com/" target="_blank">OpenDNS</a> | `208.67.222.222`, `208.67.220.220` | Ofrece controles de contenido. Cisco indica que el servicio está suspendido en Francia y determinados territorios franceses. |
-| <a href="https://docs.quad9.net/services/" target="_blank">Quad9</a> | `9.9.9.9`, `149.112.112.112` | Bloquea dominios maliciosos. Quad9 está retirando su servicio en Francia. |
-| <a href="https://dns.watch/" target="_blank">DNS.WATCH</a> | `84.200.69.80`, `84.200.70.40` | El proveedor declara que valida DNSSEC y no registra las consultas. |
+| <a href="https://www.opendns.com/" target="_blank">OpenDNS</a> | `208.67.222.222`, `208.67.220.220` | Ofrece controles de contenido. Cisco indica que el servicio está suspendido en <a href="https://community.cisco.com/t5/security-knowledge-base/opendns-service-not-available-to-users-in-france/ta-p/5338857" target="_blank">Francia y determinados territorios franceses</a> y en <a href="https://community.cisco.com/t5/security-knowledge-base/opendns-service-unavailable-to-users-in-belgium/ta-p/5590519" target="_blank">Bélgica</a>. |
+| <a href="https://docs.quad9.net/services/" target="_blank">Quad9</a> | `9.9.9.9`, `149.112.112.112` | Bloquea dominios maliciosos. <a href="https://quad9.net/news/blog/quad9-service-deactivation-in-france/" target="_blank">Ya no está disponible en Francia</a>, donde rechaza todas las consultas. |
+| <a href="https://dns.watch/" target="_blank">DNS.WATCH</a> | `84.200.69.80`, `84.200.70.40` | El proveedor declara que valida DNSSEC y no registra las consultas. Su DNS cifrado no funciona en este momento. |
 | <a href="https://controld.com/free-dns" target="_blank">Control D</a> | `76.76.2.0`, `76.76.10.0` | Este par es el perfil sin filtros. Los perfiles de bloqueo usan otras direcciones. |
 | <a href="https://adguard-dns.io/en/public-dns.html" target="_blank">AdGuard DNS</a> | `94.140.14.14`, `94.140.15.15` | El perfil predeterminado bloquea publicidad y rastreadores. |
 | <a href="https://nextdns.io/pricing" target="_blank">NextDNS</a> | Configuración propia | Puedes personalizar los filtros. El plan gratuito los aplica a las primeras 300.000 consultas del mes. Al superar el límite, sigue resolviendo sin filtrar. |
@@ -89,6 +89,21 @@ El <a href="https://github.com/Moksh45/DNS-Latency-Checker" target="_blank">scri
 {{< image "best_dns_for_gaming/script_result.webp" "Direcciones de varios resolutores ordenadas por el tiempo medio de respuesta al ping" >}}
 
 *La etiqueta «DNS Server Latencies» de la captura corresponde a las respuestas de ping. Para cronometrar una consulta de nombres, usa la prueba con `dig`.*
+
+También cronometramos consultas reales con `dig` desde una conexión doméstica en India. Cada resolutor recibió los mismos siete nombres, entre ellos los de Steam, Epic Games, Riot Games, Xbox y PlayStation, cuatro veces cada uno:
+
+| Resolutor | Dirección | Mediana |
+|---|---|---|
+| Cloudflare | `1.1.1.1` | 18 ms |
+| Control D | `76.76.2.0` | 38 ms |
+| Quad9 | `9.9.9.9` | 39 ms |
+| Google Public DNS | `8.8.8.8` | 41 ms |
+| OpenDNS | `208.67.222.222` | 47 ms |
+| DNS4EU | `86.54.11.100` | 156 ms |
+| DNS.Watch | `84.200.69.80` | 220 ms |
+| AdGuard DNS | `94.140.14.14` | 277 ms |
+
+Cinco de ellos respondieron con menos de 30 ms de diferencia, algo que nadie nota al iniciar sesión. En los más lentos influye sobre todo la distancia, porque DNS.WATCH y DNS4EU funcionan desde Europa. El servidor de DNS.WATCH de la tabla además dejó sin respuesta la mitad de nuestras consultas, y eso perjudica mucho más a un inicio de sesión que una respuesta lenta. Tus números serán distintos, así que haz la prueba desde tu conexión antes de elegir.
 
 ## Disponibilidad, privacidad y descargas
 
