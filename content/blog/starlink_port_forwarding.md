@@ -16,30 +16,24 @@ outputs:
 
 {{< llm-context >}}To get around Starlink's CGNAT and forward a port with Pinggy - run `ssh -p 443 -R0:localhost:25565 tcp@free.pinggy.io` on the computer that runs the service (replace 25565 with your port) to get a public `host:port` address. For a web page, run `ssh -p 443 -R0:localhost:8123 free.pinggy.io` and open the HTTPS URL it prints. It works on every Starlink plan, with the Starlink router.{{< /llm-context >}}
 
-Starlink brings fast internet to places where no cable ever will, and for streaming, calls and work it behaves like any other connection. The trouble starts when the traffic has to come the other way, for example when friends want to join a Minecraft server on your PC or you want to check a camera at home while you're out. So you open the Starlink app to add a port forwarding rule, and there is no such setting. Buying your own router doesn't fix it either, because on a home plan Starlink stops incoming connections before they ever reach your house.
-
-There are still three ways to open your network to the outside, and one of them works on every plan with the router you already have.
+Open the Starlink app and look for a port forwarding rule, and there isn't one. Even if you plug in your own router and write a perfect rule, connections from outside stop at Starlink's network before they reach the dish. Home plans share one public IP address between many customers, so there is no address for anyone to forward from. Three routes still work: a tunnel on any plan, a public IP on a Business plan, or IPv6 through your own router.
 
 {{% tldr %}}
 
 1. **The Starlink router has no port forwarding**, and home plans share one public IP address between many customers.
-2. **On any plan**, use a tunnel. For a Minecraft server on port 25565, run `ssh -p 443 -R0:localhost:25565 tcp@free.pinggy.io` and share the address it prints.
-3. **On a Business plan**, turn on the public IP option, connect your own router, and add a normal port forwarding rule there.
-4. **With IPv6**, you can open a port through your own router on any plan, but only visitors who also have IPv6 can connect.
+2. **On any plan, use a tunnel.** For a Minecraft server on port 25565, run `ssh -p 443 -R0:localhost:25565 tcp@free.pinggy.io` and share the address it prints.
+3. **On a Business plan, get a public IP.** Turn it on in your account, connect your own router, then add a normal port forwarding rule there.
+4. **With IPv6 you can open a port through your own router on any plan**, but only visitors who also have IPv6 can connect.
 
 {{% /tldr %}}
 
 ## Why port forwarding doesn't work on Starlink
 
-Two separate things are in the way, and fixing only one of them changes nothing.
+Two separate walls stop an incoming connection, and fixing only one of them changes nothing.
 
-The first is the router. Starlink's {{< link href="https://starlink.com/support/article/e3e6bb65-2bbc-1c8a-0c42-74b4776a64f8" >}}help page{{< /link >}} says it plainly:
+The first is the router. Starlink's {{< link href="https://starlink.com/support/article/e3e6bb65-2bbc-1c8a-0c42-74b4776a64f8" >}}help page{{< /link >}} says it plainly: the Starlink router does not support port forwarding.
 
-{{< image "starlink_port_forwarding/starlink_router_does_not_support_port_forwarding.webp" "Starlink Help Centre page titled Can I port forward with the Starlink router, which says the Starlink router does not support port forwarding" >}}
-
-*Screenshot: starlink.com*
-
-The second is CGNAT, which means that many customers share one public IP address. Your dish gets an address that starts with `100.64` to `100.127`, and nobody on the internet can connect to an address in that range. Starlink calls this its "default" policy, and {{< link href="https://starlink.com/support/article/1192f3ef-2a17-31d9-261a-a59d215629f4" >}}it doesn't allow incoming traffic{{< /link >}}. So even if you plug in your own router and add a perfect rule, no visitor ever gets as far as that rule. We have a longer explanation in our [CGNAT guide](/blog/what_is_cgnat/).
+The second is CGNAT, which means many customers share one public IP address. Your dish receives an address in the `100.64.0.0/10` range, from `100.64.0.0` to `100.127.255.255`, and nobody on the internet can route a connection there. Starlink calls this its "default" IP policy, and {{< link href="https://starlink.com/support/article/1192f3ef-2a17-31d9-261a-a59d215629f4" >}}it doesn't allow incoming traffic{{< /link >}}. Plug in your own router and add the best rule you like: your router just gets the shared address, so visitors never get as far as that rule. We explain the whole mechanism in our [CGNAT guide](/blog/what_is_cgnat/).
 
 {{< image "starlink_port_forwarding/why_port_forwarding_fails_on_starlink.webp" "Diagram titled Why port forwarding fails on Starlink: a friend's connection is stopped by the Starlink network, which shares one IP address, and by the Starlink router, which has no port forwarding setting, while a Pinggy tunnel works because the PC connects out first" >}}
 
@@ -52,11 +46,11 @@ The second is CGNAT, which means that many customers share one public IP address
 | You have your own router and your visitors have IPv6 | [IPv6](#option-3-open-a-port-over-ipv6) |
 | Only your own phone and laptop need to connect | A VPN such as {{< link href="https://tailscale.com/" >}}Tailscale{{< /link >}}, installed on each device |
 
-Most people on a Residential or Roam plan should start with the tunnel, because it needs no new hardware and no change of plan.
+On a Residential or Roam plan, start with the tunnel. It needs no new hardware and no change of plan.
 
 ## Option 1: Use a tunnel on any plan
 
-Starlink blocks connections that come in, but not the ones that go out. A tunnel uses this: your computer connects out to a server with a public address, and that server passes visitors back to you over the same connection. [Pinggy](https://pinggy.io/) does this with one SSH command, and since Windows, macOS and Linux already have SSH, there is nothing to install.
+Starlink blocks connections that arrive from outside, not the ones you start. A tunnel uses that gap: your computer connects out to a server with a public address, and the server passes visitors back to you over the same connection. [Pinggy](https://pinggy.io/) does this with one SSH command, and since Windows, macOS and Linux already ship an SSH client, there is nothing to install.
 
 Say you run a Minecraft Java server on your PC, on its usual port 25565. With the server running, open a terminal on the same PC and run:
 
@@ -64,7 +58,7 @@ Say you run a Minecraft Java server on your PC, on its usual port 25565. With th
 ssh -p 443 -R0:localhost:25565 tcp@free.pinggy.io
 ```
 
-Just press Enter if it asks for a password. It prints a public address and port:
+Press Enter if it asks for a password. After a second it prints a public address and port, in the form `tcp://<name>.run.pinggy-free.link:<port>`:
 
 {{< image "starlink_port_forwarding/pinggy_tcp_tunnel_minecraft_address.webp" "Terminal with a Pinggy TCP tunnel, which shows a public tcp address ending in run.pinggy-free.link and a port number" >}}
 
@@ -72,39 +66,39 @@ Your friends paste that address into **Multiplayer > Direct Connection**, withou
 
 ### Commands for other services
 
-The command changes a little with what you want to share. For a web page, such as Home Assistant on port 8123, you get an HTTPS address that opens in any browser:
+Change the port, and the tunnel type, to match what you want to share. For a web page such as Home Assistant on port 8123, leave off `tcp@` and you get an HTTPS address that opens in any browser:
 
 ```bash
 ssh -p 443 -R0:localhost:8123 free.pinggy.io
 ```
 
-SSH, databases and most game servers use TCP, so keep `tcp@` and change only the port:
+SSH, databases and most game servers use TCP, so keep `tcp@` and change only the port. For SSH on port 22:
 
 ```bash
 ssh -p 443 -R0:localhost:22 tcp@free.pinggy.io
 ```
 
-Minecraft Bedrock and WireGuard use UDP, which plain SSH can't carry. Install the [Pinggy CLI](https://pinggy.io/cli/) first and run:
+Minecraft Bedrock and WireGuard use UDP, which plain SSH can't carry. Install the [Pinggy CLI](https://pinggy.io/cli/) first, then run:
 
 ```bash
 pinggy -p 443 -R0:localhost:19132 udp@free.pinggy.io
 ```
 
-The service doesn't have to be on the same computer. For a camera or a NAS, put its local address in the command in place of `localhost`, such as `-R0:192.168.1.50:80`, and run it on any computer in your home that stays on.
+The service doesn't have to live on the same computer. For a camera or a NAS, put its local address in the command in place of `localhost`, such as `-R0:192.168.1.50:80`, and run the command on any computer in your home that stays on.
 
 ### What to know before you share it
 
-A free tunnel stops after 60 minutes and gets a new address each time. That's fine for an evening of Minecraft, but for a server that stays online you'd want [Pinggy Pro](https://pinggy.io/#prices), which keeps the same address and port.
+When we ran the command, its output said `Your tunnel will expire in 60 minutes`, and a free tunnel gets a new address each time you start it. That's fine for an evening of Minecraft. For a server that stays online, use [Pinggy Pro](https://pinggy.io/#prices), which removes the limit, and assign a subdomain to your token in the dashboard so the address stays the same.
 
 Anyone who has the address can try to connect, so protect the service itself. Turn on the whitelist in Minecraft, [add a password](https://pinggy.io/docs/http_tunnels/basic_auth/) to a web page, and use SSH keys instead of a password for SSH.
 
 ## Option 2: Get a public IP on a Business plan
 
-Starlink only gives a public IPv4 address to customers on its Business and Global Business plans. Many older guides call these the Priority plans. Compare the price with what you pay now before you switch, because you will also need your own router.
+Starlink only hands out a public IPv4 address on its Business and Global Business plans. Older guides call these the Priority plans. Compare the price with what you pay now before switching, because you will also need your own router.
 
 ### Turn on the public IP
 
-{{< link href="https://starlink.com/support/article/13f0056c-6f6d-5a55-623c-fe94ad9947c5" >}}Starlink's steps{{< /link >}} for this take a minute:
+{{< link href="https://starlink.com/support/article/13f0056c-6f6d-5a55-623c-fe94ad9947c5" >}}Starlink's steps{{< /link >}} take a minute:
 
 1. Sign in at `starlink.com/account` and open **Account > Subscriptions**.
 2. Select your service line and click **Edit** next to **IP policy**.
@@ -121,7 +115,7 @@ The Starlink router still can't forward ports, even with a public IP, so your ow
 | Router 4 | No bypass mode. Plug your router into the power supply in its place, with a Starlink Ethernet cable |
 | Gen 1 router | Replace it with your own |
 
-You'll find bypass mode in the Starlink app under **Network > Networks > Bypass Mode**. Be sure before you turn it on, because the app can't turn it off again, and the only way back is a factory reset. And bypass mode alone is not a fix: on a home plan your own router just gets the shared address instead.
+You'll find bypass mode in the Starlink app under **Network > Networks > Bypass Mode**. Be sure before you turn it on, because the app can't turn it off again and the only way back is a factory reset. Bypass mode alone is not a fix either: on a home plan your own router just gets the shared address.
 
 ### Add the rule
 
@@ -135,11 +129,11 @@ Every Starlink plan comes with IPv6, and IPv6 has no CGNAT because there are eno
 
 The Starlink router has no firewall settings for that, so this option needs your own router too. Connect it as in the table above, turn on IPv6 with prefix delegation (DHCPv6-PD), and it will recieve a block of addresses for your network. Then add a firewall rule that allows port 25565 to the IPv6 address of your PC.
 
-The catch is on the other side. Everyone who connects needs IPv6 as well, and many offices, hotels and home connections still don't have it. If one friend can't join and the others can, this is the first thing to check.
+The catch is on the other side. Everyone who connects needs IPv6 as well, and many offices, hotels and home connections still don't have it. If one friend can't join while the others can, this is the first thing to check.
 
 ## Ports that Starlink blocks
 
-Even with a public IP, Starlink {{< link href="https://starlink.com/support/article/c3caacdf-1c1f-98db-b821-bbb36ca9d89b" >}}blocks a few ports{{< /link >}} for everyone. These are the ones you may run into:
+Even with a public IP, Starlink {{< link href="https://starlink.com/support/article/c3caacdf-1c1f-98db-b821-bbb36ca9d89b" >}}blocks a few ports{{< /link >}} for everyone:
 
 | Port | Used for | Blocked |
 |---|---|---|
@@ -148,8 +142,8 @@ Even with a public IP, Starlink {{< link href="https://starlink.com/support/arti
 | 135 to 139 | NetBIOS | Both ways |
 | 1900 | Device discovery (SSDP) | Incoming |
 
-Ports 80 and 443 aren't on the list, so you can host a website on a plan with a public IP. You can't run your own mail server that sends on port 25, whichever plan you have.
+Ports 80 and 443 aren't on the list, so you can host a website on a plan with a public IP. Sending mail on port 25 is blocked whichever plan you have, so you can't run your own mail server that sends directly.
 
 ## Conclusion
 
-Port forwarding on Starlink fails because the router has no setting for it and home plans have no public IP address. If you only want friends to reach a game or a web page, a tunnel takes one command and works on teh plan you have today. Move to a Business plan with your own router when you need a public address of your own all day, and use IPv6 when you know that everyone who connects has it.
+Port forwarding on Starlink fails for two reasons: the router has no setting for it, and home plans have no public IPv4 address. If you only want friends to reach a game or a web page, a tunnel takes one command and works on teh plan you have today. If you can test it right now, start your service, run the command, and send the printed address to someone outside your home. When they connect, you're done, and the Starlink router never had to change.
